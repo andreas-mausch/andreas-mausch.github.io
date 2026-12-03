@@ -25,6 +25,7 @@ import asciinema from "./eleventy/asciinema.js"
 const showDrafts = process.env.ELEVENTY_ENV === "development"
 
 export default function (eleventyConfig) {
+  eleventyConfig.setServerPassthroughCopyBehavior("passthrough")
   eleventyConfig.addPassthroughCopy("favicon.svg")
   eleventyConfig.addPassthroughCopy("openpgp.asc")
   eleventyConfig.addPassthroughCopy("images")
