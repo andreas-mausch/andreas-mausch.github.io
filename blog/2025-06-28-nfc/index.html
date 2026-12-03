@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Eleventy v3.0.0">
+    <meta name="generator" content="Eleventy v3.1.8">
     <title>Near-field communication (NFC): Tags, Smartcards, Javacards</title>
     <link rel="stylesheet" href="/styles/style.css"/>
     <link rel="stylesheet" href="/styles/icons/iconism.css"/>
@@ -218,13 +218,13 @@ It can send APDU commands directly to your reader.</p>
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">scriptor <span class="token parameter variable">-r</span> <span class="token string">'Alcor Link AK9567 [Contactless Card Reader] 01 00'</span></span></span></span>
-<span class="highlight-line"><span class="token output">Using given card reader: Alcor Link AK9567 [Contactless Card Reader] 01 00</span>
-<span class="highlight-line">Using T=1 protocol</span>
-<span class="highlight-line">Reading commands from STDIN</span>
-<span class="highlight-line">reset</span>
-<span class="highlight-line">> RESET</span>
-<span class="highlight-line">&lt; OK: 3B 8F 80 01 80 4F 0C A0 00 00 03 06 03 00 03 00 00 00 00 68</span>
-<span class="highlight-line">^C⏎</span></code></pre>
+<span class="highlight-line"><span class="token output">Using given card reader: Alcor Link AK9567 [Contactless Card Reader] 01 00</span></span>
+<span class="highlight-line"><span class="token output">Using T=1 protocol</span></span>
+<span class="highlight-line"><span class="token output">Reading commands from STDIN</span></span>
+<span class="highlight-line"><span class="token output">reset</span></span>
+<span class="highlight-line"><span class="token output">> RESET</span></span>
+<span class="highlight-line"><span class="token output">&lt; OK: 3B 8F 80 01 80 4F 0C A0 00 00 03 06 03 00 03 00 00 00 00 68</span></span>
+<span class="highlight-line"><span class="token output">^C⏎</span></span></code></pre>
 
     </div><p>See below for a list of APDU commands I have tried.</p>
 <h3 id="nfc-tools" tabindex="-1">5.1.2. nfc-tools <a class="header-anchor" href="#nfc-tools" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h3>
@@ -250,29 +250,29 @@ and selecting the right device:</p>
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">nfc-scan-device <span class="token parameter variable">-v</span></span></span></span>
-<span class="highlight-line"><span class="token output">nfc-scan-device uses libnfc 1.8.0</span>
-<span class="highlight-line">2 NFC device(s) found:</span>
-<span class="highlight-line">- Alcor Link AK9567 00 00:</span>
-<span class="highlight-line">    pcsc:Alcor Link AK9567 00 00</span>
-<span class="highlight-line">Generic (MLM�U)</span>
-<span class="highlight-line">- Alcor Link AK9567 [Contactless Card Reader] 01 00:</span>
-<span class="highlight-line">    pcsc:Alcor Link AK9567 [Contactless Card Reader] 01 00</span>
-<span class="highlight-line">Generic (�\LM�U)</span></code></pre>
+<span class="highlight-line"><span class="token output">nfc-scan-device uses libnfc 1.8.0</span></span>
+<span class="highlight-line"><span class="token output">2 NFC device(s) found:</span></span>
+<span class="highlight-line"><span class="token output">- Alcor Link AK9567 00 00:</span></span>
+<span class="highlight-line"><span class="token output">    pcsc:Alcor Link AK9567 00 00</span></span>
+<span class="highlight-line"><span class="token output">Generic (MLM�U)</span></span>
+<span class="highlight-line"><span class="token output">- Alcor Link AK9567 [Contactless Card Reader] 01 00:</span></span>
+<span class="highlight-line"><span class="token output">    pcsc:Alcor Link AK9567 [Contactless Card Reader] 01 00</span></span>
+<span class="highlight-line"><span class="token output">Generic (�\LM�U)</span></span></code></pre>
 
     </div><div class="code-block">
     <button type="button" class="copy-to-clipboard">
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">nfc-list</span></span></span>
-<span class="highlight-line"><span class="token output">nfc-list uses libnfc 1.8.0</span>
-<span class="highlight-line">NFC device: Alcor Link AK9567 00 00 opened</span>
-<span class="highlight-line">NFC device: Alcor Link AK9567 [Contactless Card Reader] 01 00 opened</span>
-<span class="highlight-line">1 ISO14443A passive target(s) found:</span>
-<span class="highlight-line">ISO/IEC 14443A (106 kbps) target:</span>
-<span class="highlight-line">    ATQA (SENS_RES): 00  00</span>
-<span class="highlight-line">       UID (NFCID1): 04  89  b1  8a  90  6b  81</span>
-<span class="highlight-line">      SAK (SEL_RES): 20</span>
-<span class="highlight-line">                ATS: 75  77  81  02  80  4f  0c  a0  00  00  03  06  03  00  03  00  00  00  00</span></code></pre>
+<span class="highlight-line"><span class="token output">nfc-list uses libnfc 1.8.0</span></span>
+<span class="highlight-line"><span class="token output">NFC device: Alcor Link AK9567 00 00 opened</span></span>
+<span class="highlight-line"><span class="token output">NFC device: Alcor Link AK9567 [Contactless Card Reader] 01 00 opened</span></span>
+<span class="highlight-line"><span class="token output">1 ISO14443A passive target(s) found:</span></span>
+<span class="highlight-line"><span class="token output">ISO/IEC 14443A (106 kbps) target:</span></span>
+<span class="highlight-line"><span class="token output">    ATQA (SENS_RES): 00  00</span></span>
+<span class="highlight-line"><span class="token output">       UID (NFCID1): 04  89  b1  8a  90  6b  81</span></span>
+<span class="highlight-line"><span class="token output">      SAK (SEL_RES): 20</span></span>
+<span class="highlight-line"><span class="token output">                ATS: 75  77  81  02  80  4f  0c  a0  00  00  03  06  03  00  03  00  00  00  00</span></span></code></pre>
 
     </div><h4 id="reading-data" tabindex="-1">5.1.2.2. Reading data <a class="header-anchor" href="#reading-data" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h4>
 <p>As mentioned, this fails with <code class="language-plain">nfc-tools</code> and my reader.</p>
@@ -289,9 +289,9 @@ using APDU directly. Please see below.</p>
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">./target/debug/examples/readme</span></span></span>
-<span class="highlight-line"><span class="token output">Using reader: "Alcor Link AK9567 [Contactless Card Reader] 01 00"</span>
-<span class="highlight-line">Sending APDU: [0, 164, 4, 0, 10, 160, 0, 0, 0, 98, 3, 1, 12, 6, 1]</span>
-<span class="highlight-line">APDU response: [106, 130]</span></code></pre>
+<span class="highlight-line"><span class="token output">Using reader: "Alcor Link AK9567 [Contactless Card Reader] 01 00"</span></span>
+<span class="highlight-line"><span class="token output">Sending APDU: [0, 164, 4, 0, 10, 160, 0, 0, 0, 98, 3, 1, 12, 6, 1]</span></span>
+<span class="highlight-line"><span class="token output">APDU response: [106, 130]</span></span></code></pre>
 
     </div><p>I have not tried anything further than the provided example.</p>
 <h2 id="android" tabindex="-1">5.2. Android <a class="header-anchor" href="#android" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h2>
@@ -331,15 +331,15 @@ B0: Instruction – typically B0 means Read Binary</p>
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">scriptor <span class="token parameter variable">-r</span> <span class="token string">'Alcor Link AK9567 [Contactless Card Reader] 01 00'</span></span></span></span>
-<span class="highlight-line"><span class="token output">Using given card reader: Alcor Link AK9567 [Contactless Card Reader] 01 00</span>
-<span class="highlight-line">Using T=1 protocol</span>
-<span class="highlight-line">Reading commands from STDIN</span>
-<span class="highlight-line">reset</span>
-<span class="highlight-line">> RESET</span>
-<span class="highlight-line">&lt; OK: 3B 8F 80 01 80 4F 0C A0 00 00 03 06 03 00 03 00 00 00 00 68</span>
-<span class="highlight-line">FF CA 00 00 00</span>
-<span class="highlight-line">> FF CA 00 00 00</span>
-<span class="highlight-line">&lt; 04 BD 0F 8A CD 11 90 90 00 : Normal processing.</span></code></pre>
+<span class="highlight-line"><span class="token output">Using given card reader: Alcor Link AK9567 [Contactless Card Reader] 01 00</span></span>
+<span class="highlight-line"><span class="token output">Using T=1 protocol</span></span>
+<span class="highlight-line"><span class="token output">Reading commands from STDIN</span></span>
+<span class="highlight-line"><span class="token output">reset</span></span>
+<span class="highlight-line"><span class="token output">> RESET</span></span>
+<span class="highlight-line"><span class="token output">&lt; OK: 3B 8F 80 01 80 4F 0C A0 00 00 03 06 03 00 03 00 00 00 00 68</span></span>
+<span class="highlight-line"><span class="token output">FF CA 00 00 00</span></span>
+<span class="highlight-line"><span class="token output">> FF CA 00 00 00</span></span>
+<span class="highlight-line"><span class="token output">&lt; 04 BD 0F 8A CD 11 90 90 00 : Normal processing.</span></span></code></pre>
 
     </div><h1 id="java-cards" tabindex="-1">7. Java Cards <a class="header-anchor" href="#java-cards" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <p>Java cards or the Java Card OpenPlatform (JCOP) are very interesting.</p>

@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Eleventy v3.0.0">
+    <meta name="generator" content="Eleventy v3.1.8">
     <title>NitroKey Pro 2, encryption, gpg</title>
     <link rel="stylesheet" href="/styles/style.css"/>
     <link rel="stylesheet" href="/styles/icons/iconism.css"/>
@@ -121,27 +121,27 @@ So for me, I will continue using it.</p>
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">gpg --card-status</span></span></span>
-<span class="highlight-line"><span class="token output">Reader ...........: 20A0:4108:00000000000000000000AAAA:0</span>
-<span class="highlight-line">Application ID ...: D27600011111111100050000AAAA0000</span>
-<span class="highlight-line">Application type .: OpenPGP</span>
-<span class="highlight-line">Version ..........: 3.3</span>
-<span class="highlight-line">Manufacturer .....: ZeitControl</span>
-<span class="highlight-line">Serial number ....: 0000AAAA</span>
-<span class="highlight-line">Name of cardholder: [nicht gesetzt]</span>
-<span class="highlight-line">Language prefs ...: de</span>
-<span class="highlight-line">Salutation .......: </span>
-<span class="highlight-line">URL of public key : [nicht gesetzt]</span>
-<span class="highlight-line">Login data .......: [nicht gesetzt]</span>
-<span class="highlight-line">Signature PIN ....: zwingend</span>
-<span class="highlight-line">Key attributes ...: rsa2048 rsa2048 rsa2048</span>
-<span class="highlight-line">Max. PIN lengths .: 64 64 64</span>
-<span class="highlight-line">PIN retry counter : 3 0 3</span>
-<span class="highlight-line">Signature counter : 0</span>
-<span class="highlight-line">KDF setting ......: off</span>
-<span class="highlight-line">Signature key ....: [none]</span>
-<span class="highlight-line">Encryption key....: [none]</span>
-<span class="highlight-line">Authentication key: [none]</span>
-<span class="highlight-line">General key info..: [none]</span></code></pre>
+<span class="highlight-line"><span class="token output">Reader ...........: 20A0:4108:00000000000000000000AAAA:0</span></span>
+<span class="highlight-line"><span class="token output">Application ID ...: D27600011111111100050000AAAA0000</span></span>
+<span class="highlight-line"><span class="token output">Application type .: OpenPGP</span></span>
+<span class="highlight-line"><span class="token output">Version ..........: 3.3</span></span>
+<span class="highlight-line"><span class="token output">Manufacturer .....: ZeitControl</span></span>
+<span class="highlight-line"><span class="token output">Serial number ....: 0000AAAA</span></span>
+<span class="highlight-line"><span class="token output">Name of cardholder: [nicht gesetzt]</span></span>
+<span class="highlight-line"><span class="token output">Language prefs ...: de</span></span>
+<span class="highlight-line"><span class="token output">Salutation .......: </span></span>
+<span class="highlight-line"><span class="token output">URL of public key : [nicht gesetzt]</span></span>
+<span class="highlight-line"><span class="token output">Login data .......: [nicht gesetzt]</span></span>
+<span class="highlight-line"><span class="token output">Signature PIN ....: zwingend</span></span>
+<span class="highlight-line"><span class="token output">Key attributes ...: rsa2048 rsa2048 rsa2048</span></span>
+<span class="highlight-line"><span class="token output">Max. PIN lengths .: 64 64 64</span></span>
+<span class="highlight-line"><span class="token output">PIN retry counter : 3 0 3</span></span>
+<span class="highlight-line"><span class="token output">Signature counter : 0</span></span>
+<span class="highlight-line"><span class="token output">KDF setting ......: off</span></span>
+<span class="highlight-line"><span class="token output">Signature key ....: [none]</span></span>
+<span class="highlight-line"><span class="token output">Encryption key....: [none]</span></span>
+<span class="highlight-line"><span class="token output">Authentication key: [none]</span></span>
+<span class="highlight-line"><span class="token output">General key info..: [none]</span></span></code></pre>
 
     </div><h1 id="gpg-test-file" tabindex="-1">4. GPG test file <a class="header-anchor" href="#gpg-test-file" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <p>Let's assume you have both, the public and secret key, in your local gpg ring.
@@ -178,13 +178,13 @@ After this, type <code class="language-plain">quit</code> and confirm.</p>
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">gpg --list-secret-keys</span></span></span>
-<span class="highlight-line"><span class="token output">/home/user/.gnupg/pubring.kbx</span>
-<span class="highlight-line">-------------------------------</span>
-<span class="highlight-line">sec>  rsa4096 1999-01-01 [SC]</span>
-<span class="highlight-line">      BE6B9238A3F73D41599A474AE430E46A820299F6</span>
-<span class="highlight-line">      Kartenseriennr. = 0005 0000AAAA</span>
-<span class="highlight-line">uid        [ unbekannt ] username@email</span>
-<span class="highlight-line">ssb>  rsa4096 1999-01-01 [E]</span></code></pre>
+<span class="highlight-line"><span class="token output">/home/user/.gnupg/pubring.kbx</span></span>
+<span class="highlight-line"><span class="token output">-------------------------------</span></span>
+<span class="highlight-line"><span class="token output">sec>  rsa4096 1999-01-01 [SC]</span></span>
+<span class="highlight-line"><span class="token output">      BE6B9238A3F73D41599A474AE430E46A820299F6</span></span>
+<span class="highlight-line"><span class="token output">      Kartenseriennr. = 0005 0000AAAA</span></span>
+<span class="highlight-line"><span class="token output">uid        [ unbekannt ] username@email</span></span>
+<span class="highlight-line"><span class="token output">ssb>  rsa4096 1999-01-01 [E]</span></span></code></pre>
 
     </div><p>As you can see, the <em>Kartenseriennr</em> (english: card serial number) is shown.
 That means the reference to the NitroKey was successfully installed. Good work.</p>

@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Eleventy v3.0.0">
+    <meta name="generator" content="Eleventy v3.1.8">
     <title>Vagrant alternative needed</title>
     <link rel="stylesheet" href="/styles/style.css"/>
     <link rel="stylesheet" href="/styles/icons/iconism.css"/>
@@ -77,16 +77,16 @@ by using my usual <code class="language-plain">vagrant</code> command, and I was
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">vagrant up <span class="token parameter variable">--provider</span><span class="token operator">=</span>libvirt</span></span></span>
-<span class="highlight-line"><span class="token output">/usr/lib/ruby/3.2.0/rubygems/specification.rb:2303:in `raise_if_conflicts': Unable to activate vagrant_cloud-3.1.1, because rexml-3.3.2 conflicts with rexml (~> 3.2.5) (Gem::ConflictError)</span>
-<span class="highlight-line">        from /usr/lib/ruby/3.2.0/rubygems/specification.rb:1432:in `activate'</span>
-<span class="highlight-line">        from /usr/lib/ruby/3.2.0/rubygems/core_ext/kernel_gem.rb:63:in `block in gem'</span>
-<span class="highlight-line">        from /usr/lib/ruby/3.2.0/rubygems/core_ext/kernel_gem.rb:63:in `synchronize'</span>
-<span class="highlight-line">        from /usr/lib/ruby/3.2.0/rubygems/core_ext/kernel_gem.rb:63:in `gem'</span>
-<span class="highlight-line">        from /opt/vagrant/embedded/gems/gems/vagrant-2.4.1/bin/vagrant:95:in `block (2 levels) in &lt;main>'</span>
-<span class="highlight-line">        from /opt/vagrant/embedded/gems/gems/vagrant-2.4.1/bin/vagrant:94:in `each'</span>
-<span class="highlight-line">        from /opt/vagrant/embedded/gems/gems/vagrant-2.4.1/bin/vagrant:94:in `block in &lt;main>'</span>
-<span class="highlight-line">        from /opt/vagrant/embedded/gems/gems/vagrant-2.4.1/bin/vagrant:105:in `&lt;main>'</span>
-<span class="highlight-line">$</span></code></pre>
+<span class="highlight-line"><span class="token output">/usr/lib/ruby/3.2.0/rubygems/specification.rb:2303:in `raise_if_conflicts': Unable to activate vagrant_cloud-3.1.1, because rexml-3.3.2 conflicts with rexml (~> 3.2.5) (Gem::ConflictError)</span></span>
+<span class="highlight-line"><span class="token output">        from /usr/lib/ruby/3.2.0/rubygems/specification.rb:1432:in `activate'</span></span>
+<span class="highlight-line"><span class="token output">        from /usr/lib/ruby/3.2.0/rubygems/core_ext/kernel_gem.rb:63:in `block in gem'</span></span>
+<span class="highlight-line"><span class="token output">        from /usr/lib/ruby/3.2.0/rubygems/core_ext/kernel_gem.rb:63:in `synchronize'</span></span>
+<span class="highlight-line"><span class="token output">        from /usr/lib/ruby/3.2.0/rubygems/core_ext/kernel_gem.rb:63:in `gem'</span></span>
+<span class="highlight-line"><span class="token output">        from /opt/vagrant/embedded/gems/gems/vagrant-2.4.1/bin/vagrant:95:in `block (2 levels) in &lt;main>'</span></span>
+<span class="highlight-line"><span class="token output">        from /opt/vagrant/embedded/gems/gems/vagrant-2.4.1/bin/vagrant:94:in `each'</span></span>
+<span class="highlight-line"><span class="token output">        from /opt/vagrant/embedded/gems/gems/vagrant-2.4.1/bin/vagrant:94:in `block in &lt;main>'</span></span>
+<span class="highlight-line"><span class="token output">        from /opt/vagrant/embedded/gems/gems/vagrant-2.4.1/bin/vagrant:105:in `&lt;main>'</span></span>
+<span class="highlight-line"><span class="token output">$</span></span></code></pre>
 
     </div><p><a href="https://github.com/hashicorp/vagrant/issues/13502" class="external-link" target="_blank">https://github.com/hashicorp/vagrant/issues/13502</a><br>
 Here they suggest to downgrade <code class="language-plain">ruby-rexml</code> to 3.2.6.

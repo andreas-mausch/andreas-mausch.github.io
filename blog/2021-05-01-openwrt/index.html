@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Eleventy v3.0.0">
+    <meta name="generator" content="Eleventy v3.1.8">
     <title>OpenWRT on tp-link Archer C7 v5 AC1750 router</title>
     <link rel="stylesheet" href="/styles/style.css"/>
     <link rel="stylesheet" href="/styles/icons/iconism.css"/>
@@ -92,12 +92,12 @@ It is a free firmware without any blobs required for some firmwares.</p>
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash"><span class="token function">ssh</span> <span class="token parameter variable">-v</span> root@192.168.1.1</span></span></span>
-<span class="highlight-line"><span class="token output">[...]</span>
-<span class="highlight-line">debug1: SSH2_MSG_KEXINIT sent</span>
-<span class="highlight-line">debug1: SSH2_MSG_KEXINIT received</span>
-<span class="highlight-line">debug1: kex: algorithm: curve25519-sha256</span>
-<span class="highlight-line">debug1: kex: host key algorithm: (no match)</span>
-<span class="highlight-line">Unable to negotiate with 192.168.1.1 port 22: no matching host key type found. Their offer: ssh-rsa</span></code></pre>
+<span class="highlight-line"><span class="token output">[...]</span></span>
+<span class="highlight-line"><span class="token output">debug1: SSH2_MSG_KEXINIT sent</span></span>
+<span class="highlight-line"><span class="token output">debug1: SSH2_MSG_KEXINIT received</span></span>
+<span class="highlight-line"><span class="token output">debug1: kex: algorithm: curve25519-sha256</span></span>
+<span class="highlight-line"><span class="token output">debug1: kex: host key algorithm: (no match)</span></span>
+<span class="highlight-line"><span class="token output">Unable to negotiate with 192.168.1.1 port 22: no matching host key type found. Their offer: ssh-rsa</span></span></code></pre>
 
     </div><p>The solution was to specify the algorithm directly:</p>
 <div class="code-block">

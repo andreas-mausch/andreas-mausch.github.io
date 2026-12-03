@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Eleventy v3.0.0">
+    <meta name="generator" content="Eleventy v3.1.8">
     <title>GnuPG for everything</title>
     <link rel="stylesheet" href="/styles/style.css"/>
     <link rel="stylesheet" href="/styles/icons/iconism.css"/>
@@ -290,20 +290,20 @@ Thank you, ImperatorStorm.</p>
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">gpg <span class="token parameter variable">--version</span></span></span></span>
-<span class="highlight-line"><span class="token output">gpg (GnuPG) 2.4.0</span>
-<span class="highlight-line">libgcrypt 1.10.1-unknown</span>
-<span class="highlight-line">Copyright (C) 2021 Free Software Foundation, Inc.</span>
-<span class="highlight-line">License GNU GPL-3.0-or-later &lt;https://gnu.org/licenses/gpl.html></span>
-<span class="highlight-line">This is free software: you are free to change and redistribute it.</span>
-<span class="highlight-line">There is NO WARRANTY, to the extent permitted by law.</span>
-<span class="highlight-line"></span>
-<span class="highlight-line">Home: /home/neonew/.gnupg</span>
-<span class="highlight-line">Supported algorithms:</span>
-<span class="highlight-line">Pubkey: RSA, ELG, DSA, ECDH, ECDSA, EDDSA</span>
-<span class="highlight-line">Cipher: IDEA, 3DES, CAST5, BLOWFISH, AES, AES192, AES256, TWOFISH,</span>
-<span class="highlight-line">        CAMELLIA128, CAMELLIA192, CAMELLIA256</span>
-<span class="highlight-line">Hash: SHA1, RIPEMD160, SHA256, SHA384, SHA512, SHA224</span>
-<span class="highlight-line">Compression: Uncompressed, ZIP, ZLIB, BZIP2</span></code></pre>
+<span class="highlight-line"><span class="token output">gpg (GnuPG) 2.4.0</span></span>
+<span class="highlight-line"><span class="token output">libgcrypt 1.10.1-unknown</span></span>
+<span class="highlight-line"><span class="token output">Copyright (C) 2021 Free Software Foundation, Inc.</span></span>
+<span class="highlight-line"><span class="token output">License GNU GPL-3.0-or-later &lt;https://gnu.org/licenses/gpl.html></span></span>
+<span class="highlight-line"><span class="token output">This is free software: you are free to change and redistribute it.</span></span>
+<span class="highlight-line"><span class="token output">There is NO WARRANTY, to the extent permitted by law.</span></span>
+<span class="highlight-line"><span class="token output"></span></span>
+<span class="highlight-line"><span class="token output">Home: /home/neonew/.gnupg</span></span>
+<span class="highlight-line"><span class="token output">Supported algorithms:</span></span>
+<span class="highlight-line"><span class="token output">Pubkey: RSA, ELG, DSA, ECDH, ECDSA, EDDSA</span></span>
+<span class="highlight-line"><span class="token output">Cipher: IDEA, 3DES, CAST5, BLOWFISH, AES, AES192, AES256, TWOFISH,</span></span>
+<span class="highlight-line"><span class="token output">        CAMELLIA128, CAMELLIA192, CAMELLIA256</span></span>
+<span class="highlight-line"><span class="token output">Hash: SHA1, RIPEMD160, SHA256, SHA384, SHA512, SHA224</span></span>
+<span class="highlight-line"><span class="token output">Compression: Uncompressed, ZIP, ZLIB, BZIP2</span></span></code></pre>
 
     </div><h2 id="generate-primary-key" tabindex="-1">1.2. Generate primary key <a class="header-anchor" href="#generate-primary-key" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h2>
 <p>We will generate one key for each usage flag of GPG.
@@ -689,39 +689,39 @@ Note the <code class="language-plain">></code> signs after ssb in the <code clas
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash"><span class="token function">ssh</span> <span class="token parameter variable">-vvvv</span> nuc@nuc</span></span></span>
-<span class="highlight-line"><span class="token output">debug1: Server accepts key: (none) RSA SHA256:++3tZOdzV9LhXrOHIkn8Cvfm4OknxQ8UYT7vjg7PQDw agent</span>
-<span class="highlight-line">debug3: sign_and_send_pubkey: using publickey with RSA SHA256:++3tZOdzV9LhXrOHIkn8Cvfm4OknxQ8UYT7vjg7PQDw</span>
-<span class="highlight-line">debug3: sign_and_send_pubkey: signing using rsa-sha2-512 SHA256:++3tZOdzV9LhXrOHIkn8Cvfm4OknxQ8UYT7vjg7PQDw</span>
-<span class="highlight-line">sign_and_send_pubkey: signing failed for RSA "(none)" from agent: agent refused operation</span>
-<span class="highlight-line"></span>
-<span class="highlight-line"></span><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">systemctl <span class="token parameter variable">--user</span> status gpg-agent</span></span></span>
-<span class="highlight-line"><span class="token output">● gpg-agent.service - GnuPG cryptographic agent and passphrase cache</span>
-<span class="highlight-line">     Loaded: loaded (/usr/lib/systemd/user/gpg-agent.service; static)</span>
-<span class="highlight-line">     Active: active (running) since Tue 2023-03-28 23:39:17 CEST; 33min ago</span>
-<span class="highlight-line">TriggeredBy: ● gpg-agent-extra.socket</span>
-<span class="highlight-line">             ● gpg-agent-ssh.socket</span>
-<span class="highlight-line">             ● gpg-agent-browser.socket</span>
-<span class="highlight-line">             ● gpg-agent.socket</span>
-<span class="highlight-line">       Docs: man:gpg-agent(1)</span>
-<span class="highlight-line">   Main PID: 1316 (gpg-agent)</span>
-<span class="highlight-line">      Tasks: 8 (limit: 38083)</span>
-<span class="highlight-line">     Memory: 16.6M</span>
-<span class="highlight-line">        CPU: 6.257s</span>
-<span class="highlight-line">     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gpg-agent.service</span>
-<span class="highlight-line">             ├─1316 /usr/bin/gpg-agent --supervised</span>
-<span class="highlight-line">             ├─3031 scdaemon --multi-server</span>
-<span class="highlight-line">             └─3034 tpm2daemon --multi-server</span>
-<span class="highlight-line"></span>
-<span class="highlight-line">Mär 29 00:12:57 andreas-peac gpg-agent[3034]: ERROR:esys:src/tss2-esys/esys_iutil.c:394:iesys_handle_to_tpm_handle() Error: Esys invalid ESAPI handle (ff).</span>
-<span class="highlight-line">Mär 29 00:12:57 andreas-peac gpg-agent[3034]: ERROR:esys:src/tss2-esys/esys_iutil.c:1105:esys_GetResourceObject() Unknown ESYS handle. ErrorCode (0x0007000b)</span>
-<span class="highlight-line">Mär 29 00:12:57 andreas-peac gpg-agent[3034]: ERROR:esys:src/tss2-esys/esys_tr.c:522:Esys_TRSess_SetAttributes() Object not found ErrorCode (0x0007000b)</span>
-<span class="highlight-line">Mär 29 00:12:57 andreas-peac gpg-agent[3034]: tpm2daemon[3034]: DBG: asking for PIN 'TPM Key Passphrase'</span>
-<span class="highlight-line">Mär 29 00:12:58 andreas-peac gpg-agent[3034]: WARNING:esys:src/tss2-esys/api/Esys_Sign.c:311:Esys_Sign_Finish() Received TPM Error</span>
-<span class="highlight-line">Mär 29 00:12:58 andreas-peac gpg-agent[3034]: ERROR:esys:src/tss2-esys/api/Esys_Sign.c:105:Esys_Sign() Esys Finish ErrorCode (0x000001d5)</span>
-<span class="highlight-line">Mär 29 00:12:58 andreas-peac gpg-agent[3034]: TPM2_Sign failed with 469</span>
-<span class="highlight-line">Mär 29 00:12:58 andreas-peac gpg-agent[3034]: tpm:parameter(1):structure is the wrong size</span>
-<span class="highlight-line">Mär 29 00:12:58 andreas-peac gpg-agent[1316]: smartcard signing failed: Kartenfehler</span>
-<span class="highlight-line">Mär 29 00:12:58 andreas-peac gpg-agent[1316]: ssh sign request failed: Kartenfehler &lt;Quelle nicht angegeben></span></code></pre>
+<span class="highlight-line"><span class="token output">debug1: Server accepts key: (none) RSA SHA256:++3tZOdzV9LhXrOHIkn8Cvfm4OknxQ8UYT7vjg7PQDw agent</span></span>
+<span class="highlight-line"><span class="token output">debug3: sign_and_send_pubkey: using publickey with RSA SHA256:++3tZOdzV9LhXrOHIkn8Cvfm4OknxQ8UYT7vjg7PQDw</span></span>
+<span class="highlight-line"><span class="token output">debug3: sign_and_send_pubkey: signing using rsa-sha2-512 SHA256:++3tZOdzV9LhXrOHIkn8Cvfm4OknxQ8UYT7vjg7PQDw</span></span>
+<span class="highlight-line"><span class="token output">sign_and_send_pubkey: signing failed for RSA "(none)" from agent: agent refused operation</span></span>
+<span class="highlight-line"><span class="token output"></span></span>
+<span class="highlight-line"><span class="token output"></span><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">systemctl <span class="token parameter variable">--user</span> status gpg-agent</span></span></span>
+<span class="highlight-line"><span class="token output">● gpg-agent.service - GnuPG cryptographic agent and passphrase cache</span></span>
+<span class="highlight-line"><span class="token output">     Loaded: loaded (/usr/lib/systemd/user/gpg-agent.service; static)</span></span>
+<span class="highlight-line"><span class="token output">     Active: active (running) since Tue 2023-03-28 23:39:17 CEST; 33min ago</span></span>
+<span class="highlight-line"><span class="token output">TriggeredBy: ● gpg-agent-extra.socket</span></span>
+<span class="highlight-line"><span class="token output">             ● gpg-agent-ssh.socket</span></span>
+<span class="highlight-line"><span class="token output">             ● gpg-agent-browser.socket</span></span>
+<span class="highlight-line"><span class="token output">             ● gpg-agent.socket</span></span>
+<span class="highlight-line"><span class="token output">       Docs: man:gpg-agent(1)</span></span>
+<span class="highlight-line"><span class="token output">   Main PID: 1316 (gpg-agent)</span></span>
+<span class="highlight-line"><span class="token output">      Tasks: 8 (limit: 38083)</span></span>
+<span class="highlight-line"><span class="token output">     Memory: 16.6M</span></span>
+<span class="highlight-line"><span class="token output">        CPU: 6.257s</span></span>
+<span class="highlight-line"><span class="token output">     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/gpg-agent.service</span></span>
+<span class="highlight-line"><span class="token output">             ├─1316 /usr/bin/gpg-agent --supervised</span></span>
+<span class="highlight-line"><span class="token output">             ├─3031 scdaemon --multi-server</span></span>
+<span class="highlight-line"><span class="token output">             └─3034 tpm2daemon --multi-server</span></span>
+<span class="highlight-line"><span class="token output"></span></span>
+<span class="highlight-line"><span class="token output">Mär 29 00:12:57 andreas-peac gpg-agent[3034]: ERROR:esys:src/tss2-esys/esys_iutil.c:394:iesys_handle_to_tpm_handle() Error: Esys invalid ESAPI handle (ff).</span></span>
+<span class="highlight-line"><span class="token output">Mär 29 00:12:57 andreas-peac gpg-agent[3034]: ERROR:esys:src/tss2-esys/esys_iutil.c:1105:esys_GetResourceObject() Unknown ESYS handle. ErrorCode (0x0007000b)</span></span>
+<span class="highlight-line"><span class="token output">Mär 29 00:12:57 andreas-peac gpg-agent[3034]: ERROR:esys:src/tss2-esys/esys_tr.c:522:Esys_TRSess_SetAttributes() Object not found ErrorCode (0x0007000b)</span></span>
+<span class="highlight-line"><span class="token output">Mär 29 00:12:57 andreas-peac gpg-agent[3034]: tpm2daemon[3034]: DBG: asking for PIN 'TPM Key Passphrase'</span></span>
+<span class="highlight-line"><span class="token output">Mär 29 00:12:58 andreas-peac gpg-agent[3034]: WARNING:esys:src/tss2-esys/api/Esys_Sign.c:311:Esys_Sign_Finish() Received TPM Error</span></span>
+<span class="highlight-line"><span class="token output">Mär 29 00:12:58 andreas-peac gpg-agent[3034]: ERROR:esys:src/tss2-esys/api/Esys_Sign.c:105:Esys_Sign() Esys Finish ErrorCode (0x000001d5)</span></span>
+<span class="highlight-line"><span class="token output">Mär 29 00:12:58 andreas-peac gpg-agent[3034]: TPM2_Sign failed with 469</span></span>
+<span class="highlight-line"><span class="token output">Mär 29 00:12:58 andreas-peac gpg-agent[3034]: tpm:parameter(1):structure is the wrong size</span></span>
+<span class="highlight-line"><span class="token output">Mär 29 00:12:58 andreas-peac gpg-agent[1316]: smartcard signing failed: Kartenfehler</span></span>
+<span class="highlight-line"><span class="token output">Mär 29 00:12:58 andreas-peac gpg-agent[1316]: ssh sign request failed: Kartenfehler &lt;Quelle nicht angegeben></span></span></code></pre>
 
     </div><p>The important bits here are <code class="language-plain">TPM2_Sign failed with 469</code> and <code class="language-plain">structure is the wrong size</code>.
 See here: <a href="https://lists.archive.carbon60.com/gnupg/devel/91138" class="external-link" target="_blank">lists.archive.carbon60.com/gnupg/devel/91138</a></p>
@@ -844,14 +844,14 @@ but I like the approach to specify the URL inside the data just better.</p>
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">pass insert <span class="token parameter variable">-m</span> someservice</span></span></span>
-<span class="highlight-line"><span class="token output">Enter contents of someservice and press Ctrl+D when finished:</span>
-<span class="highlight-line"></span>
-<span class="highlight-line">my-secret-password</span>
-<span class="highlight-line">login: my@email.com</span>
-<span class="highlight-line">url: someservice.com</span>
-<span class="highlight-line">[master 6e0d7a4] Add given password for someservice to store.</span>
-<span class="highlight-line"> 1 file changed, 2 insertions(+)</span>
-<span class="highlight-line"> create mode 100644 someservice.gpg</span></code></pre>
+<span class="highlight-line"><span class="token output">Enter contents of someservice and press Ctrl+D when finished:</span></span>
+<span class="highlight-line"><span class="token output"></span></span>
+<span class="highlight-line"><span class="token output">my-secret-password</span></span>
+<span class="highlight-line"><span class="token output">login: my@email.com</span></span>
+<span class="highlight-line"><span class="token output">url: someservice.com</span></span>
+<span class="highlight-line"><span class="token output">[master 6e0d7a4] Add given password for someservice to store.</span></span>
+<span class="highlight-line"><span class="token output"> 1 file changed, 2 insertions(+)</span></span>
+<span class="highlight-line"><span class="token output"> create mode 100644 someservice.gpg</span></span></code></pre>
 
     </div><h2 id="pass-otp" tabindex="-1">8.2. pass-otp <a class="header-anchor" href="#pass-otp" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h2>
 <p>There is also the neat <a href="https://archlinux.org/packages/community/any/pass-otp/" class="external-link" target="_blank">pass-otp</a> extension for pass, which can generate your 2FA numbers.
@@ -882,17 +882,17 @@ and the error message I got when signing a message was only visible in the Error
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash"><span class="token function">ls</span> <span class="token parameter variable">-lah</span> /usr/lib/libgpgme.so</span></span></span>
-<span class="highlight-line"><span class="token output">lrwxrwxrwx 1 root root 19 20. Mär 14:58 /usr/lib/libgpgme.so -> libgpgme.so.11.28.0*</span>
-<span class="highlight-line"></span>
-<span class="highlight-line"></span><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">gpgme-tool</span></span></span>
-<span class="highlight-line"><span class="token output">OK GPGME-Tool 1.19.0 ready</span>
-<span class="highlight-line">KEYLIST</span>
-<span class="highlight-line">D &lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?>%0A</span>
-<span class="highlight-line">D &lt;gpgme>%0A</span>
-<span class="highlight-line">D   &lt;keylist>%0A</span>
-<span class="highlight-line">D     &lt;key>%0A</span>
-<span class="highlight-line">D       &lt;revoked value="0x0" />%0A</span>
-<span class="highlight-line">D       &lt;expired value="0x0" />%0A</span></code></pre>
+<span class="highlight-line"><span class="token output">lrwxrwxrwx 1 root root 19 20. Mär 14:58 /usr/lib/libgpgme.so -> libgpgme.so.11.28.0*</span></span>
+<span class="highlight-line"><span class="token output"></span></span>
+<span class="highlight-line"><span class="token output"></span><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">gpgme-tool</span></span></span>
+<span class="highlight-line"><span class="token output">OK GPGME-Tool 1.19.0 ready</span></span>
+<span class="highlight-line"><span class="token output">KEYLIST</span></span>
+<span class="highlight-line"><span class="token output">D &lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?>%0A</span></span>
+<span class="highlight-line"><span class="token output">D &lt;gpgme>%0A</span></span>
+<span class="highlight-line"><span class="token output">D   &lt;keylist>%0A</span></span>
+<span class="highlight-line"><span class="token output">D     &lt;key>%0A</span></span>
+<span class="highlight-line"><span class="token output">D       &lt;revoked value="0x0" />%0A</span></span>
+<span class="highlight-line"><span class="token output">D       &lt;expired value="0x0" />%0A</span></span></code></pre>
 
     </div><p>Maybe in an incompatible version, because I have updated gpg manually..? I don't know, and I didn't investigate further.</p>
 <p>Update: After restarting my system and re-configuring the GPG key in Thunderbird I got it working.

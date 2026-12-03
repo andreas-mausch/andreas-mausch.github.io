@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Eleventy v3.0.0">
+    <meta name="generator" content="Eleventy v3.1.8">
     <title>Cast your screen to a Chromecast without Chrome</title>
     <link rel="stylesheet" href="/styles/style.css"/>
     <link rel="stylesheet" href="/styles/icons/iconism.css"/>
@@ -123,7 +123,7 @@ I was able to reduce it by setting the <code class="language-plain">keyint</code
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">./go-chromecast <span class="token function">ls</span></span></span></span>
-<span class="highlight-line"><span class="token output">1) device="2021/22 Philips UHD Android TV" device_name="Philips TV" address="192.168.1.23:8009" uuid="1234567890abcdef1234567890abcdef"</span></code></pre>
+<span class="highlight-line"><span class="token output">1) device="2021/22 Philips UHD Android TV" device_name="Philips TV" address="192.168.1.23:8009" uuid="1234567890abcdef1234567890abcdef"</span></span></code></pre>
 
     </div><div class="code-block">
     <button type="button" class="copy-to-clipboard">
@@ -163,16 +163,16 @@ It uses <a href="https://en.wikipedia.org/wiki/Avahi_(software)" class="external
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">avahi-browse <span class="token parameter variable">--verbose</span> --ignore-local <span class="token parameter variable">--resolve</span> <span class="token parameter variable">--terminate</span> _googlecast._tcp</span></span></span>
-<span class="highlight-line"><span class="token output">Server version: avahi 0.8; Host name: neonew-lenovo.local</span>
-<span class="highlight-line">E Ifce Prot Name                                          Type                 Domain</span>
-<span class="highlight-line">+ wlp1s0 IPv4 2021/22-Philips-UHD--1234567890abcdef1234567890abcdef _googlecast._tcp     local</span>
-<span class="highlight-line">= wlp1s0 IPv4 2021/22-Philips-UHD--1234567890abcdef1234567890abcdef _googlecast._tcp     local</span>
-<span class="highlight-line">   hostname = [1a2b3c4d-5e6f-1a2b-3c4d-5e6f1a2b3c4d.local]</span>
-<span class="highlight-line">   address = [192.168.1.23]</span>
-<span class="highlight-line">   port = [8009]</span>
-<span class="highlight-line">   txt = ["rs=Default Media Receiver" "nf=1" "bs=1A2B3C4D5E6F" "st=1" "ca=123456" "fn=Philips TV" "ic=/setup/icon.png" "md=2021/22 Philips UHD Android TV" "ve=05" "rm=" "cd=1A2B3C4D5E6F1A2B3C4D5E6F1A2B3C4D" "id=1234567890abcdef1234567890abcdef"]</span>
-<span class="highlight-line">: Cache exhausted</span>
-<span class="highlight-line">: All for now</span></code></pre>
+<span class="highlight-line"><span class="token output">Server version: avahi 0.8; Host name: neonew-lenovo.local</span></span>
+<span class="highlight-line"><span class="token output">E Ifce Prot Name                                          Type                 Domain</span></span>
+<span class="highlight-line"><span class="token output">+ wlp1s0 IPv4 2021/22-Philips-UHD--1234567890abcdef1234567890abcdef _googlecast._tcp     local</span></span>
+<span class="highlight-line"><span class="token output">= wlp1s0 IPv4 2021/22-Philips-UHD--1234567890abcdef1234567890abcdef _googlecast._tcp     local</span></span>
+<span class="highlight-line"><span class="token output">   hostname = [1a2b3c4d-5e6f-1a2b-3c4d-5e6f1a2b3c4d.local]</span></span>
+<span class="highlight-line"><span class="token output">   address = [192.168.1.23]</span></span>
+<span class="highlight-line"><span class="token output">   port = [8009]</span></span>
+<span class="highlight-line"><span class="token output">   txt = ["rs=Default Media Receiver" "nf=1" "bs=1A2B3C4D5E6F" "st=1" "ca=123456" "fn=Philips TV" "ic=/setup/icon.png" "md=2021/22 Philips UHD Android TV" "ve=05" "rm=" "cd=1A2B3C4D5E6F1A2B3C4D5E6F1A2B3C4D" "id=1234567890abcdef1234567890abcdef"]</span></span>
+<span class="highlight-line"><span class="token output">: Cache exhausted</span></span>
+<span class="highlight-line"><span class="token output">: All for now</span></span></code></pre>
 
     </div><p>Find all services available via avahi:</p>
 <div class="code-block">

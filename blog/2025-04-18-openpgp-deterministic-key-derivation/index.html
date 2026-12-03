@@ -4,7 +4,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="generator" content="Eleventy v3.0.0">
+    <meta name="generator" content="Eleventy v3.1.8">
     <title>OpenPGP: Deterministic Key Derivation via BIP39</title>
     <link rel="stylesheet" href="/styles/style.css"/>
     <link rel="stylesheet" href="/styles/icons/iconism.css"/>
@@ -99,45 +99,45 @@ Download it <a href="https://github.com/iancoleman/bip39/releases" class="extern
       <i class="icon icon-copy"></i>
     </button>
     <pre class="language-shell-session"><code class="language-shell-session"><span class="highlight-line"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">bip39key --user-id<span class="token operator">=</span><span class="token string">"TestUser &lt;testuser@email.com>"</span> <span class="token parameter variable">--format</span><span class="token operator">=</span>pgp <span class="token parameter variable">--armor</span> --use-concatenation --authorization-for-sign-key --output-filename<span class="token operator">=</span>key.pgp</span></span></span>
-<span class="highlight-line"><span class="token output">pitch angle zero rubber index domain nature undo engine scrub gate mosquito</span>
-<span class="highlight-line"></span>
-<span class="highlight-line"></span><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash"><span class="token function">cat</span> key.pgp</span></span></span>
-<span class="highlight-line"><span class="token output">-----BEGIN PGP PRIVATE KEY BLOCK-----</span>
-<span class="highlight-line">Version: GnuPG v2</span>
-<span class="highlight-line"></span>
-<span class="highlight-line">xVgESV+rKRYJKwYBBAHaRw8BAQdA0fdM6JaAoITPpTWGnr/</span>
-<span class="highlight-line">iwaWvZIUJUY1Ezm9fTAifq+4AAP44vavWJmATuhpsVLxu4Z7FlkPLE5BKmd7FYaJ</span>
-<span class="highlight-line">Et5bzmxH+zR1UZXN0VXNlciA8dGVzdHVzZXJAZW1haWwuY29tPsJ/</span>
-<span class="highlight-line">BBMWCAAxBQJJX6spCRA+dbZr6H+dYBYhBOXCfCBgRZ21UcXr9T51tmvof51gAhsD</span>
-<span class="highlight-line">Ah4BAwUAeAAAnS8A/0xKfiZThoxFTopic40T/2B17w8eZ8RE4Y7PDBkl2OioAP49</span>
-<span class="highlight-line">2ek0iRNYsK/cZ6be1brUHHEbS0L6LX/</span>
-<span class="highlight-line">uaTzLcS+wDsddBElfqykSCisGAQQBl1UBBQEBB0COnyJnGIk4q+3xVOXcnY9EHyF</span>
-<span class="highlight-line">ihc03UWb3JxS7fqmbaQMBCAkAAP9eb2CaNUcf3kKNh6u+3sd3P3Dj5lioLpAB5Gj</span>
-<span class="highlight-line">lkhhxkBEtwnwEGBYIAC4FAklfqykJED51tmvof51gFiEE5cJ8IGBFnbVRxev1PnW</span>
-<span class="highlight-line">2a+h/nWACGwwDBQB4AABK/AEAljT/</span>
-<span class="highlight-line">icU2XdKYpiMSP3bXjf6j082K+9SCrQKlGwtKHgoA/</span>
-<span class="highlight-line">RYGEl4LVEx1Ouc37gqnb/1kFXX461JVICDwrD6V0n8J</span>
-<span class="highlight-line">=a1bk</span>
-<span class="highlight-line">-----END PGP PRIVATE KEY BLOCK-----</span>
-<span class="highlight-line"></span>
-<span class="highlight-line"></span><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">sq inspect key.pgp</span></span></span>
-<span class="highlight-line"><span class="token output">key.pgp: Transferable Secret Key.</span>
-<span class="highlight-line"></span>
-<span class="highlight-line">      Fingerprint: E5C27C2060459DB551C5EBF53E75B66BE87F9D60</span>
-<span class="highlight-line">  Public-key algo: EdDSA</span>
-<span class="highlight-line">  Public-key size: 256 bits</span>
-<span class="highlight-line">       Secret key: Unencrypted</span>
-<span class="highlight-line">    Creation time: 2009-01-03 18:15:05 UTC</span>
-<span class="highlight-line">        Key flags: certification, signing</span>
-<span class="highlight-line"></span>
-<span class="highlight-line">           Subkey: 5CA1B2FDCEE8825C26417BAEFE3E1699CF296CD7</span>
-<span class="highlight-line">  Public-key algo: ECDH</span>
-<span class="highlight-line">  Public-key size: 256 bits</span>
-<span class="highlight-line">       Secret key: Unencrypted</span>
-<span class="highlight-line">    Creation time: 2009-01-03 18:15:05 UTC</span>
-<span class="highlight-line">        Key flags: transport encryption, data-at-rest encryption</span>
-<span class="highlight-line"></span>
-<span class="highlight-line">           UserID: TestUser &lt;testuser@email.com></span></code></pre>
+<span class="highlight-line"><span class="token output">pitch angle zero rubber index domain nature undo engine scrub gate mosquito</span></span>
+<span class="highlight-line"><span class="token output"></span></span>
+<span class="highlight-line"><span class="token output"></span><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash"><span class="token function">cat</span> key.pgp</span></span></span>
+<span class="highlight-line"><span class="token output">-----BEGIN PGP PRIVATE KEY BLOCK-----</span></span>
+<span class="highlight-line"><span class="token output">Version: GnuPG v2</span></span>
+<span class="highlight-line"><span class="token output"></span></span>
+<span class="highlight-line"><span class="token output">xVgESV+rKRYJKwYBBAHaRw8BAQdA0fdM6JaAoITPpTWGnr/</span></span>
+<span class="highlight-line"><span class="token output">iwaWvZIUJUY1Ezm9fTAifq+4AAP44vavWJmATuhpsVLxu4Z7FlkPLE5BKmd7FYaJ</span></span>
+<span class="highlight-line"><span class="token output">Et5bzmxH+zR1UZXN0VXNlciA8dGVzdHVzZXJAZW1haWwuY29tPsJ/</span></span>
+<span class="highlight-line"><span class="token output">BBMWCAAxBQJJX6spCRA+dbZr6H+dYBYhBOXCfCBgRZ21UcXr9T51tmvof51gAhsD</span></span>
+<span class="highlight-line"><span class="token output">Ah4BAwUAeAAAnS8A/0xKfiZThoxFTopic40T/2B17w8eZ8RE4Y7PDBkl2OioAP49</span></span>
+<span class="highlight-line"><span class="token output">2ek0iRNYsK/cZ6be1brUHHEbS0L6LX/</span></span>
+<span class="highlight-line"><span class="token output">uaTzLcS+wDsddBElfqykSCisGAQQBl1UBBQEBB0COnyJnGIk4q+3xVOXcnY9EHyF</span></span>
+<span class="highlight-line"><span class="token output">ihc03UWb3JxS7fqmbaQMBCAkAAP9eb2CaNUcf3kKNh6u+3sd3P3Dj5lioLpAB5Gj</span></span>
+<span class="highlight-line"><span class="token output">lkhhxkBEtwnwEGBYIAC4FAklfqykJED51tmvof51gFiEE5cJ8IGBFnbVRxev1PnW</span></span>
+<span class="highlight-line"><span class="token output">2a+h/nWACGwwDBQB4AABK/AEAljT/</span></span>
+<span class="highlight-line"><span class="token output">icU2XdKYpiMSP3bXjf6j082K+9SCrQKlGwtKHgoA/</span></span>
+<span class="highlight-line"><span class="token output">RYGEl4LVEx1Ouc37gqnb/1kFXX461JVICDwrD6V0n8J</span></span>
+<span class="highlight-line"><span class="token output">=a1bk</span></span>
+<span class="highlight-line"><span class="token output">-----END PGP PRIVATE KEY BLOCK-----</span></span>
+<span class="highlight-line"><span class="token output"></span></span>
+<span class="highlight-line"><span class="token output"></span><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash">sq inspect key.pgp</span></span></span>
+<span class="highlight-line"><span class="token output">key.pgp: Transferable Secret Key.</span></span>
+<span class="highlight-line"><span class="token output"></span></span>
+<span class="highlight-line"><span class="token output">      Fingerprint: E5C27C2060459DB551C5EBF53E75B66BE87F9D60</span></span>
+<span class="highlight-line"><span class="token output">  Public-key algo: EdDSA</span></span>
+<span class="highlight-line"><span class="token output">  Public-key size: 256 bits</span></span>
+<span class="highlight-line"><span class="token output">       Secret key: Unencrypted</span></span>
+<span class="highlight-line"><span class="token output">    Creation time: 2009-01-03 18:15:05 UTC</span></span>
+<span class="highlight-line"><span class="token output">        Key flags: certification, signing</span></span>
+<span class="highlight-line"><span class="token output"></span></span>
+<span class="highlight-line"><span class="token output">           Subkey: 5CA1B2FDCEE8825C26417BAEFE3E1699CF296CD7</span></span>
+<span class="highlight-line"><span class="token output">  Public-key algo: ECDH</span></span>
+<span class="highlight-line"><span class="token output">  Public-key size: 256 bits</span></span>
+<span class="highlight-line"><span class="token output">       Secret key: Unencrypted</span></span>
+<span class="highlight-line"><span class="token output">    Creation time: 2009-01-03 18:15:05 UTC</span></span>
+<span class="highlight-line"><span class="token output">        Key flags: transport encryption, data-at-rest encryption</span></span>
+<span class="highlight-line"><span class="token output"></span></span>
+<span class="highlight-line"><span class="token output">           UserID: TestUser &lt;testuser@email.com></span></span></code></pre>
 
     </div><h1 id="import-and-use-the-openpgp-key" tabindex="-1">4. Import and use the OpenPGP key <a class="header-anchor" href="#import-and-use-the-openpgp-key" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <div class="code-block">
