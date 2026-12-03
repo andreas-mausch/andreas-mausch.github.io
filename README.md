@@ -10,11 +10,27 @@ Based on [eleventy-sample](https://github.com/andreas-mausch/eleventy-sample).
 npm install
 ```
 
+## Use an installed Chromium for Mermaid
+
+Mermaid CLI uses Puppeteer to render diagrams during development and production builds.
+To use an existing Chromium installation instead of downloading Chrome, set
+`PUPPETEER_EXECUTABLE_PATH` locally. In Fish, with `chromium` available on `PATH`:
+
+```fish
+set -Ux PUPPETEER_EXECUTABLE_PATH (command -v chromium)
+```
+
+This exported universal variable persists across Fish sessions and applies to all
+projects launched from Fish. The browser path is not stored in the repository.
+
 ## Run local development server
 
 ```bash
 npm run dev
 ```
+
+The development server uses incremental builds. Restart it after adding new
+assets alongside posts so their passthrough-copy paths are registered.
 
 ## Production build
 

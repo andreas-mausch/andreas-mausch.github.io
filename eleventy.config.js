@@ -9,6 +9,7 @@ import postcss from "postcss"
 import tableOfContents from "eleventy-plugin-nesting-toc"
 import { readFileSync } from "fs"
 import yaml from "js-yaml"
+import { globSync } from "glob"
 
 import { date, isoDate, isoDateTime } from "./eleventy/dates.js"
 import { glob } from "./eleventy/files.js"
@@ -29,18 +30,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("images")
   eleventyConfig.addPassthroughCopy({ "node_modules/katex/dist/fonts": "styles/fonts" })
   eleventyConfig.addPassthroughCopy({ "node_modules/@fontsource-variable/raleway/files": "styles/fontsource" })
-  // Copy all non-processed files from the posts directories
-  eleventyConfig.addPassthroughCopy({ "posts": "blog" }, {
-    // Use this hack until https://github.com/11ty/eleventy/issues/1496 is fixed
-    // Ideally, we would filter for all template formats which have been added via addTemplateFormats()
-    // See also: https://github.com/11ty/eleventy/issues/1483
-    filter: path => {
-      return !path.endsWith(".md")
-        && !path.endsWith(".json")
-        && !path.endsWith(".ts")
-        && !path.endsWith(".html")
+  // Register assets individually so incremental builds do not classify templates as copies.
+  // New assets require restarting the development server.
+  for (const file of globSync("posts/**/*", { nodir: true, dot: true })) {
+    if (!/\.(md|json|ts|html)$/.test(file)) {
+      eleventyConfig.addPassthroughCopy({
+        [file]: file.replace(/^posts\//, "blog/")
+      })
     }
-  })
+  }
 
   eleventyConfig.addLayoutAlias("page", "layouts/page.njk")
   eleventyConfig.addLayoutAlias("post", "layouts/post.njk")
