@@ -36,6 +36,11 @@ There is one blog post for each feature to demonstrate it.
 
 # Development
 
+## Requirements
+
+- A current Node.js LTS release.
+- npm and Chromium/Chrome for Mermaid rendering.
+
 ## Install dependencies
 
 ```

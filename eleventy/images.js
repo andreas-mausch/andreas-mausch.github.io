@@ -1,5 +1,6 @@
 import image from "@11ty/eleventy-img"
 import { imageSize } from "image-size"
+import { readFileSync } from "node:fs"
 import * as path from "path"
 
 const thumbnailWidth = 300
@@ -15,8 +16,7 @@ const imageMetadata = src => {
       return `${name}-${hash}-${width}.${format}`
     }
   }
-  image(src, options)
-  return image.statsSync(src, options)
+  return image(src, options)
 }
 
 function relativeFile(src, page) {
@@ -27,8 +27,8 @@ function relativeFileFilter(src) {
   return path.join(this.context.environments.page.url, src)
 }
 
-function findThumbnail(src, page = this.page) {
-  const metadata = imageMetadata(relativeFile(src, page))
+async function findThumbnail(src, page = this.page) {
+  const metadata = await imageMetadata(relativeFile(src, page))
 
   return metadata.jpeg
     ?.filter(img => img.width <= thumbnailWidth)
@@ -38,8 +38,7 @@ function findThumbnail(src, page = this.page) {
 
 function findImage(src, page = this.page) {
   const filename = relativeFile(src, page)
-  imageMetadata(filename)
-  const dimensions = imageSize(filename)
+  const dimensions = imageSize(readFileSync(filename))
 
   return {
     width: dimensions.width,
@@ -48,8 +47,8 @@ function findImage(src, page = this.page) {
   }
 }
 
-function thumbnail(src, alt, page = this.page) {
-  const thumbnail = findThumbnail(src, page)
+async function thumbnail(src, alt, page = this.page) {
+  const thumbnail = await findThumbnail(src, page)
 
   if (!thumbnail) {
     return
@@ -62,8 +61,8 @@ function imageUrl(src, page = this.page) {
   return image.url
 }
 
-function clickableThumbnail(src, alt, page = this.page) {
-  const img = thumbnail(src, alt, page)
+async function clickableThumbnail(src, alt, page = this.page) {
+  const img = await thumbnail(src, alt, page)
   const largestImageUrl = imageUrl(src, page)
   return `<a href="${largestImageUrl}" target="_blank">${img}</a>`
 }
@@ -80,14 +79,14 @@ function videoShortcode(src, type, attributes = "autoplay muted loop") {
   </video>`
 }
 
-function carousel(srcs) {
+async function carousel(srcs) {
   if (!srcs || srcs.length === 0) {
     throw new Error("srcs is undefined or empty")
   }
 
   let slider = "<div class=\"swiffy-slider slider-indicators-sm slider-indicators-dark slider-indicators-outside slider-indicators-round slider-indicators-highlight slider-nav-dark slider-nav-chevron slider-item-ratio-contain\">"
   slider += "<ul class=\"slider-container\">"
-  for (const thumbnail of srcs.map(src => clickableThumbnail(src, "Slider image", this.context.environments.page))) {
+  for (const thumbnail of await Promise.all(srcs.map(src => clickableThumbnail(src, "Slider image", this.context.environments.page)))) {
     slider += `<li>${thumbnail}</li>`
   }
   slider += "</ul>"

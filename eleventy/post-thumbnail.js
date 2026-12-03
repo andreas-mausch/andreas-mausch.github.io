@@ -1,7 +1,7 @@
 import { existsSync } from "fs"
 import { imageShortcode, relativeFile, thumbnail } from "./images.js"
 
-export default post => {
+export default async post => {
   if (post.inputPath) {
     if (!post.inputPath.endsWith("/index.md")) {
       return ""
