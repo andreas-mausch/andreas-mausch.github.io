@@ -5,7 +5,8 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 
 async function generateIconFont() {
   const output = "./_site/styles/icons/"
-  const manifest = `${output}.cache-sha256`
+  const cache = "./_site/.cache"
+  const manifest = `${cache}/icon-font`
   const config = readFileSync("./icon-font.json", "utf8")
   const inputs = [
     config,
@@ -22,6 +23,8 @@ async function generateIconFont() {
   }
 
   mkdirp.sync(output)
+  mkdirp.sync(cache)
+  rmSync(`${output}.cache-sha256`, { force: true })
   rmSync(manifest, { force: true })
   await iconism({
     output,
