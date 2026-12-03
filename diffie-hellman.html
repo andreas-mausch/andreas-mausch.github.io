@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diffie-Hellman – der ganze Austausch auf einen Blick</title>
+<style>
+:root{--bg:#f5f6f0;--ink:#203633;--muted:#64756f;--line:#d8e0d5;--alice:#25745d;--bob:#416d9b;--gold:#946424}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:32px 24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px;font-size:13px}header a{color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--alice);font-weight:750}h1{font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-1.8px;margin:25px 0 17px}h1 span{color:var(--alice)}.intro{max-width:720px;line-height:1.7;color:var(--muted);font-size:16px}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin:28px 0 20px;padding:17px 20px;background:white;border:1px solid var(--line);border-radius:12px}button{font:inherit;font-size:13px;font-weight:650;background:var(--alice);color:white;border:0;border-radius:7px;padding:12px 18px;cursor:pointer}button:hover{filter:brightness(.92)}label{font-size:13px;display:flex;gap:9px;align-items:center}input{width:65px;font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px}#status{font-size:12px;color:var(--muted);flex:1;min-width:180px}.board{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.heads,.row{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:20px;padding:19px 24px}.heads{background:#f9faf6;border-bottom:1px solid var(--line);text-align:center}.heads strong{display:block;font-size:21px}.heads small{color:var(--muted);font-size:11px}.heads .middle strong{font-size:14px;margin-top:5px}.alice{color:var(--alice)}.bob{color:var(--bob)}.row{border-bottom:1px solid #edf0e9;position:relative;transition:background .3s}.row:last-child{border:0}.row.active{background:#fff8e8;box-shadow:inset 4px 0 #c08a36}.cell{padding:12px 15px;border:1px solid var(--line);border-radius:9px;background:#fafbf7;align-self:center}.cell.private{background:#eef5ef;border-color:#d4e5d7}.cell.bob.private{background:#eff4fa;border-color:#d8e3f0}.cell.result{background:#e3f1e6;border-color:#a8cbb0}.cell small{display:block;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}.formula{font-family:ui-monospace,Consolas,monospace;font-size:clamp(13px,1.7vw,18px);line-height:1.7}.cell p{font-size:11px;line-height:1.5;color:var(--muted);margin:7px 0 0}.center{align-self:center;text-align:center;font-size:12px;line-height:1.6;color:var(--muted)}.number{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#edf0e8;font-size:11px;color:var(--ink);margin-bottom:7px}.center strong{display:block;font-size:13px;color:var(--ink)}.packet{color:var(--gold);border-top:2px solid #d7b67b;border-bottom:2px solid #d7b67b;padding:8px 0;margin:8px 0;font-family:ui-monospace,monospace;font-size:15px}.active .packet{animation:travel .7s ease}.packet.reverse{animation-direction:reverse}.network-note{font-size:10px}.empty{text-align:center;font-size:12px;color:var(--muted);align-self:center}.observer{display:flex;align-items:center;gap:20px;background:#f8f2e7;border:1px solid #e7d7b8;border-radius:11px;padding:18px 22px;margin-top:18px;font-size:13px}.observer p{margin:5px 0;font-size:12px;color:var(--muted)}.observer code{font-size:14px;line-height:1.9}.details{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin-top:38px}.details h2{font-size:22px;letter-spacing:-.5px}.details p{font-size:14px;line-height:1.8;color:var(--muted)}.proof{background:white;border:1px solid var(--line);border-radius:9px;padding:17px;font-family:ui-monospace,monospace;font-size:14px;line-height:1.9}.warning{margin-top:30px;border-top:1px solid var(--line);padding-top:22px;font-size:12px;color:var(--muted);line-height:1.9}.warning strong{color:var(--ink)}footer{margin-top:25px;font-size:11px;color:var(--muted)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #be914b;outline-offset:4px}@keyframes travel{from{opacity:.2;transform:translateX(-15px)}to{opacity:1;transform:translateX(0)}}@media(max-width:700px){main{padding:20px 12px}.heads,.row{gap:7px;padding:14px 9px;grid-template-columns:1fr .85fr 1fr}.cell{padding:9px 7px}.formula{font-size:12px}.center{font-size:10px}.center strong{font-size:11px}.packet{font-size:12px}.heads strong{font-size:18px}.heads .middle strong{font-size:11px}.details{grid-template-columns:1fr;gap:10px}.observer{display:block}.toolbar{gap:12px;padding:14px}.intro{font-size:14px}.cell p{font-size:10px}h1{letter-spacing:-1px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main>
+<header><strong>DH / einfach erklärt</strong><label>🌐 <select id="language" aria-label="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select></label></header>
+<p class="eyebrow" style="margin-top:34px">DER GANZE ABLAUF AUF EINEN BLICK</p>
+<h1>Diffie-Hellman<br><span>Ein gemeinsames Geheimnis. Ohne es zu verschicken.</span></h1>
+<p class="intro">Lies von oben nach unten: links rechnet Alice, rechts rechnet Bob. Nur die Pfeile in der Mitte gehen übers Netz. <strong>Alle Rechnungen bleiben sichtbar – kein Weiter-Klicken nötig.</strong></p>
+<div class="toolbar"><button id="play">▶ Austausch animieren</button><label>Alices a <input id="a" type="number" min="2" max="9" value="3"></label><label>Bobs b <input id="b" type="number" min="2" max="9" value="4"></label><span id="status" aria-live="polite">Wähle kleine Geheimzahlen oder starte die Animation.</span></div>
+<section class="board" aria-label="Ablauf des Diffie-Hellman-Austauschs">
+<div class="heads"><div><strong class="alice">Alice</strong><small>ihr Gerät · ihre Geheimnisse</small></div><div class="middle"><strong>Öffentliches Netz</strong><small>hier kann jeder mitlesen</small></div><div><strong class="bob">Bob</strong><small>sein Gerät · seine Geheimnisse</small></div></div>
+<div id="rows"></div>
+</section>
+<aside class="observer"><div><strong>Was ein passiver Lauscher sieht</strong><p>Alle übertragenen Zahlen. Aber keine privaten Exponenten.</p></div><div><code id="seen"></code><p id="not-seen"></p></div></aside>
+<section class="details"><article><p class="eyebrow">RESTRECHNUNG STATT ZAUBEREI</p><h2>Was bedeutet „mod 11“?</h2><p>Teile durch 11 und behalte nur den Rest.<br><strong>16 mod 11 = 5</strong>, denn 16 = 1 × 11 + 5.<br><strong>125 mod 11 = 4</strong>, denn 125 = 11 × 11 + 4.</p><p><strong>p = 11 muss hier prim sein.</strong> Die Basis g = 2 ist für dieses Beispiel geeignet. Die privaten Exponenten a und b müssen nicht prim sein – b = 4 ist völlig in Ordnung.</p></article><article><p class="eyebrow">WARUM DAS GLEICHE HERAUSKOMMT</p><h2>Die Reihenfolge ist egal.</h2><div class="proof" id="proof"></div><p>Beide rechnen letztlich g hoch (a × b), jeweils mit Rest modulo p. Ob man zuerst mit a oder mit b potenziert, ändert den Rest nicht. <strong>Das gemeinsame Ergebnis wird niemals verschickt.</strong></p></article></section>
+<section class="warning"><strong>Wichtig: Das ist ein Lernbeispiel, keine sichere Anwendung.</strong> Mit diesen kleinen Zahlen kann ein Lauscher die Geheimzahlen leicht durch Ausprobieren finden. Echte Verfahren verwenden geeignete große Gruppen. Diffie-Hellman allein schützt außerdem nicht gegen aktive Man-in-the-Middle-Angriffe: Die Identität der Gegenseite muss zusätzlich authentifiziert werden. Aus dem gemeinsamen Geheimnis wird anschließend mit einer Schlüsselableitungsfunktion ein Schlüssel gewonnen; erst damit werden Nachrichten verschlüsselt. Die Parameter sind in echten Protokollen oft bereits festgelegt, und die beiden öffentlichen Werte können auch in anderer Reihenfolge ausgetauscht werden.</section>
+<footer>Offline nutzbar · keine externen Ressourcen · keine Datenübertragung durch diese Website</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let language = "de";
+// Each entry contains the German original followed by English, French and Spanish.
+const translations = [
+ ["Diffie-Hellman – der ganze Austausch auf einen Blick","Diffie-Hellman – the whole exchange at a glance","Diffie-Hellman – tout l’échange en un coup d’œil","Diffie-Hellman – todo el intercambio de un vistazo"],
+ ["DH / einfach erklärt","DH / simply explained","DH / expliqué simplement","DH / explicado de forma sencilla"],
+ ["DER GANZE ABLAUF AUF EINEN BLICK","THE WHOLE PROCESS AT A GLANCE","TOUT LE PROCESSUS EN UN COUP D’ŒIL","TODO EL PROCESO DE UN VISTAZO"],
+ ["Zwei Geräte.","Two devices.","Deux appareils.","Dos dispositivos."],
+ ["Ein gemeinsames Geheimnis. Ohne es zu verschicken.","A shared secret. Without sending it.","Un secret commun. Sans le transmettre.","Un secreto compartido. Sin enviarlo."],
+ ["Lies von oben nach unten: links rechnet Alice, rechts rechnet Bob. Nur die Pfeile in der Mitte gehen übers Netz. ","Read from top to bottom: Alice calculates on the left, Bob on the right. Only the arrows in the middle travel over the network. ","Lisez de haut en bas : Alice calcule à gauche, Bob à droite. Seules les flèches du milieu passent par le réseau. ","Lee de arriba abajo: Alice calcula a la izquierda, Bob a la derecha. Solo las flechas del centro pasan por la red. "],
+ ["Alle Rechnungen bleiben sichtbar – kein Weiter-Klicken nötig.","All calculations stay visible – no clicking through steps.","Tous les calculs restent visibles – inutile de cliquer pour avancer.","Todos los cálculos permanecen visibles: no hace falta avanzar con clics."],
+ ["Alices a ","Alice’s a ","a d’Alice ","a de Alice "],["Bobs b ","Bob’s b ","b de Bob ","b de Bob "],
+ ["ihr Gerät · ihre Geheimnisse","her device · her secrets","son appareil · ses secrets","su dispositivo · sus secretos"],
+ ["sein Gerät · seine Geheimnisse","his device · his secrets","son appareil · ses secrets","su dispositivo · sus secretos"],
+ ["Öffentliches Netz","Public network","Réseau public","Red pública"],
+ ["hier kann jeder mitlesen","anyone can listen here","tout le monde peut écouter ici","cualquiera puede escuchar aquí"],
+ ["Ablauf des Diffie-Hellman-Austauschs","Diffie-Hellman exchange flow","Déroulement de l’échange Diffie-Hellman","Proceso del intercambio Diffie-Hellman"],
+ ["Was ein passiver Lauscher sieht","What a passive eavesdropper sees","Ce que voit une personne qui écoute passivement","Lo que ve un observador pasivo"],
+ ["Alle übertragenen Zahlen. Aber keine privaten Exponenten.","All transmitted numbers. But no private exponents.","Tous les nombres transmis. Mais aucun exposant privé.","Todos los números transmitidos. Pero ningún exponente privado."],
+ ["RESTRECHNUNG STATT ZAUBEREI","REMAINDERS, NOT MAGIC","DES RESTES, PAS DE MAGIE","RESTOS, NO MAGIA"],
+ ["Was bedeutet „mod 11“?","What does “mod 11” mean?","Que signifie « mod 11 » ?","¿Qué significa «mod 11»?"],
+ ["Teile durch 11 und behalte nur den Rest.","Divide by 11 and keep only the remainder.","Divisez par 11 et gardez uniquement le reste.","Divide entre 11 y conserva solo el resto."],
+ [", denn 16 = 1 × 11 + 5.",", because 16 = 1 × 11 + 5.",", car 16 = 1 × 11 + 5.",", porque 16 = 1 × 11 + 5."],
+ [", denn 125 = 11 × 11 + 4.",", because 125 = 11 × 11 + 4.",", car 125 = 11 × 11 + 4.",", porque 125 = 11 × 11 + 4."],
+ ["p = 11 muss hier prim sein.","Here, p = 11 must be prime.","Ici, p = 11 doit être premier.","Aquí, p = 11 debe ser primo."],
+ [" Die Basis g = 2 ist für dieses Beispiel geeignet. Die privaten Exponenten a und b müssen nicht prim sein – b = 4 ist völlig in Ordnung."," The base g = 2 is suitable for this example. The private exponents a and b need not be prime – b = 4 is perfectly fine."," La base g = 2 convient à cet exemple. Les exposants privés a et b ne doivent pas être premiers : b = 4 convient parfaitement."," La base g = 2 es adecuada para este ejemplo. Los exponentes privados a y b no tienen que ser primos: b = 4 es perfectamente válido."],
+ ["WARUM DAS GLEICHE HERAUSKOMMT","WHY THE RESULTS MATCH","POURQUOI LES RÉSULTATS SONT IDENTIQUES","POR QUÉ COINCIDEN LOS RESULTADOS"],
+ ["Die Reihenfolge ist egal.","The order does not matter.","L’ordre n’a pas d’importance.","El orden no importa."],
+ ["Beide rechnen letztlich g hoch (a × b), jeweils mit Rest modulo p. Ob man zuerst mit a oder mit b potenziert, ändert den Rest nicht. ","Both ultimately calculate g to the power (a × b), taking the remainder modulo p. Raising to a first or b first does not change the remainder. ","Les deux calculent finalement g à la puissance (a × b), avec le reste modulo p. Appliquer d’abord l’exposant a ou b ne change pas le reste. ","Ambos calculan finalmente g elevado a (a × b), tomando el resto módulo p. Elevar primero a a o a b no cambia el resto. "],
+ ["Das gemeinsame Ergebnis wird niemals verschickt.","The shared result is never sent.","Le résultat commun n’est jamais envoyé.","El resultado compartido nunca se envía."],
+ ["Wichtig: Das ist ein Lernbeispiel, keine sichere Anwendung.","Important: this is a learning example, not a secure application.","Important : ceci est un exemple pédagogique, pas une application sécurisée.","Importante: este es un ejemplo educativo, no una aplicación segura."],
+ [" Mit diesen kleinen Zahlen kann ein Lauscher die Geheimzahlen leicht durch Ausprobieren finden. Echte Verfahren verwenden geeignete große Gruppen. Diffie-Hellman allein schützt außerdem nicht gegen aktive Man-in-the-Middle-Angriffe: Die Identität der Gegenseite muss zusätzlich authentifiziert werden. Aus dem gemeinsamen Geheimnis wird anschließend mit einer Schlüsselableitungsfunktion ein Schlüssel gewonnen; erst damit werden Nachrichten verschlüsselt. Die Parameter sind in echten Protokollen oft bereits festgelegt, und die beiden öffentlichen Werte können auch in anderer Reihenfolge ausgetauscht werden."," With these small numbers, an eavesdropper can easily find the private numbers by trial and error. Real implementations use suitable large groups. Diffie-Hellman alone also does not protect against active man-in-the-middle attacks: the other party’s identity must additionally be authenticated. A key derivation function then derives a key from the shared secret; only then are messages encrypted using that key. Real protocols often specify the parameters in advance, and the two public values can also be exchanged in a different order."," Avec ces petits nombres, une personne qui écoute peut facilement retrouver les nombres secrets par essais successifs. Les implémentations réelles utilisent de grands groupes adaptés. Diffie-Hellman seul ne protège pas non plus contre les attaques actives de l’homme du milieu : l’identité de l’autre partie doit aussi être authentifiée. Une fonction de dérivation de clé produit ensuite une clé à partir du secret commun ; c’est avec cette clé que les messages sont chiffrés. Les protocoles réels fixent souvent les paramètres à l’avance, et les deux valeurs publiques peuvent aussi être échangées dans un autre ordre."," Con estos números pequeños, un observador puede encontrar fácilmente los números secretos probando posibilidades. Las implementaciones reales usan grupos grandes adecuados. Diffie-Hellman por sí solo tampoco protege contra ataques activos de intermediario: también debe autenticarse la identidad de la otra parte. Después, una función de derivación de claves obtiene una clave a partir del secreto compartido; solo entonces se cifran los mensajes con esa clave. Los protocolos reales suelen fijar los parámetros de antemano, y los dos valores públicos también pueden intercambiarse en otro orden."],
+ ["Offline nutzbar · keine externen Ressourcen · keine Datenübertragung durch diese Website","Works offline · no external resources · this website transmits no data","Utilisable hors ligne · aucune ressource externe · ce site ne transmet aucune donnée","Funciona sin conexión · sin recursos externos · este sitio no transmite datos"],
+ ["Öffentliche Parameter","Public parameters","Paramètres publics","Parámetros públicos"],
+ ["p: Primzahl.<br>g: geeignete Basis (Generator), muss nicht prim sein.","p: prime number.<br>g: suitable base (generator), need not be prime.","p : nombre premier.<br>g : base adaptée (générateur), pas forcément première.","p: número primo.<br>g: base adecuada (generador), no tiene que ser prima."],
+ ["Spielregeln vereinbaren","Agree on the rules","Fixer les règles","Acordar las reglas"],
+ ["Alice sendet die Parameter an Bob.","Alice sends the parameters to Bob.","Alice envoie les paramètres à Bob.","Alice envía los parámetros a Bob."],
+ ["Privat · bleibt hier","Private · stays here","Privé · reste ici","Privado · se queda aquí"],
+ ["Alice wählt ihre Geheimzahl.","Alice chooses her private number.","Alice choisit son nombre secret.","Alice elige su número secreto."],
+ ["Bob wählt seine Geheimzahl.","Bob chooses his private number.","Bob choisit son nombre secret.","Bob elige su número secreto."],
+ ["Geheimzahlen wählen","Choose private numbers","Choisir les nombres secrets","Elegir números secretos"],
+ ["Keine Übertragung.","No transmission.","Aucune transmission.","Sin transmisión."],
+ ["Lokal berechnen","Calculate locally","Calculer localement","Calcular localmente"],
+ ["A darf öffentlich werden.","A can be public.","A peut être public.","A puede ser público."],
+ ["B darf öffentlich werden.","B can be public.","B peut être public.","B puede ser público."],
+ ["Öffentliche Werte berechnen","Calculate public values","Calculer les valeurs publiques","Calcular los valores públicos"],
+ ["Alice sendet","Alice sends","Alice envoie","Alice envía"],["Bob sendet","Bob sends","Bob envoie","Bob envía"],
+ ["Alice empfängt","Alice receives","Alice reçoit","Alice recibe"],["Bob empfängt","Bob receives","Bob reçoit","Bob recibe"],
+ ["Nicht ihre Geheimzahl a = ","Not her private number a = ","Pas son nombre secret a = ","No su número secreto a = "],
+ ["Nicht seine Geheimzahl b = ","Not his private number b = ","Pas son nombre secret b = ","No su número secreto b = "],
+ ["Auch der Lauscher sieht A.","The eavesdropper also sees A.","La personne qui écoute voit aussi A.","El observador también ve A."],
+ ["Auch der Lauscher sieht B.","The eavesdropper also sees B.","La personne qui écoute voit aussi B.","El observador también ve B."],
+ ["Er behält diesen Wert für Schritt 6.","He keeps this value for step 6.","Il garde cette valeur pour l’étape 6.","Guarda este valor para el paso 6."],
+ ["Sie behält diesen Wert für Schritt 6.","She keeps this value for step 6.","Elle garde cette valeur pour l’étape 6.","Guarda este valor para el paso 6."],
+ ["Empfangenen Wert hoch eigene Geheimzahl","Received value raised to own private number","Valeur reçue à la puissance du nombre secret personnel","Valor recibido elevado al número secreto propio"],
+ ["Geheimnis = ","Secret = ","Secret = ","Secreto = "],
+ ["Lokal berechnet. Bleibt auf Alices Gerät.","Calculated locally. Stays on Alice’s device.","Calculé localement. Reste sur l’appareil d’Alice.","Calculado localmente. Se queda en el dispositivo de Alice."],
+ ["Lokal berechnet. Bleibt auf Bobs Gerät.","Calculated locally. Stays on Bob’s device.","Calculé localement. Reste sur l’appareil de Bob.","Calculado localmente. Se queda en el dispositivo de Bob."],
+ ["Keine Übertragung","No transmission","Aucune transmission","Sin transmisión"],
+ ["Das gemeinsame Geheimnis<br>wird nicht verschickt.","The shared secret<br>is not sent.","Le secret commun<br>n’est pas envoyé.","El secreto compartido<br>no se envía."],
+ ["Nicht übertragen: a = ","Not transmitted: a = ","Non transmis : a = ","No transmitidos: a = "],
+ [" und das gemeinsame Geheimnis "," and the shared secret "," et le secret commun "," y el secreto compartido "],
+ ["Beide: ","Both: ","Les deux : ","Ambos: "],
+ ["▶ Austausch animieren","▶ Animate exchange","▶ Animer l’échange","▶ Animar intercambio"],
+ ["■ Animation stoppen","■ Stop animation","■ Arrêter l’animation","■ Detener animación"],
+ ["↺ Noch einmal animieren","↺ Animate again","↺ Animer à nouveau","↺ Animar de nuevo"],
+ ["Bitte ganze Zahlen zwischen 2 und 9 eingeben.","Please enter whole numbers between 2 and 9.","Veuillez saisir des entiers entre 2 et 9.","Introduce números enteros entre 2 y 9."],
+ ["Alles sichtbar. Die Animation hebt nur den Ablauf hervor.","Everything is visible. The animation only highlights the flow.","Tout est visible. L’animation souligne seulement le déroulement.","Todo está visible. La animación solo resalta el proceso."],
+ ["Animation gestoppt. Der ganze Ablauf bleibt sichtbar.","Animation stopped. The whole process stays visible.","Animation arrêtée. Tout le processus reste visible.","Animación detenida. Todo el proceso sigue visible."],
+ ["Alice sendet die öffentlichen Parameter.","Alice sends the public parameters.","Alice envoie les paramètres publics.","Alice envía los parámetros públicos."],
+ ["Beide wählen private Geheimzahlen. Nichts wird gesendet.","Both choose private numbers. Nothing is sent.","Les deux choisissent des nombres secrets. Rien n’est envoyé.","Ambos eligen números secretos. No se envía nada."],
+ ["Beide berechnen ihre öffentlichen Werte lokal.","Both calculate their public values locally.","Les deux calculent leurs valeurs publiques localement.","Ambos calculan sus valores públicos localmente."],
+ ["Alice sendet A an Bob.","Alice sends A to Bob.","Alice envoie A à Bob.","Alice envía A a Bob."],
+ ["Bob sendet B an Alice.","Bob sends B to Alice.","Bob envoie B à Alice.","Bob envía B a Alice."],
+ ["Beide berechnen das gemeinsame Geheimnis. Es wird nicht gesendet.","Both calculate the shared secret. It is not sent.","Les deux calculent le secret commun. Il n’est pas envoyé.","Ambos calculan el secreto compartido. No se envía."]
+];
+// One pass over the original prevents translated text from being translated again.
+const translationPattern = new RegExp(translations.map(r=>r[0]).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");
+const dictionary = new Map(translations.map(r=>[r[0],r]));
+function t(text){const column={de:0,en:1,fr:2,es:3}[language];return text.replace(translationPattern,source=>dictionary.get(source)[column]);}
+const staticTexts=[];
+const walker=document.createTreeWalker(document.querySelector("main"),NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){const node=walker.currentNode;if(!node.parentElement.closest("#language, #rows, #status, #play, #seen, #not-seen, #proof"))staticTexts.push([node,node.nodeValue]);}
+const originalTitle=document.title;
+function translateStatic(){staticTexts.forEach(([node,source])=>node.nodeValue=t(source));document.title=t(originalTitle);document.documentElement.lang=language;document.querySelector(".board").setAttribute("aria-label",t("Ablauf des Diffie-Hellman-Austauschs"));}
+let timer = null, current = -1;
+function modPow(x,n){let r=1;for(let i=0;i<n;i++)r=r*x%11;return r;}
+function cell(label,formula,extra="",classes=""){return `<div class="cell ${classes}"><small>${t(label)}</small><div class="formula">${t(formula)}</div>${extra?`<p>${t(extra)}</p>`:""}</div>`;}
+function middle(n,title,content){return `<div class="center"><span class="number">${n}</span><strong>${t(title)}</strong>${t(content)}</div>`;}
+function status(text){$("status").textContent=t(text);}
+function stop(){clearInterval(timer);timer=null;current=-1;$("play").textContent=t("▶ Austausch animieren");document.querySelectorAll(".row").forEach(r=>r.classList.remove("active"));}
+function render(){
+ const a=Number($("a").value),b=Number($("b").value);
+ if(!Number.isInteger(a)||!Number.isInteger(b)||a<2||a>9||b<2||b>9){stop();status("Bitte ganze Zahlen zwischen 2 und 9 eingeben.");return;}
+ stop();const A=modPow(2,a),B=modPow(2,b),k=modPow(B,a);
+ const rows=[
+ [cell("Öffentliche Parameter","p = 11<br>g = 2","p: Primzahl.<br>g: geeignete Basis (Generator), muss nicht prim sein."),middle(1,"Spielregeln vereinbaren",'<div class="packet">p = 11, g = 2 →</div><span class="network-note">Alice sendet die Parameter an Bob.</span>'),cell("Öffentliche Parameter","p = 11<br>g = 2","p: Primzahl.<br>g: geeignete Basis (Generator), muss nicht prim sein.")],
+ [cell("Privat · bleibt hier",`a = ${a}`,"Alice wählt ihre Geheimzahl.","private alice"),middle(2,"Geheimzahlen wählen","Keine Übertragung."),cell("Privat · bleibt hier",`b = ${b}`,"Bob wählt seine Geheimzahl.","private bob")],
+ [cell("Lokal berechnen",`A = g<sup>a</sup> mod p<br>A = 2<sup>${a}</sup> mod 11<br><strong>A = ${A}</strong>`,"A darf öffentlich werden.","alice"),middle(3,"Öffentliche Werte berechnen","Keine Übertragung."),cell("Lokal berechnen",`B = g<sup>b</sup> mod p<br>B = 2<sup>${b}</sup> mod 11<br><strong>B = ${B}</strong>`,"B darf öffentlich werden.","bob")],
+ [cell("Alice sendet",`A = ${A}`,`Nicht ihre Geheimzahl a = ${a}.`,"alice"),middle(4,"Alice → Bob",`<div class="packet">A = ${A} →</div><span class="network-note">Auch der Lauscher sieht A.</span>`),cell("Bob empfängt",`A = ${A}`,"Er behält diesen Wert für Schritt 6.","bob")],
+ [cell("Alice empfängt",`B = ${B}`,"Sie behält diesen Wert für Schritt 6.","alice"),middle(5,"Bob → Alice",`<div class="packet reverse">← B = ${B}</div><span class="network-note">Auch der Lauscher sieht B.</span>`),cell("Bob sendet",`B = ${B}`,`Nicht seine Geheimzahl b = ${b}.`,"bob")],
+ [cell("Empfangenen Wert hoch eigene Geheimzahl",`B<sup>a</sup> mod 11<br>= ${B}<sup>${a}</sup> mod 11<br><strong>Geheimnis = ${k}</strong>`,"Lokal berechnet. Bleibt auf Alices Gerät.","result alice"),middle(6,"Keine Übertragung","Das gemeinsame Geheimnis<br>wird nicht verschickt."),cell("Empfangenen Wert hoch eigene Geheimzahl",`A<sup>b</sup> mod 11<br>= ${A}<sup>${b}</sup> mod 11<br><strong>Geheimnis = ${k}</strong>`,"Lokal berechnet. Bleibt auf Bobs Gerät.","result bob")]
+ ];
+ $("rows").innerHTML=rows.map((r,i)=>`<div class="row" data-index="${i}">${r.join("")}</div>`).join("");
+ $("seen").textContent=`p = 11 · g = 2 · A = ${A} · B = ${B}`;
+ $("not-seen").textContent=t(`Nicht übertragen: a = ${a}, b = ${b} und das gemeinsame Geheimnis ${k}.`);
+ $("proof").innerHTML=t(`Alice: (g<sup>b</sup>)<sup>a</sup> → g<sup>b × a</sup><br>Bob:   (g<sup>a</sup>)<sup>b</sup> → g<sup>a × b</sup><br>Beide: 2<sup>${a*b}</sup> mod 11 = <strong>${k}</strong>`);
+ status("Alles sichtbar. Die Animation hebt nur den Ablauf hervor.");
+}
+const descriptions=["1 / 6 · Alice sendet die öffentlichen Parameter.","2 / 6 · Beide wählen private Geheimzahlen. Nichts wird gesendet.","3 / 6 · Beide berechnen ihre öffentlichen Werte lokal.","4 / 6 · Alice sendet A an Bob.","5 / 6 · Bob sendet B an Alice.","6 / 6 · Beide berechnen das gemeinsame Geheimnis. Es wird nicht gesendet."];
+function highlight(){const rows=document.querySelectorAll(".row");rows.forEach((r,i)=>r.classList.toggle("active",i===current));status(descriptions[current]);const r=rows[current];const rect=r.getBoundingClientRect();if(rect.bottom>window.innerHeight||rect.top<0)r.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"center"});}
+$("play").addEventListener("click",()=>{if(timer){stop();status("Animation gestoppt. Der ganze Ablauf bleibt sichtbar.");return;}if(!$("a").checkValidity()||!$("b").checkValidity()){status("Bitte ganze Zahlen zwischen 2 und 9 eingeben.");return;}current=0;highlight();$("play").textContent=t("■ Animation stoppen");timer=setInterval(()=>{if(current===5){clearInterval(timer);timer=null;$("play").textContent=t("↺ Noch einmal animieren");return;}current++;highlight();},4200);});
+$("language").addEventListener("change",()=>{language=$("language").value;translateStatic();render();});
+$("a").addEventListener("input",render);$("b").addEventListener("input",render);render();
+</script></body></html>
