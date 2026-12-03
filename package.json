@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "ELEVENTY_ENV=development eleventy --serve --incremental",
     "build": "ELEVENTY_ENV=production eleventy",
-    "generate:font": "mkdirp ./_site/styles/icons/ && iconism --output ./_site/styles/icons/ --types ttf,woff2 --assets css --prefix icon --debug ./icon-font.json",
+    "generate:font": "node eleventy/icon-font.js",
     "lint": "npm run lint:scripts && npm run lint:scss",
     "lint:scripts": "eslint .",
     "lint:scss": "stylelint ./styles/**/*.scss",
