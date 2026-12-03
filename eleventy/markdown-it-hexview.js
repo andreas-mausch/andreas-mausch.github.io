@@ -175,7 +175,7 @@ export default function markdownItHexView(md, options = {}) {
   }
 
   function hexView(state, startLine, endLine, silent) {
-    const firstLine = state.src.split("\n")[startLine]
+    const firstLine = state.src.slice(state.bMarks[startLine], state.eMarks[startLine])
     const match = firstLine.match(regex)
     let nextLine
     let i
