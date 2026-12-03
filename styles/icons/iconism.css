@@ -1,29 +1,89 @@
+:root {
+  --iconism-font-family: "iconism";
+}
 
 @font-face {
-    font-family: "iconism";
-    src: url("./iconism.woff2") format("woff2"),
+  font-family: var(--iconism-font-family);
+  src: url("./iconism.woff2") format("woff2"),
 	 url("./iconism.ttf") format("truetype");
-    font-display: swap;
+  font-display: swap;
+  font-weight: normal;
+  font-style: normal;
 }
 
-[class^="icon-"]:before, [class*=" icon-"]:before {
-                font-family: "iconism" !important;
-                font-weight: normal !important;
-                 font-style: normal;
-               font-variant: normal;
-            text-decoration: none;
-             text-transform: none;
-                line-height: 1;
-     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+
+:where([class^="icon-"], [class*=" icon-"]):where(:before, :after) {
+  font-family: var(--iconism-font-family) !important;
+  font-weight: normal !important;
+  font-style: normal;
+  font-variant: normal;
+  text-decoration: none;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  speak: never;
 }
 
-.icon-check:before { content: "\f00c" } 
-.icon-copy:before { content: "\f0c5" } 
-.icon-envelope-open-text:before { content: "\f658" } 
-.icon-github:before { content: "\f09b" } 
-.icon-key:before { content: "\f084" } 
-.icon-linkedin:before { content: "\f0e1" } 
-.icon-location-dot:before { content: "\f5a0" } 
-.icon-phone:before { content: "\f095" } 
-.icon-xing:before { content: "\f168" } 
+
+
+.icon-check:before {
+  content: "\f00c";
+}
+
+
+.icon-copy:before {
+  content: "\f0c5";
+}
+
+
+.icon-envelope-open-text:before {
+  content: "\f658";
+}
+
+
+.icon-github:before {
+  content: "\f09b";
+}
+
+
+.icon-key:before {
+  content: "\f084";
+}
+
+
+.icon-linkedin:before {
+  content: "\f0e1";
+}
+
+
+.icon-location-dot:before {
+  content: "\f5a0";
+}
+
+
+.icon-phone:before {
+  content: "\f095";
+}
+
+
+.icon-xing:before {
+  content: "\f168";
+}
+
+
+/* Optional: Size utilities */
+.icon-sm { font-size: 0.75em; }
+.icon-lg { font-size: 1.25em; }
+.icon-xl { font-size: 1.5em; }
+.icon-2x { font-size: 2em; }
+.icon-3x { font-size: 3em; }
+
+/* Optional: Rotate utilities */
+.icon-rotate-90 { transform: rotate(90deg); }
+.icon-rotate-180 { transform: rotate(180deg); }
+.icon-rotate-270 { transform: rotate(270deg); }
+
+/* Optional: Flip utilities */
+.icon-flip-horizontal { transform: scaleX(-1); }
+.icon-flip-vertical { transform: scaleY(-1); }
