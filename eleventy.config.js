@@ -60,7 +60,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("date", date)
   eleventyConfig.addFilter("isoDate", isoDate)
   eleventyConfig.addFilter("isoDateTime", isoDateTime)
-  eleventyConfig.addFilter("carousel", carousel)
+  eleventyConfig.addAsyncFilter("carousel", carousel)
   eleventyConfig.addFilter("glob", glob)
   eleventyConfig.addFilter("katex", text => katex.renderToString(text, { throwOnError: false }))
   eleventyConfig.addFilter("fileBase64", function (filename) { return readFileSync(relativeFile(filename, this.page), {encoding: "base64"}) })
@@ -81,7 +81,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addLiquidShortcode("video", videoShortcode)
   eleventyConfig.addLiquidTag("link-post", linkPost)
 
-  eleventyConfig.addNunjucksShortcode("postThumbnail", postThumbnail)
+  eleventyConfig.addNunjucksAsyncShortcode("postThumbnail", postThumbnail)
 
   eleventyConfig.setQuietMode(true)
 

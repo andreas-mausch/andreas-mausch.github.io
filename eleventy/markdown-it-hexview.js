@@ -180,8 +180,6 @@ export default function markdownItHexView(md, options = {}) {
     let nextLine
     let i
     let autoClosed = false
-    let start = state.bMarks[startLine] + state.tShift[startLine]
-    let max = state.eMarks[startLine]
 
     if (!match) {
       return false
@@ -203,8 +201,8 @@ export default function markdownItHexView(md, options = {}) {
         break
       }
 
-      start = state.bMarks[nextLine] + state.tShift[nextLine]
-      max = state.eMarks[nextLine]
+      const start = state.bMarks[nextLine] + state.tShift[nextLine]
+      const max = state.eMarks[nextLine]
 
       if (start < max && state.sCount[nextLine] < state.blkIndent) {
         // non-empty line with negative indent should stop the list:

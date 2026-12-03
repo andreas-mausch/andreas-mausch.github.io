@@ -4,6 +4,11 @@ Based on [eleventy-sample](https://github.com/andreas-mausch/eleventy-sample).
 
 # Development
 
+## Requirements
+
+- A current Node.js LTS release.
+- npm and Chromium/Chrome for Mermaid rendering.
+
 ## Install dependencies
 
 ```bash
