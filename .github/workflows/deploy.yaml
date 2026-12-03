@@ -31,5 +31,6 @@ jobs:
         uses: peaceiris/actions-gh-pages@v4
         with:
           publish_dir: ./_site
+          exclude_assets: '.github,.cache,styles/icons/.cache-sha256'
           github_token: ${{ secrets.GITHUB_TOKEN }}
           cname: andreas-mausch.de
