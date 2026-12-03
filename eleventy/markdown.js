@@ -13,6 +13,7 @@ import hierarchy from "./markdown-it-hierarchy.js"
 import copyToClipboard from "./markdown-it-prism-copy-to-clipboard.js"
 import hexView from "./markdown-it-hexview.js"
 import mermaid from "./markdown-it-mermaid.js"
+import plantumlCache from "./markdown-it-plantuml-cache.js"
 
 const markdown = markdownIt({
   html: true
@@ -43,6 +44,7 @@ markdown.use(hierarchy)
   })
   .use(taskCheckbox)
   .use(plantUml, { plantumlPath: "plantuml.jar" })
+  .use(plantumlCache)
   .use(hexView)
   .use(mermaid)
   .use(copyToClipboard)
