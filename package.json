@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "ELEVENTY_ENV=development eleventy --serve",
+    "dev": "ELEVENTY_ENV=development eleventy --serve --incremental",
     "build": "ELEVENTY_ENV=production eleventy",
     "lint": "npm run lint:scripts && npm run lint:scss",
     "lint:scripts": "eslint .",

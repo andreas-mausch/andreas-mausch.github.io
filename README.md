@@ -61,6 +61,9 @@ projects launched from Fish. The browser path is not stored in the repository.
 npm run dev
 ```
 
+The development server uses incremental builds. Restart it after adding new
+assets alongside posts so their passthrough-copy paths are registered.
+
 ## Production build
 
 ```
