@@ -1,22 +1,58 @@
-export default function (md, _options = {}) {
-  const originalFence = md.renderer.rules.fence || function (tokens, idx, options, env, self) {
-    return self.renderToken(tokens, idx, options)
+import Token from "markdown-it/lib/token.mjs"
+
+// Split the token tree, preserving nested token types and aliases on each line.
+function splitLines(value, prism) {
+  if (typeof value === "string") {
+    return value.split("\n").map(line => [line])
   }
-  const originalHighlight = md.options.highlight
-
-  md.renderer.rules.fence = function (tokens, idx, options, env, self) {
-    const previousHtml = originalFence(tokens, idx, options, env, self)
-    return previousHtml.replace(/(<code.*?)(data-linenumber-start="(\d+)")(.*?>)/,
-      (_match, g1, _g2, g3, g4) => `${g1}style="counter-set: lineNumber ${g3 - 1};"${g4}`)
+  if (!Array.isArray(value)) {
+    return splitLines(value.content, prism)
+      .map(line => [new prism.Token(value.type, line, value.alias)])
   }
 
-  md.options.highlight = function (text, lang) {
-    const html = originalHighlight(text, lang)
-    // Similar to: https://github.com/11ty/eleventy-plugin-syntaxhighlight/blob/7b7b547fff07f2e60d91c0a7ed3bba1938dbc057/src/markdownSyntaxHighlightOptions.js#L28
-    const lines = html.split("\n").slice(0, -1)
+  const lines = [[]]
+  for (const token of value) {
+    const [first, ...remaining] = splitLines(token, prism)
+    lines[lines.length - 1].push(...first)
+    lines.push(...remaining)
+  }
+  return lines
+}
 
-    return lines
-      .map(line => `<span class="highlight-line">${line}</span>`)
-      .join("\n")
+export default function (md, { prism }) {
+  md.renderer.rules.fence = function (tokens, idx, options, _env, self) {
+    const token = tokens[idx]
+    // markdown-it-prism resolves the language and loads its grammar before rendering.
+    const language = token.info.trim()
+    const grammar = prism.languages[language]
+    const highlightedTokens = grammar
+      ? prism.tokenize(token.content, grammar)
+      : token.content
+    const lines = splitLines(highlightedTokens, prism)
+    if (token.content.endsWith("\n")) {
+      lines.pop()
+    }
+    const html = lines.map(line => {
+      const highlighted = prism.Token.stringify(prism.util.encode(line), language)
+      return `<span class="highlight-line">${highlighted}</span>`
+    }).join("\n")
+
+    // Render a separate token so repeated renders do not mutate the source attrs.
+    const code = new Token("code", "code", 0)
+    code.attrs = token.attrs?.map(attribute => [...attribute]) || []
+    if (language) {
+      code.attrJoin("class", options.langPrefix + language)
+    }
+    const start = code.attrGet("data-linenumber-start")
+    if (start !== null && /^\d+$/.test(start)) {
+      code.attrs.splice(code.attrIndex("data-linenumber-start"), 1)
+      const style = code.attrGet("style")
+      code.attrSet("style", `${style ? style + "; " : ""}counter-set: lineNumber ${Number(start) - 1};`)
+    }
+    const pre = new Token("pre", "pre", 0)
+    if (language) {
+      pre.attrSet("class", options.langPrefix + language)
+    }
+    return `<pre${self.renderAttrs(pre)}><code${self.renderAttrs(code)}>${html}</code></pre>\n`
   }
 }

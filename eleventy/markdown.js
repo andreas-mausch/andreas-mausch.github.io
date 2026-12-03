@@ -16,7 +16,9 @@ import mermaid from "./markdown-it-mermaid.js"
 
 const markdown = markdownIt({
   html: true
-}).use(hierarchy)
+})
+
+markdown.use(hierarchy)
   .use(attribution, {
     classNameContainer: "quote",
     classNameAttribution: "quote-attribution",
@@ -36,13 +38,13 @@ const markdown = markdownIt({
   })
   .use(prism, {
     defaultLanguage: "plain",
-    highlightInlineCode: true
+    highlightInlineCode: true,
+    init: instance => markdown.use(lineNumbers, { prism: instance })
   })
   .use(taskCheckbox)
   .use(plantUml, { plantumlPath: "plantuml.jar" })
   .use(hexView)
   .use(mermaid)
-  .use(lineNumbers)
   .use(copyToClipboard)
 
 
