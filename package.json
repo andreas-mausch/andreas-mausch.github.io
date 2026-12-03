@@ -32,7 +32,7 @@
     "@11ty/eleventy-plugin-rss": "3.1.0",
     "@emotion/core": "10.3.1",
     "@emotion/styled": "10.3.0",
-    "@fontsource-utils/scss": "0.2.1",
+    "@fontsource-utils/scss": "0.2.4",
     "@fortawesome/fontawesome-free": "6.7.2",
     "@eslint/compat": "2.1.1",
     "@eslint/eslintrc": "3.3.7",
