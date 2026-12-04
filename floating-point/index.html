@@ -9,7 +9,8 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; }
     main { max-width: 1100px; margin: auto; padding: 32px 24px; }
-    header { border-bottom: 1px solid var(--line); padding-bottom: 20px; font-size: 13px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 20px; font-size: 13px; }
+    header label { display: flex; align-items: center; gap: 9px; }
     .eyebrow { font-size: 11px; letter-spacing: 2px; color: var(--fraction); font-weight: 750; margin-top: 32px; }
     h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -1.8px; margin: 25px 0 17px; }
     h1 span { color: var(--fraction); }
@@ -146,7 +147,7 @@
 </head>
 <body>
   <main>
-    <header><strong>FP / einfach erklärt</strong></header>
+    <header><strong>FP / einfach erklärt</strong><label>🌐 <select id="language" aria-label="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select></label></header>
     <p class="eyebrow">DIE ZAHL HINTER DEN BITS</p>
     <h1>Floating Point<br><span>Das Komma gleitet.<br>Die Präzision hat Grenzen.</span></h1>
     <p class="intro">Eine Gleitkommazahl ist die binäre Variante wissenschaftlicher Schreibweise: Statt <code>1,325 × 10¹</code> speichert der Computer <code>1,10101₂ × 2³</code>. Beides ist 13,25. <strong>Hier siehst du alle Bits und die ganze Rechnung – und kannst beides verändern.</strong></p>
@@ -168,7 +169,7 @@
     </section>
 
     <div class="toolbar">
-      <label>Zahl (Punkt oder Komma)<input id="value" type="text" inputmode="decimal" value="13,25" spellcheck="false" autocomplete="off" aria-describedby="status" autofocus></label>
+      <label>Zahl (Punkt oder Komma)<input id="value" type="text" inputmode="decimal" value="13,25" spellcheck="false" autocomplete="off" aria-describedby="status"></label>
       <label>IEEE-754-Format<select id="format"><option value="16" selected>Float16 · 16 Bit</option><option value="32">Float32 · 32 Bit</option><option value="64">Float64 · 64 Bit</option></select></label>
       <button id="previous" type="button">← Nächster kleinerer Wert</button>
       <button id="next" type="button">Nächster größerer Wert →</button>
@@ -318,6 +319,269 @@
     "use strict"
 
     const $ = id => document.getElementById(id)
+    let language = "de"
+    // German source text followed by English, French and Spanish, as on the DH page.
+    const translations = [
+      ["Floating Point – wie Computer Kommazahlen speichern", "Floating Point – how computers store fractional numbers", "Virgule flottante – comment les ordinateurs stockent les nombres", "Coma flotante – cómo almacenan los números los ordenadores"],
+      ["FP / einfach erklärt", "FP / simply explained", "FP / expliqué simplement", "FP / explicado de forma sencilla"],
+      ["DIE ZAHL HINTER DEN BITS", "THE NUMBER BEHIND THE BITS", "LE NOMBRE DERRIÈRE LES BITS", "EL NÚMERO DETRÁS DE LOS BITS"],
+      ["Floating Point", "Floating Point", "Virgule flottante", "Coma flotante"],
+      ["Das Komma gleitet.", "The point floats.", "La virgule flotte.", "La coma flota."],
+      ["Die Präzision hat Grenzen.", "Precision has limits.", "La précision a ses limites.", "La precisión tiene límites."],
+      ["Eine Gleitkommazahl ist die binäre Variante wissenschaftlicher Schreibweise: Statt", "A floating-point number is the binary version of scientific notation: instead of", "Un nombre à virgule flottante est la version binaire de la notation scientifique : au lieu de", "Un número de coma flotante es la versión binaria de la notación científica: en lugar de"],
+      ["speichert der Computer", "the computer stores", "l’ordinateur stocke", "el ordenador almacena"],
+      [". Beides ist 13,25.", ". Both equal 13.25.", ". Les deux valent 13,25.", ". Ambos equivalen a 13,25."],
+      ["Hier siehst du alle Bits und die ganze Rechnung – und kannst beides verändern.", "Here you can see every bit and the full calculation – and change both.", "Vous voyez ici tous les bits et le calcul complet, et pouvez les modifier.", "Aquí puedes ver todos los bits y el cálculo completo, y modificar ambos."],
+      ["Die Erklärtexte funktionieren offline auch ohne JavaScript. Für die interaktive Bitansicht bitte JavaScript aktivieren.", "The explanations work offline even without JavaScript. Enable JavaScript for the interactive bit view.", "Les explications fonctionnent hors ligne, même sans JavaScript. Activez JavaScript pour la vue interactive des bits.", "Las explicaciones funcionan sin conexión, incluso sin JavaScript. Activa JavaScript para la vista interactiva de bits."],
+      ["DAS GRUNDPRINZIP · NORMALE ZAHLEN", "THE BASIC PRINCIPLE · NORMAL NUMBERS", "LE PRINCIPE · NOMBRES NORMAUX", "EL PRINCIPIO BÁSICO · NÚMEROS NORMALES"],
+      ["Vorzeichen × Signifikand × Zweierpotenz", "Sign × significand × power of two", "Signe × significande × puissance de deux", "Signo × significando × potencia de dos"],
+      ["Zahl =", "Number =", "Nombre =", "Número ="],
+      ["positiv oder negativ", "positive or negative", "positif ou négatif", "positivo o negativo"],
+      ["führende 1 + Bruchfeld", "leading 1 + fractional part", "1 initial + partie fractionnaire", "1 inicial + parte fraccionaria"],
+      ["Skalierung: Wo steht das Komma?", "Scaling: where is the point?", "Échelle : où se trouve la virgule ?", "Escala: ¿dónde está la coma?"],
+      [": Vorzeichenbit ·", ": sign bit ·", ": bit de signe ·", ": bit de signo ·"],
+      [": Bruchfeld ·", ": fraction field ·", ": champ de fraction ·", ": campo de fracción ·"],
+      [": dessen Bitanzahl ·", ": its bit count ·", ": son nombre de bits ·", ": su número de bits ·"],
+      [": gespeicherter Exponent. Der Bias wird von", ": stored exponent. The bias is subtracted from", ": exposant stocké. Le biais est soustrait de", ": exponente almacenado. El sesgo se resta de"],
+      ["abgezogen.", ".", ".", "."],
+      ["Diese Formel gilt für", "This formula applies to", "Cette formule s’applique aux", "Esta fórmula se aplica a los"],
+      ["normale Zahlen", "normal numbers", "nombres normaux", "números normales"],
+      [". Null, Subnormalzahlen, ∞ und NaN werden weiter unten erklärt.", ". Zero, subnormal numbers, ∞ and NaN are explained below.", ". Zéro, les nombres subnormaux, ∞ et NaN sont expliqués plus bas.", ". El cero, los números subnormales, ∞ y NaN se explican más abajo."],
+      ["Zahl (Punkt oder Komma)", "Number (point or comma)", "Nombre (point ou virgule)", "Número (punto o coma)"],
+      ["IEEE-754-Format", "IEEE-754 format", "Format IEEE 754", "Formato IEEE 754"],
+      ["← Nächster kleinerer Wert", "← Next smaller value", "← Valeur immédiatement inférieure", "← Valor inmediatamente menor"],
+      ["Nächster größerer Wert →", "Next larger value →", "Valeur immédiatement supérieure →", "Valor inmediatamente mayor →"],
+      ["13,25 · exakt", "13.25 · exact", "13,25 · exact", "13,25 · exacto"],
+      ["0,1 · gerundet", "0.1 · rounded", "0,1 · arrondi", "0,1 · redondeado"],
+      ["Kleinste positive Zahl", "Smallest positive number", "Plus petit nombre positif", "Menor número positivo"],
+      ["Kleinste normale Zahl", "Smallest normal number", "Plus petit nombre normal", "Menor número normal"],
+      ["Größte endliche Zahl", "Largest finite number", "Plus grand nombre fini", "Mayor número finito"],
+      ["Wähle eine Zahl oder klicke einzelne Bits an.", "Choose a number or click individual bits.", "Choisissez un nombre ou cliquez sur les bits.", "Elige un número o pulsa los bits individuales."],
+      ["Eine Zahl. Drei Bausteine.", "One number. Three building blocks.", "Un nombre. Trois composantes.", "Un número. Tres componentes."],
+      ["Höchstwertiges Bit jeweils links. Jedes Bit ist anklickbar; die Farben und Beschriftungen unterscheiden die drei Felder.", "The most significant bit is on the left of each field. Click any bit; colors and labels distinguish the three fields.", "Le bit de poids fort est à gauche de chaque champ. Chaque bit est cliquable ; couleurs et libellés distinguent les trois champs.", "El bit más significativo está a la izquierda de cada campo. Puedes pulsar cualquier bit; los colores y etiquetas distinguen los tres campos."],
+      ["Zusammensetzen", "Putting it together", "Assemblage", "Composición"],
+      ["Tatsächlicher Wert", "Actual value", "Valeur réelle", "Valor real"],
+      ["Vollständigen exakten Dezimalwert anzeigen", "Show the full exact decimal value", "Afficher la valeur décimale exacte complète", "Mostrar el valor decimal exacto completo"],
+      ["Die kurze Anzeige verwendet genug Stellen zum Zurücklesen derselben Bits. Sie ist nicht unbedingt die vollständige Dezimaldarstellung des gespeicherten Werts.", "The short display uses enough digits to recover the same bits. It is not necessarily the full decimal representation of the stored value.", "L’affichage court contient assez de chiffres pour retrouver les mêmes bits. Ce n’est pas nécessairement la représentation décimale complète de la valeur stockée.", "La visualización breve usa suficientes cifras para recuperar los mismos bits. No es necesariamente la representación decimal completa del valor almacenado."],
+      ["Bitmuster (hexadezimal):", "Bit pattern (hexadecimal):", "Configuration de bits (hexadécimal) :", "Patrón de bits (hexadecimal):"],
+      ["Zwischen zwei Werten ist eine Lücke.", "There is a gap between two values.", "Il y a un écart entre deux valeurs.", "Hay un hueco entre dos valores."],
+      ["Es gibt nur endlich viele Bitmuster. Die Pfeil-Buttons oben springen zum unmittelbar benachbarten Zahlenwert.", "There are only finitely many bit patterns. The arrow buttons above jump to the immediately adjacent numerical value.", "Il n’existe qu’un nombre fini de configurations de bits. Les boutons fléchés ci-dessus passent à la valeur numérique immédiatement voisine.", "Solo existe un número finito de patrones de bits. Los botones con flechas de arriba saltan al valor numérico inmediatamente adyacente."],
+      ["Je größer der Betrag, desto gröber wird im Allgemeinen das Raster.", "In general, the larger the magnitude, the coarser the spacing.", "En général, plus la valeur absolue est grande, plus le pas est large.", "En general, cuanto mayor es el valor absoluto, más gruesa es la separación."],
+      ["Die Markierungen sind schematisch, nicht maßstabsgetreu. An Zweierpotenzen können die Abstände links und rechts verschieden sein. −0 und +0 sind verschiedene Bitmuster, aber derselbe Zahlenwert.", "The markers are schematic, not to scale. At powers of two, the gaps on either side may differ. −0 and +0 have different bit patterns but the same numerical value.", "Les repères sont schématiques, pas à l’échelle. Aux puissances de deux, les écarts à gauche et à droite peuvent différer. −0 et +0 ont des configurations de bits différentes, mais la même valeur numérique.", "Las marcas son esquemáticas, no están a escala. En las potencias de dos, las distancias a izquierda y derecha pueden diferir. −0 y +0 tienen patrones de bits distintos, pero el mismo valor numérico."],
+      ["FESTES BEISPIEL · 13,25", "FIXED EXAMPLE · 13.25", "EXEMPLE FIXE · 13,25", "EJEMPLO FIJO · 13,25"],
+      ["Das Komma wandert. Der Wert bleibt.", "The point moves. The value stays.", "La virgule se déplace. La valeur reste.", "La coma se mueve. El valor se mantiene."],
+      [". Für eine normale Gleitkommazahl bringen wir das in die Form", ". For a normal floating-point number, we rewrite this in the form", ". Pour un nombre à virgule flottante normal, nous réécrivons cela sous la forme", ". Para un número de coma flotante normal, lo reescribimos en la forma"],
+      ["▶ Komma verschieben", "▶ Move the point", "▶ Déplacer la virgule", "▶ Mover la coma"],
+      ["Ein Schritt →", "One step →", "Une étape →", "Un paso →"],
+      ["↺ Zurücksetzen", "↺ Reset", "↺ Réinitialiser", "↺ Restablecer"],
+      ["(positiv)", "(positive)", "(positif)", "(positivo)"],
+      ["(mit Nullen aufgefüllt)", "(padded with zeros)", "(complété par des zéros)", "(completado con ceros)"],
+      ["Jede Verschiebung nach links halbiert den Signifikanden; eine zusätzliche Zweierpotenz gleicht das aus. Ziel:", "Each move to the left halves the significand; an extra power of two compensates. Target:", "Chaque déplacement vers la gauche divise le significande par deux ; une puissance de deux supplémentaire compense. Objectif :", "Cada desplazamiento a la izquierda divide el significando por dos; una potencia de dos adicional lo compensa. Objetivo:"],
+      [". Die führende", ". The leading", ". Le", ". El"],
+      ["wird bei normalen Zahlen nicht gespeichert.", "is not stored for normal numbers.", "initial n’est pas stocké pour les nombres normaux.", "inicial no se almacena en los números normales."],
+      ["Im Speicher bewegt sich kein Komma.", "No point moves in memory.", "Aucune virgule ne se déplace en mémoire.", "Ninguna coma se mueve en la memoria."],
+      ["Die Animation zeigt nur die Umformung. Gespeichert werden Vorzeichen, Exponent und Bruchfeld – wie in der Bitansicht darüber.", "The animation only shows the rewriting. What is stored is the sign, exponent and fraction field – as in the bit view above.", "L’animation montre uniquement la transformation. Le signe, l’exposant et le champ de fraction sont stockés, comme dans la vue des bits ci-dessus.", "La animación solo muestra la transformación. Se almacenan el signo, el exponente y el campo de fracción, como en la vista de bits de arriba."],
+      ["WAS GENAU WIRD GESPEICHERT?", "WHAT EXACTLY IS STORED?", "QUE STOCKE-T-ON EXACTEMENT ?", "¿QUÉ SE ALMACENA EXACTAMENTE?"],
+      ["Die Bitfelder im Detail", "The bit fields in detail", "Les champs de bits en détail", "Los campos de bits en detalle"],
+      ["Für normale Zahlen gilt:", "For normal numbers:", "Pour les nombres normaux :", "Para los números normales:"],
+      ["ist das Vorzeichenbit,", "is the sign bit,", "est le bit de signe,", "es el bit de signo,"],
+      ["der gespeicherte Exponent als vorzeichenlose Ganzzahl,", "the stored exponent as an unsigned integer,", "l’exposant stocké sous forme d’entier non signé,", "el exponente almacenado como entero sin signo,"],
+      ["das Bruchfeld als Ganzzahl und", "the fraction field as an integer, and", "le champ de fraction sous forme d’entier et", "el campo de fracción como entero y"],
+      ["dessen Bitanzahl. Der", "its bit count. The", "son nombre de bits. Le", "su número de bits. El"],
+      ["verschiebt den Exponentenbereich, damit auch negative Exponenten ohne eigenes Vorzeichenbit möglich sind.", "shifts the exponent range, allowing negative exponents without a separate sign bit.", "décale la plage des exposants pour permettre des exposants négatifs sans bit de signe séparé.", "desplaza el rango de exponentes, permitiendo exponentes negativos sin un bit de signo separado."],
+      ["Die führende", "The leading", "Le", "El"],
+      ["wird bei normalen Zahlen nicht gespeichert. Sie ist implizit. Das ergibt ein zusätzliches Bit Präzision. Der ganze Faktor", "is not stored for normal numbers. It is implicit, adding one bit of precision. The whole factor", "initial n’est pas stocké pour les nombres normaux. Il est implicite, ce qui ajoute un bit de précision. Le facteur entier", "inicial no se almacena en los números normales. Es implícito, lo que añade un bit de precisión. El factor completo"],
+      ["heißt", "is called the", "s’appelle le", "se llama"],
+      ["(oft „Mantisse“ genannt).", "(often called the “mantissa”).", "(souvent appelé « mantisse »).", "(a menudo llamado «mantisa»)."],
+      ["IEEE-754-Formate im Vergleich", "IEEE-754 formats compared", "Comparaison des formats IEEE 754", "Comparación de formatos IEEE 754"],
+      ["Präzision", "Precision", "Précision", "Precisión"],
+      ["Dezimalstellen", "decimal digits", "chiffres décimaux", "cifras decimales"],
+      ["Die Dezimalstellen sind nur eine Faustregel für signifikante Stellen, keine feste Anzahl an Nachkommastellen. JavaScript-", "The decimal digits are only a rule of thumb for significant digits, not a fixed number of decimal places. JavaScript’s ", "Le nombre de chiffres décimaux n’est qu’une approximation des chiffres significatifs, pas un nombre fixe de décimales. Le type JavaScript ", "Las cifras decimales son solo una aproximación de las cifras significativas, no un número fijo de decimales. El tipo de JavaScript "],
+      ["verwendet Float64; für Float16 und Float32 rundet diese Seite ausdrücklich nach jeder demonstrierten Rechenoperation.", "uses Float64; for Float16 and Float32, this page explicitly rounds after every demonstrated arithmetic operation.", "utilise Float64 ; pour Float16 et Float32, cette page arrondit explicitement après chaque opération arithmétique présentée.", "usa Float64; para Float16 y Float32, esta página redondea explícitamente después de cada operación aritmética mostrada."],
+      ["WARUM AUSGERECHNET 0,1?", "WHY 0.1 IN PARTICULAR?", "POURQUOI PRÉCISÉMENT 0,1 ?", "¿POR QUÉ PRECISAMENTE 0,1?"],
+      ["Endlich im Dezimalsystem. Periodisch im Binärsystem.", "Finite in decimal. Repeating in binary.", "Fini en décimal. Périodique en binaire.", "Finito en decimal. Periódico en binario."],
+      ["Eine endliche binäre Bruchzahl ist immer eine Ganzzahl geteilt durch eine Zweierpotenz. Nach dem Kürzen darf ihr Nenner also nur den Primfaktor 2 enthalten.", "A finite binary fraction is always an integer divided by a power of two. After reduction, its denominator can therefore contain only the prime factor 2.", "Une fraction binaire finie est toujours un entier divisé par une puissance de deux. Après simplification, son dénominateur ne peut donc contenir que le facteur premier 2.", "Una fracción binaria finita siempre es un entero dividido por una potencia de dos. Tras simplificarla, su denominador solo puede contener el factor primo 2."],
+      ["enthält zusätzlich den Faktor 5 – seine Binärdarstellung endet nie.", "also contains the factor 5 – its binary representation never ends.", "contient aussi le facteur 5 : sa représentation binaire ne se termine jamais.", "también contiene el factor 5: su representación binaria nunca termina."],
+      ["Das Bruchfeld hat aber nur 10, 23 oder 52 Bits. Deshalb wird auf den nächsten darstellbaren Wert gerundet. Bei einem exakten Gleichstand gewinnt der Wert mit geradem niederwertigstem Signifikand-Bit:", "The fraction field has only 10, 23 or 52 bits, so the value is rounded to the nearest representable number. An exact tie is resolved in favor of the significand whose least significant bit is 0:", "Le champ de fraction n’a que 10, 23 ou 52 bits. La valeur est donc arrondie au nombre représentable le plus proche. En cas d’égalité exacte, on choisit le significande dont le bit de poids faible est 0 :", "El campo de fracción solo tiene 10, 23 o 52 bits. Por eso se redondea al número representable más cercano. En un empate exacto se elige el significando cuyo bit menos significativo es 0:"],
+      ["Das ist kein Defekt, sondern eine Folge der begrenzten Darstellung. Auch im Dezimalsystem ist", "This is not a defect but a consequence of limited representation. In decimal too,", "Ce n’est pas un défaut, mais une conséquence de la représentation limitée. Même en décimal,", "No es un defecto, sino una consecuencia de la representación limitada. También en decimal,"],
+      ["mit endlich vielen Stellen nicht exakt darstellbar.", "cannot be represented exactly with finitely many digits.", "ne peut pas être représenté exactement avec un nombre fini de chiffres.", "no puede representarse exactamente con un número finito de cifras."],
+      ["AUSPROBIEREN STATT NUR GLAUBEN", "TRY IT, DON’T JUST BELIEVE IT", "ESSAYEZ, NE VOUS CONTENTEZ PAS D’Y CROIRE", "PRUÉBALO, NO TE LIMITES A CREERLO"],
+      ["Vier Folgen der begrenzten Präzision", "Four consequences of limited precision", "Quatre conséquences de la précision limitée", "Cuatro consecuencias de la precisión limitada"],
+      ["Diese Beispiele folgen dem oben gewählten Format. Eingaben und jedes Zwischenergebnis werden in diesem Format gerundet.", "These examples use the format selected above. Operands and every intermediate result are rounded to that format.", "Ces exemples utilisent le format choisi ci-dessus. Les opérandes et chaque résultat intermédiaire sont arrondis dans ce format.", "Estos ejemplos usan el formato seleccionado arriba. Los operandos y cada resultado intermedio se redondean a ese formato."],
+      ["0,1 + 0,2 ist nicht exakt 0,3.", "0.1 + 0.2 is not exactly 0.3.", "0,1 + 0,2 ne vaut pas exactement 0,3.", "0,1 + 0,2 no es exactamente 0,3."],
+      ["Schon die Operanden sind Näherungen. Danach wird auch die Summe gerundet. Die Gleichheitsprüfung vergleicht die gerundete Summe mit dem gespeicherten Wert von 0,3, nicht mit der exakten rationalen Zahl 3/10.", "The operands are already approximations, and the sum is then rounded too. The equality check compares the rounded sum with the stored value of 0.3, not with the exact rational number 3/10.", "Les opérandes sont déjà des approximations, puis la somme est également arrondie. Le test d’égalité compare la somme arrondie à la valeur stockée de 0,3, pas au nombre rationnel exact 3/10.", "Los operandos ya son aproximaciones y después también se redondea la suma. La comparación de igualdad compara la suma redondeada con el valor almacenado de 0,3, no con el número racional exacto 3/10."],
+      ["Bei Float32 sind diese beiden Näherungen gleich; bei Float16 und Float64 nicht.", "In Float32 these two approximations are equal; in Float16 and Float64 they are not.", "En Float32, ces deux approximations sont égales ; pas en Float16 ni en Float64.", "En Float32 estas dos aproximaciones son iguales; en Float16 y Float64 no lo son."],
+      ["Eine ganze Zahl geht verloren.", "An integer gets lost.", "Un entier disparaît.", "Se pierde un entero."],
+      ["Ab 2", "At 2", "À partir de 2", "A partir de 2"],
+      ["beträgt der Abstand zum nächstgrößeren Wert 2. Die Addition von 1 liegt genau in der Mitte und wird zum geraden Signifikanden abgerundet. Bis zu dieser Grenze sind alle ganzen Zahlen exakt darstellbar, darüber nur noch manche.", "the gap to the next larger value is 2. Adding 1 lands exactly halfway and rounds down to the even significand. All integers up to this boundary are exactly representable; beyond it, only some are.", "l’écart avec la valeur immédiatement supérieure est 2. Ajouter 1 tombe exactement au milieu et arrondit vers le significande pair inférieur. Tous les entiers jusqu’à cette limite sont représentables exactement ; au-delà, seulement certains.", "la distancia al siguiente valor mayor es 2. Sumar 1 cae exactamente en el punto medio y se redondea hacia el significando par inferior. Todos los enteros hasta este límite son representables exactamente; por encima, solo algunos."],
+      ["Klammern ändern das Ergebnis.", "Parentheses change the result.", "Les parenthèses changent le résultat.", "Los paréntesis cambian el resultado."],
+      ["Bei", "In", "Dans", "En"],
+      ["verschwindet die 1 durch Rundung.", "the 1 disappears through rounding.", "le 1 disparaît à cause de l’arrondi.", "el 1 desaparece por el redondeo."],
+      ["ist dagegen exakt darstellbar: Auf der Seite mit kleinerem Betrag ist das Raster noch fein genug. Nur die Klammerung ändert sich – und damit das Ergebnis. Gleitkomma-Addition ist nicht allgemein assoziativ.", "is exactly representable: on the side with smaller magnitude, the spacing is still fine enough. Only the grouping changes – and with it the result. Floating-point addition is not generally associative.", "est en revanche représentable exactement : du côté des valeurs absolues plus petites, le pas est encore assez fin. Seul le regroupement change, et donc le résultat. L’addition en virgule flottante n’est pas associative en général.", "sí es representable exactamente: en el lado de menor valor absoluto, la separación aún es suficientemente fina. Solo cambia la agrupación y, con ella, el resultado. La suma en coma flotante no es asociativa en general."],
+      ["Auch ganz unten wird gerundet.", "Rounding also happens at the bottom.", "On arrondit aussi tout en bas.", "También se redondea en el extremo inferior."],
+      ["Subnormalzahlen verkleinern die Lücke zwischen 0 und der kleinsten normalen Zahl. Aber auch ihr Raster endet: Die Hälfte der kleinsten positiven Zahl liegt genau zwischen 0 und dieser Zahl und wird zu 0 gerundet.", "Subnormal numbers narrow the gap between 0 and the smallest normal number. But their spacing also has a limit: half the smallest positive number is exactly halfway between 0 and that number, and rounds to 0.", "Les nombres subnormaux réduisent l’écart entre 0 et le plus petit nombre normal. Mais leur pas a aussi une limite : la moitié du plus petit nombre positif est exactement entre 0 et ce nombre, et s’arrondit à 0.", "Los números subnormales reducen el hueco entre 0 y el menor número normal. Pero su separación también tiene un límite: la mitad del menor número positivo está exactamente entre 0 y ese número, y se redondea a 0."],
+      ["RESERVIERTE EXPONENTEN", "RESERVED EXPONENTS", "EXPOSANTS RÉSERVÉS", "EXPONENTES RESERVADOS"],
+      ["Null, subnormal, unendlich, NaN", "Zero, subnormal, infinity, NaN", "Zéro, subnormal, infini, NaN", "Cero, subnormal, infinito, NaN"],
+      ["Beide sind bei", "Both are equal under", "Les deux sont égaux avec", "Ambos son iguales con"],
+      ["gleich; aber", "; but", "; mais", "; pero"],
+      ["und", "and", "et", "y"],
+      ["Subnormal", "Subnormal", "Subnormal", "Subnormal"],
+      ["Beispielmuster mit kleinstem Betrag; andere Bruchfelder ungleich 0 sind ebenfalls möglich.", "Example patterns with the smallest magnitude; other nonzero fraction fields are also possible.", "Exemples de configurations de valeur absolue minimale ; d’autres champs de fraction non nuls sont également possibles.", "Patrones de ejemplo con el menor valor absoluto; también son posibles otros campos de fracción distintos de 0."],
+      ["Die implizite führende Ziffer ist", "The implicit leading digit is", "Le chiffre initial implicite est", "La cifra inicial implícita es"],
+      ["statt", "instead of", "au lieu de", "en lugar de"],
+      [", und der Exponent ist", ", and the exponent is", ", et l’exposant est", ", y el exponente es"],
+      [". So nähert sich das Format mit abnehmender relativer Präzision der Null.", ". This lets the format approach zero with decreasing relative precision.", ". Le format peut ainsi s’approcher de zéro avec une précision relative décroissante.", ". Así el formato se aproxima a cero con una precisión relativa decreciente."],
+      ["E nur Einsen", "E all ones", "E uniquement des 1", "E solo unos"],
+      ["Beispielsweise durch Überlauf oder Division einer endlichen Nichtnull-Zahl durch Null.", "For example, from overflow or division of a finite nonzero number by zero.", "Par exemple, après un dépassement de capacité ou la division d’un nombre fini non nul par zéro.", "Por ejemplo, por desbordamiento o por dividir un número finito distinto de cero entre cero."],
+      ["Zwei Beispielmuster. Das Vorzeichenbit ist bei NaN kein numerisches Vorzeichen.", "Two example patterns. For NaN, the sign bit is not a numerical sign.", "Deux exemples de configurations. Pour NaN, le bit de signe n’est pas un signe numérique.", "Dos patrones de ejemplo. En NaN, el bit de signo no es un signo numérico."],
+      ["„Not a Number“, beispielsweise für", "“Not a Number”, for example for", "« Not a Number » (« pas un nombre »), par exemple pour", "«Not a Number» («no es un número»), por ejemplo para"],
+      ["oder", "or", "ou", "o"],
+      [". NaN ist nicht einmal sich selbst gleich. Dafür gibt es", ". NaN is not even equal to itself. Use", ". NaN n’est même pas égal à lui-même. Utilisez", ". NaN ni siquiera es igual a sí mismo. Para comprobarlo existe"],
+      ["Viele Bitmuster stehen für NaN. Diese Seite zeigt auch das angeklickte NaN-Bitmuster unverändert; die JavaScript-Engine kann bei anschließenden Rechenoperationen NaNs kanonisieren.", "Many bit patterns represent NaN. This page preserves the selected NaN bit pattern; the JavaScript engine may canonicalize NaNs in subsequent arithmetic operations.", "De nombreuses configurations de bits représentent NaN. Cette page conserve la configuration NaN sélectionnée ; le moteur JavaScript peut canoniser les NaN lors d’opérations arithmétiques ultérieures.", "Muchos patrones de bits representan NaN. Esta página conserva el patrón NaN seleccionado; el motor de JavaScript puede canonizar los NaN en operaciones aritméticas posteriores."],
+      ["WAS HEISST DAS FÜR CODE?", "WHAT DOES THIS MEAN FOR CODE?", "QUELLES CONSÉQUENCES POUR LE CODE ?", "¿QUÉ IMPLICA ESTO PARA EL CÓDIGO?"],
+      ["Mit passenden Zahlen rechnen.", "Use the right kinds of numbers.", "Utiliser des nombres adaptés.", "Usa los tipos de números adecuados."],
+      ["Vergleiche mit fachlich gewählten Toleranzen.", "Compare using application-specific tolerances.", "Comparez avec des tolérances adaptées à l’application.", "Compara usando tolerancias adecuadas a la aplicación."],
+      ["Eine mögliche Regel für endliche Werte ist", "One possible rule for finite values is", "Une règle possible pour les valeurs finies est", "Una regla posible para valores finitos es"],
+      [". Welche Toleranzen sinnvoll sind, hängt von Größenordnung und Anwendung ab.", ". Suitable tolerances depend on the magnitude and application.", ". Les tolérances pertinentes dépendent de l’ordre de grandeur et de l’application.", ". Las tolerancias adecuadas dependen de la magnitud y de la aplicación."],
+      ["ist nur der Abstand zwischen 1 und dem nächsten Float64-Wert – keine universelle Fehlerschranke für beliebige Rechnungen.", "is only the gap between 1 and the next Float64 value – not a universal error bound for arbitrary calculations.", "n’est que l’écart entre 1 et la valeur Float64 suivante, pas une borne d’erreur universelle pour tous les calculs.", "es solo la distancia entre 1 y el siguiente valor Float64, no una cota universal del error para cualquier cálculo."],
+      ["Geldbeträge:", "Money:", "Montants monétaires :", "Importes monetarios:"],
+      ["Je nach Anwendung ganze Einheiten wie Cent oder einen geeigneten Dezimaltyp verwenden; Skalierung, Überläufe und Rundungsregeln ausdrücklich festlegen. Für exakte Brüche eignen sich rationale Zahlen.", "Depending on the application, use whole units such as cents or a suitable decimal type; explicitly define scaling, overflow handling and rounding rules. Rational numbers are suitable for exact fractions.", "Selon l’application, utilisez des unités entières comme les centimes ou un type décimal adapté ; définissez explicitement l’échelle, les dépassements et les règles d’arrondi. Les nombres rationnels conviennent aux fractions exactes.", "Según la aplicación, usa unidades enteras como céntimos o un tipo decimal adecuado; define explícitamente la escala, los desbordamientos y las reglas de redondeo. Los números racionales sirven para fracciones exactas."],
+      ["Ausgabe ist nicht Speicherung.", "Display is not storage.", "L’affichage n’est pas le stockage.", "La visualización no es el almacenamiento."],
+      ["formatiert eine Zeichenkette. Es repariert nicht die intern gespeicherte Zahl. Binäre Gleitkommazahlen sind trotzdem sehr nützlich: schnell, standardisiert und mit großem Wertebereich.", "formats a string. It does not repair the internally stored number. Binary floating-point numbers are still very useful: fast, standardized and with a wide range.", "formate une chaîne de caractères. Cela ne corrige pas le nombre stocké en interne. Les nombres binaires à virgule flottante restent très utiles : rapides, normalisés et avec une grande plage de valeurs.", "formatea una cadena de texto. No corrige el número almacenado internamente. Los números binarios de coma flotante siguen siendo muy útiles: rápidos, estandarizados y con un amplio rango de valores."],
+      ["Das Modell ist IEEE 754 binary16 / binary32 / binary64 mit Rundung zum nächsten Wert, bei Gleichstand zum geraden Signifikanden.", "The model is IEEE 754 binary16 / binary32 / binary64 with rounding to nearest, ties to even.", "Le modèle est IEEE 754 binary16 / binary32 / binary64 avec arrondi au plus proche, au significande pair en cas d’égalité.", "El modelo es IEEE 754 binary16 / binary32 / binary64 con redondeo al más cercano y, en caso de empate, al significando par."],
+      ["Die Bitzerlegung und exakte Dezimalanzeige lesen das tatsächliche Bitmuster. Float64-Dezimaleingaben werden durch JavaScript konvertiert. Float16- und Float32-Dezimaleingaben werden hier direkt mit Ganzzahlarithmetik gerundet, um eine zusätzliche Float64-Zwischenrundung zu vermeiden. Die Rechenbeispiele nutzen JavaScript mit anschließender Rundung ins gewählte Format; die Float16-Konvertierung funktioniert auch ohne native Float16-Unterstützung im Browser. Andere Sprachen, Rundungsmodi oder zusammengefasste Operationen (z. B. FMA) können sich anders verhalten.", "The bit decomposition and exact decimal display read the actual bit pattern. Float64 decimal inputs are converted by JavaScript. Float16 and Float32 decimal inputs are rounded directly with integer arithmetic to avoid an additional intermediate Float64 rounding. The arithmetic examples use JavaScript followed by rounding to the selected format; Float16 conversion works even without native Float16 support in the browser. Other languages, rounding modes or fused operations (such as FMA) may behave differently.", "La décomposition en bits et l’affichage décimal exact lisent la configuration réelle des bits. JavaScript convertit les entrées décimales Float64. Les entrées Float16 et Float32 sont arrondies directement avec de l’arithmétique entière pour éviter un arrondi intermédiaire supplémentaire en Float64. Les exemples de calcul utilisent JavaScript puis un arrondi au format choisi ; la conversion Float16 fonctionne même sans prise en charge native dans le navigateur. D’autres langages, modes d’arrondi ou opérations fusionnées (comme FMA) peuvent se comporter différemment.", "La descomposición en bits y la visualización decimal exacta leen el patrón real de bits. JavaScript convierte las entradas decimales Float64. Las entradas Float16 y Float32 se redondean directamente con aritmética entera para evitar un redondeo intermedio adicional a Float64. Los ejemplos aritméticos usan JavaScript seguido de un redondeo al formato seleccionado; la conversión Float16 funciona incluso sin soporte nativo en el navegador. Otros lenguajes, modos de redondeo u operaciones fusionadas (como FMA) pueden comportarse de otra manera."],
+      ["Offline nutzbar · keine externen Ressourcen · keine Datenübertragung durch diese Website", "Works offline · no external resources · this website transmits no data", "Utilisable hors ligne · aucune ressource externe · ce site ne transmet aucune donnée", "Funciona sin conexión · sin recursos externos · este sitio no transmite datos"],
+      ["Vorzeichen", "Sign", "Signe", "Signo"],
+      ["Exponent", "Exponent", "Exposant", "Exponente"],
+      ["Bruchfeld", "Fraction field", "Champ de fraction", "Campo de fracción"],
+      ["Signifikand", "Significand", "Significande", "Significando"],
+      ["Format", "Format", "Format", "Formato"],
+      ["Bit", "bit", "bit", "bit"],
+      ["geteilt durch 2 hoch", "divided by 2 to the power", "divisé par 2 à la puissance", "dividido por 2 elevado a"],
+      ["Beispielzahlen", "Example numbers", "Nombres d’exemple", "Números de ejemplo"],
+      ["Positive Unendlichkeit", "Positive infinity", "Infini positif", "Infinito positivo"],
+      ["Negative Unendlichkeit", "Negative infinity", "Infini négatif", "Infinito negativo"],
+      ["Zerlegung der Gleitkommazahl", "Floating-point decomposition", "Décomposition du nombre à virgule flottante", "Descomposición del número de coma flotante"],
+      ["Grundlagen", "Fundamentals", "Principes de base", "Fundamentos"],
+      ["Vergleich der IEEE-754-Formate, bei Bedarf horizontal scrollbar", "IEEE-754 format comparison, horizontally scrollable if needed", "Comparaison des formats IEEE 754, défilement horizontal si nécessaire", "Comparación de formatos IEEE 754, desplazamiento horizontal si es necesario"],
+      ["Beispiele für Rundung", "Rounding examples", "Exemples d’arrondi", "Ejemplos de redondeo"],
+      ["Sonderfälle und praktische Hinweise", "Special cases and practical advice", "Cas particuliers et conseils pratiques", "Casos especiales y consejos prácticos"],
+      ["Bitmuster für positive und negative Null, bei Bedarf horizontal scrollbar", "Bit patterns for positive and negative zero, horizontally scrollable if needed", "Configurations de bits pour zéro positif et négatif, défilement horizontal si nécessaire", "Patrones de bits para cero positivo y negativo, desplazamiento horizontal si es necesario"],
+      ["Beispielbitmuster für Subnormalzahlen, bei Bedarf horizontal scrollbar", "Example bit patterns for subnormal numbers, horizontally scrollable if needed", "Exemples de configurations de bits pour les nombres subnormaux, défilement horizontal si nécessaire", "Patrones de bits de ejemplo para números subnormales, desplazamiento horizontal si es necesario"],
+      ["Bitmuster für positive und negative Unendlichkeit, bei Bedarf horizontal scrollbar", "Bit patterns for positive and negative infinity, horizontally scrollable if needed", "Configurations de bits pour l’infini positif et négatif, défilement horizontal si nécessaire", "Patrones de bits para infinito positivo y negativo, desplazamiento horizontal si es necesario"],
+      ["Beispielbitmuster für NaN, bei Bedarf horizontal scrollbar", "Example bit patterns for NaN, horizontally scrollable if needed", "Exemples de configurations de bits pour NaN, défilement horizontal si nécessaire", "Patrones de bits de ejemplo para NaN, desplazamiento horizontal si es necesario"],
+      ["Normale Zahl", "Normal number", "Nombre normal", "Número normal"],
+      ["Subnormale Zahl", "Subnormal number", "Nombre subnormal", "Número subnormal"],
+      ["Negative Null", "Negative zero", "Zéro négatif", "Cero negativo"],
+      ["Positive Null", "Positive zero", "Zéro positif", "Cero positivo"],
+      ["NaN · keine Zahl", "NaN · not a number", "NaN · pas un nombre", "NaN · no es un número"],
+      ["Das Komma steht noch an seiner ursprünglichen Position.", "The point is still in its original position.", "La virgule est encore à sa position initiale.", "La coma aún está en su posición original."],
+      ["Normalisiert: Nur noch eine 1 steht vor dem Komma. Der Wert ist unverändert.", "Normalized: only one 1 remains before the point. The value is unchanged.", "Normalisé : il ne reste qu’un 1 avant la virgule. La valeur est inchangée.", "Normalizado: solo queda un 1 antes de la coma. El valor no cambia."],
+      ["Das Komma wandert nach links; der Exponent steigt zum Ausgleich. Der Wert ist unverändert.", "The point moves left; the exponent increases to compensate. The value is unchanged.", "La virgule se déplace vers la gauche ; l’exposant augmente pour compenser. La valeur est inchangée.", "La coma se desplaza a la izquierda; el exponente aumenta para compensarlo. El valor no cambia."],
+      ["Ⅱ Pause", "Ⅱ Pause", "Ⅱ Pause", "Ⅱ Pausa"],
+      ["Normalisierte Form zeigen", "Show normalized form", "Afficher la forme normalisée", "Mostrar la forma normalizada"],
+      ["↺ Noch einmal verschieben", "↺ Move again", "↺ Déplacer à nouveau", "↺ Mover de nuevo"],
+      ["▶ Weiter verschieben", "▶ Continue moving", "▶ Continuer le déplacement", "▶ Continuar el desplazamiento"],
+      ["Verschiebungen", "moves", "déplacements", "desplazamientos"],
+      ["Bitte eine Dezimalzahl, ∞ oder NaN eingeben.", "Please enter a decimal number, ∞ or NaN.", "Veuillez saisir un nombre décimal, ∞ ou NaN.", "Introduce un número decimal, ∞ o NaN."],
+      ["Für diese Lernseite sind höchstens 2000 Ziffern erlaubt. Der intern berechnete Dezimalexponent muss zwischen −2000 und 2000 liegen: eingegebener Exponent minus Anzahl der Nachkommastellen (z. B. 0,1e−2000 → −2001).", "This learning page allows at most 2000 digits. The internally calculated decimal exponent must be between −2000 and 2000: entered exponent minus the number of decimal places (e.g. 0.1e−2000 → −2001).", "Cette page pédagogique accepte au maximum 2000 chiffres. L’exposant décimal calculé en interne doit être compris entre −2000 et 2000 : exposant saisi moins le nombre de décimales (par exemple 0,1e−2000 → −2001).", "Esta página educativa admite como máximo 2000 cifras. El exponente decimal calculado internamente debe estar entre −2000 y 2000: exponente introducido menos número de decimales (p. ej., 0,1e−2000 → −2001)."],
+      ["kein endlicher Abstand", "no finite gap", "aucun écart fini", "sin distancia finita"],
+      ["von links", "from the left", "depuis la gauche", "desde la izquierda"],
+      ["Explizit gewählter Sonderwert.", "Explicitly selected special value.", "Valeur spéciale choisie explicitement.", "Valor especial seleccionado explícitamente."],
+      ["Direkt gewähltes Bitmuster – kein Vergleich mit einer Dezimaleingabe.", "Directly selected bit pattern – no comparison with decimal input.", "Configuration de bits choisie directement : pas de comparaison avec une entrée décimale.", "Patrón de bits seleccionado directamente: sin comparación con una entrada decimal."],
+      ["Überlauf: Die endliche Dezimaleingabe wurde zu", "Overflow: the finite decimal input was rounded to", "Dépassement : l’entrée décimale finie a été arrondie à", "Desbordamiento: la entrada decimal finita se redondeó a"],
+      ["gerundet.", ".", ".", "."],
+      ["Exakt: Die Dezimaleingabe ist in diesem Format ohne Rundungsfehler darstellbar.", "Exact: this decimal input is representable in this format without rounding error.", "Exact : cette entrée décimale est représentable dans ce format sans erreur d’arrondi.", "Exacto: esta entrada decimal es representable en este formato sin error de redondeo."],
+      ["Unterlauf zu Null.", "Underflow to zero.", "Sous-dépassement vers zéro.", "Subdesbordamiento a cero."],
+      ["Gerundet: Der gespeicherte Wert ist", "Rounded: the stored value is", "Arrondi : la valeur stockée est", "Redondeado: el valor almacenado es"],
+      ["größer", "greater", "supérieure", "mayor"],
+      ["kleiner", "smaller", "inférieure", "menor"],
+      ["als die exakte Dezimaleingabe. Die vollständige Anzeige unten zeigt den Unterschied ohne Ausgaberundung.", "than the exact decimal input. The full display below shows the difference without display rounding.", "à l’entrée décimale exacte. L’affichage complet ci-dessous montre la différence sans arrondi d’affichage.", "que la entrada decimal exacta. La visualización completa de abajo muestra la diferencia sin redondeo de salida."],
+      ["Nächstkleiner", "Next smaller", "Juste inférieur", "Siguiente menor"],
+      ["Gespeichert", "Stored", "Stocké", "Almacenado"],
+      ["Nächstgrößer", "Next larger", "Juste supérieur", "Siguiente mayor"],
+      ["NaN hat keine Ordnung und deshalb keine numerischen Nachbarn.", "NaN is unordered and therefore has no numerical neighbors.", "NaN n’est pas ordonné et n’a donc pas de voisins numériques.", "NaN no tiene orden y, por tanto, no tiene vecinos numéricos."],
+      ["Abstand links:", "Gap on the left:", "Écart à gauche :", "Distancia a la izquierda:"],
+      ["Abstand rechts:", "Gap on the right:", "Écart à droite :", "Distancia a la derecha:"],
+      ["Gleich?", "Equal?", "Égaux ?", "¿Iguales?"],
+      ["ja", "yes", "oui", "sí"],
+      ["nein", "no", "non", "no"],
+      ["gespeichert", "stored", "stocké", "almacenado"],
+      ["Summe mit 17 Stellen:", "Sum with 17 digits:", "Somme avec 17 chiffres :", "Suma con 17 cifras:"],
+      ["mit a =", "with a =", "avec a =", "con a ="],
+      ["Bei NaN ist dieses Bit kein numerisches Vorzeichen.", "For NaN, this bit is not a numerical sign.", "Pour NaN, ce bit n’est pas un signe numérique.", "En NaN, este bit no es un signo numérico."],
+      ["0 bedeutet positiv, 1 bedeutet negativ. Auch Null besitzt ein Vorzeichenbit.", "0 means positive, 1 means negative. Zero also has a sign bit.", "0 signifie positif, 1 signifie négatif. Zéro possède aussi un bit de signe.", "0 significa positivo, 1 significa negativo. El cero también tiene un bit de signo."],
+      ["reserviert", "reserved", "réservé", "reservado"],
+      ["Alle Exponentbits sind 1: Das ist keine gewöhnliche Zweierpotenz.", "All exponent bits are 1: this is not an ordinary power of two.", "Tous les bits de l’exposant sont à 1 : ce n’est pas une puissance de deux ordinaire.", "Todos los bits del exponente son 1: no es una potencia de dos ordinaria."],
+      ["E = 0 ist reserviert: Für Null und Subnormalzahlen gilt e = 1 − Bias, nicht E − Bias.", "E = 0 is reserved: for zero and subnormal numbers, e = 1 − Bias, not E − Bias.", "E = 0 est réservé : pour zéro et les nombres subnormaux, e = 1 − Bias, pas E − Bias.", "E = 0 está reservado: para cero y los números subnormales, e = 1 − Bias, no E − Bias."],
+      ["Der gespeicherte Exponent enthält den Bias", "The stored exponent includes the bias", "L’exposant stocké inclut le biais", "El exponente almacenado incluye el sesgo"],
+      [". Erst nach dem Abziehen erhältst du die tatsächliche Zweierpotenz.", ". Subtracting it gives the actual power of two.", ". Le soustraire donne la puissance de deux réelle.", ". Al restarlo obtienes la potencia de dos real."],
+      ["Das Bruchfeld unterscheidet Unendlichkeit von NaN; es wird hier nicht als Bruch interpretiert.", "The fraction field distinguishes infinity from NaN; it is not interpreted as a fraction here.", "Le champ de fraction distingue l’infini de NaN ; il n’est pas interprété comme une fraction ici.", "El campo de fracción distingue el infinito de NaN; aquí no se interpreta como una fracción."],
+      ["Hier gibt es keine implizite führende 1. Jedes gesetzte Bruchfeld-Bit trägt 2⁻¹, 2⁻², 2⁻³, … zum Signifikanden bei.", "There is no implicit leading 1 here. Each set fraction bit contributes 2⁻¹, 2⁻², 2⁻³, … to the significand.", "Il n’y a pas de 1 initial implicite ici. Chaque bit de fraction à 1 contribue au significande avec les poids 2⁻¹, 2⁻², 2⁻³, …", "Aquí no hay un 1 inicial implícito. Cada bit de fracción activado contribuye 2⁻¹, 2⁻², 2⁻³, … al significando."],
+      ["Die führende 1 ist implizit. Die gespeicherten Bits danach haben die Gewichte 2⁻¹, 2⁻², 2⁻³, …", "The leading 1 is implicit. The stored bits after it have weights 2⁻¹, 2⁻², 2⁻³, …", "Le 1 initial est implicite. Les bits stockés qui suivent ont les poids 2⁻¹, 2⁻², 2⁻³, …", "El 1 inicial es implícito. Los bits almacenados que le siguen tienen los pesos 2⁻¹, 2⁻², 2⁻³, …"],
+      ["Die Formel für endliche Zahlen gilt für dieses reservierte Bitmuster nicht.", "The formula for finite numbers does not apply to this reserved bit pattern.", "La formule des nombres finis ne s’applique pas à cette configuration de bits réservée.", "La fórmula para números finitos no se aplica a este patrón de bits reservado."],
+      ["Die zweite Schreibweise verwendet einen ganzzahligen Signifikanden und macht den exakten Wert besonders leicht nachprüfbar.", "The second notation uses an integer significand, making the exact value especially easy to verify.", "La seconde notation utilise un significande entier et facilite la vérification de la valeur exacte.", "La segunda notación usa un significando entero y facilita comprobar el valor exacto."],
+      ["Die Bitansicht zeigt die aktuelle Eingabe.", "The bit view shows the current input.", "La vue des bits montre l’entrée actuelle.", "La vista de bits muestra la entrada actual."],
+      ["Klicke ein Bit, um das Muster zu verändern.", "Click a bit to change the pattern.", "Cliquez sur un bit pour modifier la configuration.", "Pulsa un bit para cambiar el patrón."],
+      ["Die Ansicht zeigt weiterhin das letzte gültige Bitmuster.", "The view still shows the last valid bit pattern.", "La vue montre toujours la dernière configuration de bits valide.", "La vista sigue mostrando el último patrón de bits válido."],
+      ["Bitmuster direkt geändert.", "Bit pattern changed directly.", "Configuration de bits modifiée directement.", "Patrón de bits modificado directamente."],
+      ["Die Eingabe enthält jetzt den exakten gespeicherten Wert.", "The input now contains the exact stored value.", "L’entrée contient maintenant la valeur stockée exacte.", "La entrada contiene ahora el valor almacenado exacto."]
+    ]
+    const dictionary = new Map(translations.map(row => [row[0], row]))
+    const translationPattern = new RegExp(translations.map(row => row[0]).sort((a, b) => b.length - a.length).map(text => {
+      const escaped = text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+      const start = /^[\p{L}\p{N}_]/u.test(text) ? "(?<![\\p{L}\\p{N}_])" : ""
+      const end = /[\p{L}\p{N}_]$/u.test(text) ? "(?![\\p{L}\\p{N}_])" : ""
+      return start + escaped + end
+    }).join("|"), "gu")
+
+    function t(text) {
+      if (language === "de") return text
+      const column = { en: 1, fr: 2, es: 3 }[language]
+      const exact = dictionary.get(text.trim())
+      let translated = exact ? text.replace(text.trim(), exact[column]) : text.replace(/\b(\d+) Bit\b/g, (_, count) => `${count} ${count === "1" ? "bit" : "bits"}`).replace(translationPattern, original => dictionary.get(original)[column])
+      if (language === "en") translated = translated.replace(/(\d),(?=\d|…)/g, "$1.").replace(/^(\s*),(\s*)$/, "$1.$2")
+      return translated.replace(/\s+\./g, ".")
+    }
+
+    const dynamicSelector = "#language, #bits, #classification, #sign-detail, #exponent-detail, #fraction-detail, #formula-detail, #stored-value, #exact-value, #hex, #rounding, #number-line, #gaps, .example-result, .mini-bits, #status, #normalization-description, #normalization-exponent, #normalization-progress, #normalization-play, #normalization-step, #normalization-reset, #normalization-exponent-bits, #precision-power"
+    const staticTexts = []
+    const staticAttributes = []
+    const walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT)
+    while (walker.nextNode()) {
+      const node = walker.currentNode
+      if (!node.parentElement.closest(dynamicSelector)) staticTexts.push([node, node.nodeValue])
+    }
+    document.querySelectorAll("main [aria-label]").forEach(element => {
+      if (!element.closest("#language")) staticAttributes.push([element, element.getAttribute("aria-label")])
+    })
+    const originalTitle = document.title
+
+    function translateStatic() {
+      staticTexts.forEach(([node, original]) => { node.nodeValue = t(original) })
+      staticAttributes.forEach(([element, original]) => { element.setAttribute("aria-label", t(original)) })
+      document.title = t(originalTitle)
+      document.documentElement.lang = language
+    }
+
+    // Translate only freshly rendered text and labels, never already translated output.
+    function translateOutput(id) {
+      const root = $(id)
+      const texts = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+      while (texts.nextNode()) texts.currentNode.nodeValue = t(texts.currentNode.nodeValue)
+      root.querySelectorAll("[aria-label]").forEach(element => element.setAttribute("aria-label", t(element.getAttribute("aria-label"))))
+    }
+
+    let statusSource = "Wähle eine Zahl oder klicke einzelne Bits an."
+    let statusError = false
+
+    function setStatus(text, error = false) {
+      statusSource = text
+      statusError = error
+      $("status").textContent = t(text)
+      $("status").dataset.error = String(error)
+    }
+
     const formats = {
       16: { width: 16, exponent: 5, fraction: 10, bias: 15 },
       32: { width: 32, exponent: 8, fraction: 23, bias: 127 },
@@ -333,7 +597,7 @@
     let normalizationStep = 0
     let normalizationTimer = null
 
-    const formatNumber = value => String(value).replace(".", ",").replace(/-/g, "−")
+    const formatNumber = (value, locale = language) => (locale === "en" ? String(value) : String(value).replace(".", ",")).replace(/-/g, "−")
     const mathPower = power => `2<sup>${formatNumber(power)}</sup>`
     const mathFraction = (numerator, power) => `<span class="math-fraction" role="math" aria-label="${numerator} geteilt durch 2 hoch ${formatNumber(power)}"><span>${numerator}</span><span>${mathPower(power)}</span></span>`
 
@@ -342,14 +606,16 @@
       $("normalization").style.setProperty("--shift", normalizationStep)
       $("normalization-exponent").textContent = normalizationStep
       const explanation = normalizationStep === 0 ? "Das Komma steht noch an seiner ursprünglichen Position." : normalizationStep === 3 ? "Normalisiert: Nur noch eine 1 steht vor dem Komma. Der Wert ist unverändert." : "Das Komma wandert nach links; der Exponent steigt zum Ausgleich. Der Wert ist unverändert."
-      const description = `${normalizationForms[normalizationStep]}₂ × ${mathPower(normalizationStep)} = 13,25. ${explanation}`
+      const description = t(`${normalizationForms[normalizationStep]}₂ × ${mathPower(normalizationStep)} = 13,25. ${explanation}`)
       if ($("normalization-description").innerHTML !== description) $("normalization-description").innerHTML = description
-      $("normalization-progress").textContent = `${normalizationStep} / 3 Verschiebungen`
-      $("normalization-play").textContent = normalizationTimer !== null ? "Ⅱ Pause" : motionPreference?.matches ? "Normalisierte Form zeigen" : normalizationStep === 3 ? "↺ Noch einmal verschieben" : normalizationStep === 0 ? "▶ Komma verschieben" : "▶ Weiter verschieben"
+      $("normalization-progress").textContent = t(`${normalizationStep} / 3 Verschiebungen`)
+      $("normalization-play").textContent = t(normalizationTimer !== null ? "Ⅱ Pause" : motionPreference?.matches ? "Normalisierte Form zeigen" : normalizationStep === 3 ? "↺ Noch einmal verschieben" : normalizationStep === 0 ? "▶ Komma verschieben" : "▶ Weiter verschieben")
+      $("normalization-step").textContent = t("Ein Schritt →")
+      $("normalization-reset").textContent = t("↺ Zurücksetzen")
       $("normalization-step").disabled = normalizationStep === 3
       $("normalization-reset").disabled = normalizationStep === 0 && normalizationTimer === null
       $("normalization-result").hidden = normalizationStep !== 3
-      $("normalization-exponent-bits").textContent = `Exponent: 3 + Bias ${config.bias} → E = ${3 + config.bias} (Float${config.width})`
+      $("normalization-exponent-bits").textContent = t(`Exponent: 3 + Bias ${config.bias} → E = ${3 + config.bias} (Float${config.width})`)
     }
 
     function stopNormalization() {
@@ -599,17 +865,21 @@
       $("underflow-example").innerHTML = `<code>min = ${mathPower(1 - config.bias - config.fraction)}<br>min → ${display(smallest)}<br>${mathFraction("min", 1)} → ${display(round(smallest / 2))}</code>`
     }
 
+    function classificationName(part = unpack(bits)) {
+      const names = { normal: "Normale Zahl", subnormal: "Subnormale Zahl", zero: part.sign ? "Negative Null" : "Positive Null", infinity: part.sign ? "Negative Unendlichkeit" : "Positive Unendlichkeit", nan: "NaN · keine Zahl" }
+      return names[part.kind]
+    }
+
     function render() {
       const part = unpack(bits)
-      const names = { normal: "Normale Zahl", subnormal: "Subnormale Zahl", zero: part.sign ? "Negative Null" : "Positive Null", infinity: part.sign ? "Negative Unendlichkeit" : "Positive Unendlichkeit", nan: "NaN · keine Zahl" }
-      $("classification").textContent = names[part.kind]
+      $("classification").textContent = classificationName(part)
       renderBits()
       $("sign-detail").innerHTML = `<div class="formula sign">s = ${part.sign} → (−1)<sup>${part.sign}</sup> = ${part.sign ? "−1" : "+1"}</div><p>${part.kind === "nan" ? "Bei NaN ist dieses Bit kein numerisches Vorzeichen." : "0 bedeutet positiv, 1 bedeutet negativ. Auch Null besitzt ein Vorzeichenbit."}</p>`
       const special = part.kind === "infinity" || part.kind === "nan"
       $("exponent-detail").innerHTML = `<div class="formula exponent">E = ${part.exponent}${special ? " → reserviert" : ` → e = ${part.exponent === 0 ? "1" : part.exponent} − ${config.bias} = ${formatNumber(part.power)}`}</div><p>${special ? "Alle Exponentbits sind 1: Das ist keine gewöhnliche Zweierpotenz." : part.exponent === 0 ? "E = 0 ist reserviert: Für Null und Subnormalzahlen gilt e = 1 − Bias, nicht E − Bias." : `Der gespeicherte Exponent enthält den Bias ${config.bias}. Erst nach dem Abziehen erhältst du die tatsächliche Zweierpotenz.`}</p>`
       const binaryFraction = part.fraction.toString(2).padStart(config.fraction, "0")
       $("fraction-detail").innerHTML = `<div class="formula fraction">F = ${part.fraction}<br>${special ? `F ${part.fraction === 0n ? "= 0 → ∞" : "≠ 0 → NaN"}` : `Signifikand = ${part.exponent === 0 ? "0" : "1"},${binaryFraction}₂<br>= ${part.exponent === 0 ? "0" : "1"} + ${mathFraction(part.fraction, config.fraction)}`}</div><p>${special ? "Das Bruchfeld unterscheidet Unendlichkeit von NaN; es wird hier nicht als Bruch interpretiert." : part.exponent === 0 ? "Hier gibt es keine implizite führende 1. Jedes gesetzte Bruchfeld-Bit trägt 2⁻¹, 2⁻², 2⁻³, … zum Signifikanden bei." : "Die führende 1 ist implizit. Die gespeicherten Bits danach haben die Gewichte 2⁻¹, 2⁻², 2⁻³, …"}</p>`
-      $("formula-detail").innerHTML = special ? `<div class="formula">${names[part.kind]}</div><p>Die Formel für endliche Zahlen gilt für dieses reservierte Bitmuster nicht.</p>` : `<div class="formula"><div class="composition-line"><span class="sign">${part.sign ? "−1" : "+1"}</span><span class="composition-factor"><span>×</span><span class="fraction">(${part.exponent === 0 ? "0" : "1"} + ${mathFraction(part.fraction, config.fraction)})</span></span><span class="composition-factor"><span>×</span><span class="exponent">${mathPower(part.power)}</span></span></div><div class="composition-line"><span>=</span><span class="fraction">${part.sign ? "−" : ""}${part.coefficient}</span><span class="composition-factor"><span>×</span><span class="exponent">${mathPower(part.power - config.fraction)}</span></span></div></div><p>Die zweite Schreibweise verwendet einen ganzzahligen Signifikanden und macht den exakten Wert besonders leicht nachprüfbar.</p>`
+      $("formula-detail").innerHTML = special ? `<div class="formula">${classificationName(part)}</div><p>Die Formel für endliche Zahlen gilt für dieses reservierte Bitmuster nicht.</p>` : `<div class="formula"><div class="composition-line"><span class="sign">${part.sign ? "−1" : "+1"}</span><span class="composition-factor"><span>×</span><span class="fraction">(${part.exponent === 0 ? "0" : "1"} + ${mathFraction(part.fraction, config.fraction)})</span></span><span class="composition-factor"><span>×</span><span class="exponent">${mathPower(part.power)}</span></span></div><div class="composition-line"><span>=</span><span class="fraction">${part.sign ? "−" : ""}${part.coefficient}</span><span class="composition-factor"><span>×</span><span class="exponent">${mathPower(part.power - config.fraction)}</span></span></div></div><p>Die zweite Schreibweise verwendet einen ganzzahligen Signifikanden und macht den exakten Wert besonders leicht nachprüfbar.</p>`
       $("stored-value").textContent = formatNumber(short(bits))
       $("exact-value").textContent = formatNumber(exactDecimal(bits))
       $("hex").textContent = "0x" + bits.toString(16).padStart(config.width / 4, "0")
@@ -617,6 +887,7 @@
       renderNeighbors()
       renderExamples()
       renderSpecialBits()
+      for (const id of ["classification", "bits", "sign-detail", "exponent-detail", "fraction-detail", "formula-detail", "rounding", "number-line", "gaps", "addition-example", "integer-example", "order-example", "underflow-example", "special-zero-bits", "special-subnormal-bits", "special-infinity-bits", "special-nan-bits"]) translateOutput(id)
       renderNormalization()
     }
 
@@ -626,13 +897,11 @@
         bits = decimalToBits(decimal)
         source = decimal
         $("value").setAttribute("aria-invalid", "false")
-        $("status").dataset.error = "false"
         render()
-        $("status").textContent = `Die Bitansicht zeigt die aktuelle Eingabe. Gespeichert: ${$("stored-value").textContent}; ${$("classification").textContent}. Klicke ein Bit, um das Muster zu verändern.`
+        setStatus(`Die Bitansicht zeigt die aktuelle Eingabe. Gespeichert: ${formatNumber(short(bits), "de")}; ${classificationName()}. Klicke ein Bit, um das Muster zu verändern.`)
       } catch (error) {
         $("value").setAttribute("aria-invalid", "true")
-        $("status").dataset.error = "true"
-        $("status").textContent = `${error.message} Die Ansicht zeigt weiterhin das letzte gültige Bitmuster.`
+        setStatus(`${error.message} Die Ansicht zeigt weiterhin das letzte gültige Bitmuster.`, true)
       }
     }
 
@@ -642,11 +911,16 @@
       // Use the exact decimal, so even a later format change preserves this value.
       $("value").value = formatNumber(exactDecimal(bits))
       $("value").setAttribute("aria-invalid", "false")
-      $("status").dataset.error = "false"
       render()
-      $("status").textContent = `Bitmuster direkt geändert. Gespeichert: ${$("stored-value").textContent}; ${$("classification").textContent}. Die Eingabe enthält jetzt den exakten gespeicherten Wert.`
+      setStatus(`Bitmuster direkt geändert. Gespeichert: ${formatNumber(short(bits), "de")}; ${classificationName()}. Die Eingabe enthält jetzt den exakten gespeicherten Wert.`)
     }
 
+    $("language").addEventListener("change", () => {
+      language = $("language").value
+      translateStatic()
+      render()
+      setStatus(statusSource, statusError)
+    })
     $("normalization-controls").hidden = false
     $("normalization-play").addEventListener("click", () => {
       if (normalizationTimer !== null) {
