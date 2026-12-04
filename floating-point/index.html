@@ -43,8 +43,16 @@
     .normalization-controls[hidden] { display: none; }
     .normalization-controls .secondary { background: transparent; color: var(--ink); }
     #normalization-progress { color: var(--muted); font-size: 12px; }
-    .normalization-result { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 13px; margin-top: 16px; }
+    .normalization-result { font-size: 13px; margin-top: 20px; padding: 20px; border: 1px solid var(--line); border-radius: 9px; background: #fafbf7; }
     .normalization-result[hidden] { display: none; }
+    .normalization-final-equation { font: clamp(20px, 3vw, 28px) ui-monospace, monospace; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 20px 0 12px; }
+    .implicit-one { color: var(--muted); border: 1px dashed currentColor; border-radius: 4px; padding: 0 3px; }
+    .normalization-mapping { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+    .normalization-field { min-width: 0; padding: 14px; background: white; border: 1px solid var(--line); border-radius: 7px; }
+    .normalization-field strong { display: block; margin-bottom: 8px; }
+    .normalization-field code { display: block; margin: 10px 0; font-size: 14px; }
+    .normalization-field code::before { content: "↓"; display: block; margin-bottom: 8px; }
+    .normalization-field p { margin: 8px 0 0; font-size: 12px; }
     .toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: 16px; margin: 28px 0 12px; padding: 20px; background: white; border: 1px solid var(--line); border-radius: 12px; }
     label { display: grid; gap: 7px; font-size: 13px; font-weight: 650; }
     input, select, button { font: inherit; border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px; }
@@ -133,6 +141,7 @@
       main { padding: 24px 16px; }
       .row { grid-template-columns: 1fr; gap: 12px; }
       .details, .examples { grid-template-columns: 1fr; }
+      .normalization-mapping { grid-template-columns: 1fr; }
       .bits, .row, .board-heading, article, .neighbors, .normalization, .formula-overview { padding: 20px 16px; }
       .number-line { gap: 8px; }
       .tick code { font-size: 11px; }
@@ -214,6 +223,7 @@
     <section class="normalization" id="normalization" data-step="0" aria-labelledby="normalization-title">
       <p class="eyebrow">FESTES BEISPIEL · 13,25</p>
       <h2 id="normalization-title">Das Komma wandert. Der Wert bleibt.</h2>
+      <p>Um eine normale Gleitkommazahl zu speichern, stellt man sie zuerst binär dar und normalisiert sie dann so, dass genau eine 1 vor dem Komma steht.</p>
       <p><code>13,25 = 8 + 4 + 1 + ¼ = 1101,01₂</code>. Für eine normale Gleitkommazahl bringen wir das in die Form <code>1,…₂ × 2<sup>e</sup></code>.</p>
       <div class="normalization-equation" aria-hidden="true">
         <span class="normalization-digits"><span class="normalization-digit">1</span><span class="normalization-digit">1</span><span class="normalization-digit">0</span><span class="normalization-digit">1</span><span class="normalization-digit">0</span><span class="normalization-digit">1</span><span class="normalization-comma">,</span><sub>2</sub></span>
@@ -228,12 +238,38 @@
         <span id="normalization-progress">0 / 3 Verschiebungen</span>
       </div>
       <div class="normalization-result" id="normalization-result" hidden>
-        <span class="sign">Vorzeichen: <code>0</code> (positiv)</span>
-        <span class="exponent" id="normalization-exponent-bits"></span>
-        <span class="fraction">Bruchfeld: <code>10101…</code> (mit Nullen aufgefüllt)</span>
+        <h3>Normalisierte Form → gespeicherte Felder</h3>
+        <div class="normalization-final-equation">
+          <span class="sign">+1</span>
+          <span class="composition-factor"><span>×</span><span><span class="implicit-one" role="math" aria-label="Implizite führende 1, nicht gespeichert">1</span>,<span class="fraction">10101</span><sub>2</sub></span></span>
+          <span class="composition-factor"><span>×</span><span class="exponent">2<sup>3</sup></span></span>
+          <span>= 13,25</span>
+        </div>
+        <p>Die gestrichelt markierte führende <strong>1</strong> ist implizit: Sie wird nicht gespeichert.</p>
+        <div class="normalization-mapping">
+          <div class="normalization-field sign">
+            <strong>Vorzeichen (s)</strong>
+            <span>positiv → s = 0</span>
+            <code>0</code>
+          </div>
+          <div class="normalization-field exponent">
+            <strong>Exponent (E)</strong>
+            <span id="normalization-exponent-bits"></span>
+            <code id="normalization-exponent-pattern"></code>
+            <p>Der Exponent der normalisierten Form wird mit Bias gespeichert.</p>
+          </div>
+          <div class="normalization-field fraction">
+            <strong>Bruchfeld (F)</strong>
+            <span>Bits nach dem Komma: 10101</span>
+            <code id="normalization-fraction-pattern"></code>
+            <p>Nur diese Bruchbits werden gespeichert, mit Nullen bis zur Feldbreite aufgefüllt.</p>
+          </div>
+        </div>
+        <p><strong>Gespeichertes Bitmuster der normalisierten Form</strong> · 13,25</p>
+        <div class="mini-bits" id="normalization-bits" tabindex="0" role="region" aria-label="Bitmuster der normalisierten Form des festen Beispiels 13,25, bei Bedarf horizontal scrollbar"></div>
       </div>
       <p>Jede Verschiebung nach links halbiert den Signifikanden; eine zusätzliche Zweierpotenz gleicht das aus. Ziel: <code><span style="color:var(--muted)">1</span>,<span class="fraction">10101</span>₂ × <span class="exponent">2³</span></code>. Die führende <code>1</code> wird bei normalen Zahlen nicht gespeichert.</p>
-      <p><strong>Im Speicher bewegt sich kein Komma.</strong> Die Animation zeigt nur die Umformung. Gespeichert werden Vorzeichen, Exponent und Bruchfeld – wie in der Bitansicht darüber.</p>
+      <p><strong>Im Speicher bewegt sich kein Komma.</strong> Die Zwischenformen sind Rechenschritte, keine gespeicherten Bitmuster. Der Endzustand zeigt die normalisierte Form und ihre Speicherfelder.</p>
     </section>
 
     <section class="details" aria-label="Grundlagen">
@@ -370,6 +406,7 @@
       ["Die Markierungen sind schematisch, nicht maßstabsgetreu. An Zweierpotenzen können die Abstände links und rechts verschieden sein. −0 und +0 sind verschiedene Bitmuster, aber derselbe Zahlenwert.", "The markers are schematic, not to scale. At powers of two, the gaps on either side may differ. −0 and +0 have different bit patterns but the same numerical value.", "Les repères sont schématiques, pas à l’échelle. Aux puissances de deux, les écarts à gauche et à droite peuvent différer. −0 et +0 ont des configurations de bits différentes, mais la même valeur numérique.", "Las marcas son esquemáticas, no están a escala. En las potencias de dos, las distancias a izquierda y derecha pueden diferir. −0 y +0 tienen patrones de bits distintos, pero el mismo valor numérico."],
       ["FESTES BEISPIEL · 13,25", "FIXED EXAMPLE · 13.25", "EXEMPLE FIXE · 13,25", "EJEMPLO FIJO · 13,25"],
       ["Das Komma wandert. Der Wert bleibt.", "The point moves. The value stays.", "La virgule se déplace. La valeur reste.", "La coma se mueve. El valor se mantiene."],
+      ["Um eine normale Gleitkommazahl zu speichern, stellt man sie zuerst binär dar und normalisiert sie dann so, dass genau eine 1 vor dem Komma steht.", "To store a normal floating-point number, first express it in binary, then normalize it so that exactly one 1 appears before the point.", "Pour stocker un nombre à virgule flottante normal, on l’exprime d’abord en binaire, puis on le normalise pour qu’il y ait exactement un 1 avant la virgule.", "Para almacenar un número de coma flotante normal, primero se expresa en binario y después se normaliza para que haya exactamente un 1 antes de la coma."],
       [". Für eine normale Gleitkommazahl bringen wir das in die Form", ". For a normal floating-point number, we rewrite this in the form", ". Pour un nombre à virgule flottante normal, nous réécrivons cela sous la forme", ". Para un número de coma flotante normal, lo reescribimos en la forma"],
       ["▶ Komma verschieben", "▶ Move the point", "▶ Déplacer la virgule", "▶ Mover la coma"],
       ["Ein Schritt →", "One step →", "Une étape →", "Un paso →"],
@@ -380,7 +417,7 @@
       [". Die führende", ". The leading", ". Le", ". El"],
       ["wird bei normalen Zahlen nicht gespeichert.", "is not stored for normal numbers.", "initial n’est pas stocké pour les nombres normaux.", "inicial no se almacena en los números normales."],
       ["Im Speicher bewegt sich kein Komma.", "No point moves in memory.", "Aucune virgule ne se déplace en mémoire.", "Ninguna coma se mueve en la memoria."],
-      ["Die Animation zeigt nur die Umformung. Gespeichert werden Vorzeichen, Exponent und Bruchfeld – wie in der Bitansicht darüber.", "The animation only shows the rewriting. What is stored is the sign, exponent and fraction field – as in the bit view above.", "L’animation montre uniquement la transformation. Le signe, l’exposant et le champ de fraction sont stockés, comme dans la vue des bits ci-dessus.", "La animación solo muestra la transformación. Se almacenan el signo, el exponente y el campo de fracción, como en la vista de bits de arriba."],
+      ["Die Zwischenformen sind Rechenschritte, keine gespeicherten Bitmuster. Der Endzustand zeigt die normalisierte Form und ihre Speicherfelder.", "The intermediate forms are calculation steps, not stored bit patterns. The final state shows the normalized form and its storage fields.", "Les formes intermédiaires sont des étapes de calcul, pas des configurations de bits stockées. L’état final montre la forme normalisée et ses champs de stockage.", "Las formas intermedias son pasos de cálculo, no patrones de bits almacenados. El estado final muestra la forma normalizada y sus campos de almacenamiento."],
       ["WAS GENAU WIRD GESPEICHERT?", "WHAT EXACTLY IS STORED?", "QUE STOCKE-T-ON EXACTEMENT ?", "¿QUÉ SE ALMACENA EXACTAMENTE?"],
       ["Die Bitfelder im Detail", "The bit fields in detail", "Les champs de bits en détail", "Los campos de bits en detalle"],
       ["Für normale Zahlen gilt:", "For normal numbers:", "Pour les nombres normaux :", "Para los números normales:"],
@@ -476,7 +513,7 @@
       ["Positive Null", "Positive zero", "Zéro positif", "Cero positivo"],
       ["NaN · keine Zahl", "NaN · not a number", "NaN · pas un nombre", "NaN · no es un número"],
       ["Das Komma steht noch an seiner ursprünglichen Position.", "The point is still in its original position.", "La virgule est encore à sa position initiale.", "La coma aún está en su posición original."],
-      ["Normalisiert: Nur noch eine 1 steht vor dem Komma. Der Wert ist unverändert.", "Normalized: only one 1 remains before the point. The value is unchanged.", "Normalisé : il ne reste qu’un 1 avant la virgule. La valeur est inchangée.", "Normalizado: solo queda un 1 antes de la coma. El valor no cambia."],
+      ["Normalisiert: Nur noch eine 1 steht vor dem Komma. Die führende 1 ist implizit; darunter siehst du die gespeicherten Felder.", "Normalized: only one 1 remains before the point. The leading 1 is implicit; the stored fields are shown below.", "Normalisé : il ne reste qu’un 1 avant la virgule. Le 1 initial est implicite ; les champs stockés sont affichés ci-dessous.", "Normalizado: solo queda un 1 antes de la coma. El 1 inicial es implícito; los campos almacenados se muestran debajo."],
       ["Das Komma wandert nach links; der Exponent steigt zum Ausgleich. Der Wert ist unverändert.", "The point moves left; the exponent increases to compensate. The value is unchanged.", "La virgule se déplace vers la gauche ; l’exposant augmente pour compenser. La valeur est inchangée.", "La coma se desplaza a la izquierda; el exponente aumenta para compensarlo. El valor no cambia."],
       ["Ⅱ Pause", "Ⅱ Pause", "Ⅱ Pause", "Ⅱ Pausa"],
       ["Normalisierte Form zeigen", "Show normalized form", "Afficher la forme normalisée", "Mostrar la forma normalizada"],
@@ -499,6 +536,16 @@
       ["als die exakte Dezimaleingabe. Die vollständige Anzeige unten zeigt den Unterschied ohne Ausgaberundung.", "than the exact decimal input. The full display below shows the difference without display rounding.", "à l’entrée décimale exacte. L’affichage complet ci-dessous montre la différence sans arrondi d’affichage.", "que la entrada decimal exacta. La visualización completa de abajo muestra la diferencia sin redondeo de salida."],
       ["Nächstkleiner", "Next smaller", "Juste inférieur", "Siguiente menor"],
       ["Gespeichert", "Stored", "Stocké", "Almacenado"],
+      ["Normalisierte Form → gespeicherte Felder", "Normalized form → stored fields", "Forme normalisée → champs stockés", "Forma normalizada → campos almacenados"],
+      ["Implizite führende 1, nicht gespeichert", "Implicit leading 1, not stored", "1 initial implicite, non stocké", "1 inicial implícito, no almacenado"],
+      ["Die gestrichelt markierte führende", "The leading", "Le", "El"],
+      ["ist implizit: Sie wird nicht gespeichert.", "is outlined with a dashed border: it is implicit and is not stored.", "initial encadré en pointillés est implicite : il n’est pas stocké.", "inicial marcado con un borde discontinuo es implícito: no se almacena."],
+      ["positiv → s = 0", "positive → s = 0", "positif → s = 0", "positivo → s = 0"],
+      ["Der Exponent der normalisierten Form wird mit Bias gespeichert.", "The exponent of the normalized form is stored with a bias.", "L’exposant de la forme normalisée est stocké avec un biais.", "El exponente de la forma normalizada se almacena con un sesgo."],
+      ["Bits nach dem Komma: 10101", "Bits after the point: 10101", "Bits après la virgule : 10101", "Bits después de la coma: 10101"],
+      ["Nur diese Bruchbits werden gespeichert, mit Nullen bis zur Feldbreite aufgefüllt.", "Only these fraction bits are stored, padded with zeros to fill the field.", "Seuls ces bits de fraction sont stockés, complétés par des zéros jusqu’à la largeur du champ.", "Solo se almacenan estos bits de fracción, completados con ceros hasta llenar el campo."],
+      ["Gespeichertes Bitmuster der normalisierten Form", "Stored bit pattern of the normalized form", "Configuration de bits stockée de la forme normalisée", "Patrón de bits almacenado de la forma normalizada"],
+      ["Bitmuster der normalisierten Form des festen Beispiels 13,25, bei Bedarf horizontal scrollbar", "Bit pattern of the normalized form of the fixed example 13.25, horizontally scrollable if needed", "Configuration de bits de la forme normalisée de l’exemple fixe 13,25, défilement horizontal si nécessaire", "Patrón de bits de la forma normalizada del ejemplo fijo 13,25, desplazamiento horizontal si es necesario"],
       ["Nächstgrößer", "Next larger", "Juste supérieur", "Siguiente mayor"],
       ["NaN hat keine Ordnung und deshalb keine numerischen Nachbarn.", "NaN is unordered and therefore has no numerical neighbors.", "NaN n’est pas ordonné et n’a donc pas de voisins numériques.", "NaN no tiene orden y, por tanto, no tiene vecinos numéricos."],
       ["Abstand links:", "Gap on the left:", "Écart à gauche :", "Distancia a la izquierda:"],
@@ -544,7 +591,7 @@
       return translated.replace(/\s+\./g, ".")
     }
 
-    const dynamicSelector = "#language, #bits, #classification, #sign-detail, #exponent-detail, #fraction-detail, #formula-detail, #stored-value, #exact-value, #hex, #rounding, #number-line, #gaps, .example-result, .mini-bits, #status, #normalization-description, #normalization-exponent, #normalization-progress, #normalization-play, #normalization-step, #normalization-reset, #normalization-exponent-bits, #precision-power"
+    const dynamicSelector = "#language, #bits, #classification, #sign-detail, #exponent-detail, #fraction-detail, #formula-detail, #stored-value, #exact-value, #hex, #rounding, #number-line, #gaps, .example-result, .mini-bits, #status, #normalization-description, #normalization-exponent, #normalization-progress, #normalization-play, #normalization-step, #normalization-reset, #normalization-exponent-bits, #normalization-exponent-pattern, #normalization-fraction-pattern, #precision-power"
     const staticTexts = []
     const staticAttributes = []
     const walker = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT)
@@ -605,7 +652,7 @@
       $("normalization").dataset.step = normalizationStep
       $("normalization").style.setProperty("--shift", normalizationStep)
       $("normalization-exponent").textContent = normalizationStep
-      const explanation = normalizationStep === 0 ? "Das Komma steht noch an seiner ursprünglichen Position." : normalizationStep === 3 ? "Normalisiert: Nur noch eine 1 steht vor dem Komma. Der Wert ist unverändert." : "Das Komma wandert nach links; der Exponent steigt zum Ausgleich. Der Wert ist unverändert."
+      const explanation = normalizationStep === 0 ? "Das Komma steht noch an seiner ursprünglichen Position." : normalizationStep === 3 ? "Normalisiert: Nur noch eine 1 steht vor dem Komma. Die führende 1 ist implizit; darunter siehst du die gespeicherten Felder." : "Das Komma wandert nach links; der Exponent steigt zum Ausgleich. Der Wert ist unverändert."
       const description = t(`${normalizationForms[normalizationStep]}₂ × ${mathPower(normalizationStep)} = 13,25. ${explanation}`)
       if ($("normalization-description").innerHTML !== description) $("normalization-description").innerHTML = description
       $("normalization-progress").textContent = t(`${normalizationStep} / 3 Verschiebungen`)
@@ -615,7 +662,15 @@
       $("normalization-step").disabled = normalizationStep === 3
       $("normalization-reset").disabled = normalizationStep === 0 && normalizationTimer === null
       $("normalization-result").hidden = normalizationStep !== 3
-      $("normalization-exponent-bits").textContent = t(`Exponent: 3 + Bias ${config.bias} → E = ${3 + config.bias} (Float${config.width})`)
+      $("normalization-exponent-bits").textContent = t(`e = 3 → 3 + Bias ${config.bias} → E = ${3 + config.bias} (Float${config.width})`)
+      $("normalization-exponent-pattern").textContent = (3 + config.bias).toString(2).padStart(config.exponent, "0")
+      $("normalization-fraction-pattern").textContent = "10101".padEnd(config.fraction, "0")
+      const bitPatternKey = `${config.width}:${language}`
+      if (normalizationStep === 3 && $("normalization-bits").dataset.pattern !== bitPatternKey) {
+        $("normalization-bits").innerHTML = miniBitRow(`Float${config.width}`, fromNumber(13.25))
+        translateOutput("normalization-bits")
+        $("normalization-bits").dataset.pattern = bitPatternKey
+      }
     }
 
     function stopNormalization() {
@@ -834,6 +889,13 @@
       $("gaps").innerHTML = unpack(bits).kind === "nan" ? "NaN hat keine Ordnung und deshalb keine numerischen Nachbarn." : `Abstand links: ${previous === null ? "—" : differenceLabel(previous, bits)} · Abstand rechts: ${next === null ? "—" : differenceLabel(bits, next)}`
     }
 
+    function miniBitRow(label, pattern) {
+      const part = unpack(pattern)
+      const exponent = part.exponent.toString(2).padStart(config.exponent, "0")
+      const fraction = part.fraction.toString(2).padStart(config.fraction, "0")
+      return `<div class="mini-bit-row"><small>${label}</small><div class="mini-bit-pattern" role="img" aria-label="Float${config.width}: Vorzeichen ${part.sign}, Exponent ${exponent}, Bruchfeld ${fraction}"><span class="sign">${part.sign}</span><span class="exponent">${exponent}</span><span class="fraction">${fraction}</span></div></div>`
+    }
+
     function renderSpecialBits() {
       const maxExponent = 2 ** config.exponent - 1
       const nanFraction = 1n << BigInt(config.fraction - 1)
@@ -844,9 +906,7 @@
         { id: "nan", exponent: maxExponent, fraction: nanFraction, labels: ["NaN (s=0)", "NaN (s=1)"] }
       ]
       for (const entry of cases) {
-        const exponent = entry.exponent.toString(2).padStart(config.exponent, "0")
-        const fraction = entry.fraction.toString(2).padStart(config.fraction, "0")
-        $("special-" + entry.id + "-bits").innerHTML = entry.labels.map((label, sign) => `<div class="mini-bit-row"><small>${label}</small><div class="mini-bit-pattern" role="img" aria-label="Float${config.width}: Vorzeichen ${sign}, Exponent ${exponent}, Bruchfeld ${fraction}"><span class="sign">${sign}</span><span class="exponent">${exponent}</span><span class="fraction">${fraction}</span></div></div>`).join("")
+        $("special-" + entry.id + "-bits").innerHTML = entry.labels.map((label, sign) => miniBitRow(label, (BigInt(sign) << BigInt(config.width - 1)) | (BigInt(entry.exponent) << BigInt(config.fraction)) | entry.fraction)).join("")
       }
     }
 
