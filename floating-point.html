@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Floating Point – wie Computer Kommazahlen speichern</title>
+  <style>
+    :root { --bg: #f5f6f0; --ink: #203633; --muted: #64756f; --line: #d8e0d5; --sign: #946424; --exponent: #416d9b; --fraction: #25745d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; }
+    main { max-width: 1100px; margin: auto; padding: 32px 24px; }
+    header { border-bottom: 1px solid var(--line); padding-bottom: 20px; font-size: 13px; }
+    .eyebrow { font-size: 11px; letter-spacing: 2px; color: var(--fraction); font-weight: 750; margin-top: 32px; }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -1.8px; margin: 25px 0 17px; }
+    h1 span { color: var(--fraction); }
+    h2 { font-size: 23px; letter-spacing: -.5px; margin: 0 0 14px; }
+    h3 { font-size: 17px; margin: 0 0 10px; }
+    p { line-height: 1.7; }
+    .intro { max-width: 800px; color: var(--muted); font-size: 16px; }
+    .formula-overview { margin: 28px 0; padding: 24px; background: white; border: 1px solid var(--line); border-radius: 12px; }
+    .formula-overview .eyebrow { margin-top: 0; }
+    .overview-equation { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 24px 0; font: clamp(22px, 3.5vw, 34px) ui-monospace, monospace; }
+    .overview-factor { text-align: center; }
+    .overview-factor small { display: block; margin-top: 8px; font: 12px system-ui, sans-serif; color: var(--muted); }
+    .math-fraction { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .85em; line-height: 1.2; }
+    .math-fraction > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 6px 2px; }
+    .math-fraction > span:last-child { padding: 2px 6px 0; }
+    .formula-overview > p:not(.eyebrow) { font-size: 14px; color: var(--muted); }
+    .normalization { margin: 28px 0; padding: 24px; background: white; border: 1px solid var(--line); border-radius: 12px; }
+    .normalization .eyebrow { margin-top: 0; }
+    .normalization p { font-size: 14px; color: var(--muted); }
+    .normalization-equation { display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px; margin: 24px 0; font: clamp(26px, 5vw, 40px) ui-monospace, monospace; }
+    .normalization-digits { display: inline-flex; position: relative; }
+    .normalization-digit { width: 1.5ch; text-align: center; transition: color .55s, background .55s; }
+    .normalization-comma { position: absolute; left: calc(5.5ch - var(--shift, 0) * 1.5ch); width: 1ch; color: var(--fraction); transition: left .55s ease-in-out; }
+    .normalization-digits sub { font-size: .5em; align-self: end; }
+    .normalization-equation sup { font-size: .6em; }
+    .normalization-value { font-size: 18px; white-space: nowrap; }
+    .normalization[data-step="3"] .normalization-digit:first-child { color: var(--muted); text-decoration: underline dotted; text-underline-offset: 6px; }
+    .normalization[data-step="3"] .normalization-digit:not(:first-child) { color: var(--fraction); background: #eaf5ef; }
+    .normalization-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .normalization-controls[hidden] { display: none; }
+    .normalization-controls .secondary { background: transparent; color: var(--ink); }
+    #normalization-progress { color: var(--muted); font-size: 12px; }
+    .normalization-result { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 13px; margin-top: 16px; }
+    .normalization-result[hidden] { display: none; }
+    .toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: 16px; margin: 28px 0 12px; padding: 20px; background: white; border: 1px solid var(--line); border-radius: 12px; }
+    label { display: grid; gap: 7px; font-size: 13px; font-weight: 650; }
+    input, select, button { font: inherit; border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px; }
+    input, select { background: white; color: var(--ink); }
+    input { width: 230px; max-width: 100%; }
+    #value { width: 320px; font-size: 22px; padding: 12px 14px; }
+    button { cursor: pointer; background: var(--fraction); color: white; font-size: 13px; font-weight: 650; }
+    button:hover { filter: brightness(.92); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    :focus-visible { outline: 3px solid var(--exponent); outline-offset: 3px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .presets button { background: transparent; color: var(--ink); padding: 7px 11px; }
+    #status { color: var(--muted); font-size: 13px; min-height: 23px; margin: 12px 0 20px; }
+    #status[data-error="true"] { color: #a52222; background: #fff0f0; border: 1px solid #d99090; border-radius: 7px; padding: 12px 14px; font-weight: 650; }
+    #value[aria-invalid="true"] { border-color: #a52222; background: #fff0f0; }
+    .board { background: white; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .board-heading { padding: 22px 24px; background: #f9faf6; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+    .board-heading h2 { margin: 0; }
+    .badge { font-size: 12px; background: #edf3ed; padding: 6px 10px; border-radius: 20px; }
+    .bits { padding: 24px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .bit-group { min-width: 0; }
+    .bit-group:last-child { flex: 1 1 320px; }
+    .bit-label { font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+    .bit-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+    .bit { width: 28px; padding: 8px 0; border-radius: 5px; font: 14px ui-monospace, monospace; background: #fafbf7; }
+    .sign { color: var(--sign); }
+    .exponent { color: var(--exponent); }
+    .fraction { color: var(--fraction); }
+    .bit.sign { border-color: #e0cfb6; }
+    .bit.exponent { border-color: #bdcee0; }
+    .bit.fraction { border-color: #b9d6ca; }
+    .bit[aria-pressed="true"].sign { background: #fff4df; }
+    .bit[aria-pressed="true"].exponent { background: #edf3fa; }
+    .bit[aria-pressed="true"].fraction { background: #eaf5ef; }
+    .bit-note { color: var(--muted); font-size: 12px; padding: 0 24px 20px; margin: 0; }
+    .row { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 22px 24px; border-top: 1px solid #edf0e9; }
+    .step { display: flex; gap: 10px; align-items: baseline; font-size: 14px; font-weight: 700; }
+    .number { background: #edf3ed; border-radius: 50%; flex: 0 0 26px; text-align: center; line-height: 26px; font-size: 12px; }
+    .row p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+    code, .formula { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    .formula { font-size: 17px; line-height: 1.8; }
+    .formula strong { color: var(--fraction); }
+    .composition-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: clamp(18px, 2.5vw, 26px); margin: 8px 0 16px; }
+    .composition-factor { display: inline-flex; align-items: baseline; gap: 10px; }
+    .exact { display: block; font-size: 14px; line-height: 1.6; max-height: 200px; overflow: auto; white-space: normal; }
+    details { margin-top: 12px; }
+    summary { cursor: pointer; font-size: 13px; color: var(--fraction); padding: 5px 0; }
+    .neighbors, .details, .examples { margin-top: 24px; }
+    .neighbors { padding: 24px; background: white; border: 1px solid var(--line); border-radius: 12px; }
+    .neighbors > p { color: var(--muted); font-size: 14px; }
+    .number-line { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+    .tick { text-align: center; min-width: 0; border-top: 2px solid var(--line); position: relative; padding-top: 18px; }
+    .tick::before { content: ""; position: absolute; top: -7px; left: 50%; height: 12px; border-left: 2px solid var(--muted); }
+    .tick small { display: block; color: var(--muted); margin-bottom: 8px; }
+    .tick code { font-size: 13px; }
+    .tick.current { color: var(--fraction); border-color: var(--fraction); }
+    .gaps { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 22px; }
+    .details, .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    article { padding: 24px; background: white; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+    article .eyebrow { margin-top: 0; }
+    article p { font-size: 14px; color: var(--muted); }
+    .special-case { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .special-case-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+    .special-case-heading strong { font-size: 21px; color: var(--ink); }
+    .special-case-heading code { font-size: 13px; color: var(--muted); }
+    .special-case p { margin: 8px 0 0; }
+    .mini-bits { display: grid; gap: 7px; margin-top: 12px; padding-bottom: 4px; overflow-x: auto; }
+    .mini-bit-row { display: grid; grid-template-columns: 70px max-content; gap: 10px; align-items: baseline; }
+    .mini-bit-row small { font-size: 11px; color: var(--muted); }
+    .mini-bit-pattern { display: flex; align-items: baseline; gap: 8px; font: 11px ui-monospace, monospace; }
+    .mini-bit-pattern .sign, .mini-bit-pattern .exponent { flex-shrink: 0; }
+    .mini-bit-pattern .fraction { white-space: nowrap; }
+    .special-case .mini-bit-note { font-size: 12px; }
+    .example-result { background: #fafbf7; border: 1px solid var(--line); border-radius: 7px; padding: 14px; font-size: 14px; line-height: 1.8; }
+    .warning { padding: 20px 24px; margin-top: 24px; background: #fff8e8; border: 1px solid #ead8b3; border-radius: 12px; font-size: 14px; line-height: 1.8; }
+    .warning p { margin: 8px 0 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .format-table { overflow-x: auto; }
+    .format-table table { min-width: 440px; }
+    .format-table caption { text-align: left; font-weight: 650; padding-bottom: 8px; }
+    .format-table th, .format-table td { padding: 10px 6px; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+    footer { text-align: center; color: var(--muted); font-size: 12px; padding: 30px 0 8px; }
+    noscript p { padding: 20px; background: #fff8e8; }
+    @media (max-width: 650px) {
+      main { padding: 24px 16px; }
+      .row { grid-template-columns: 1fr; gap: 12px; }
+      .details, .examples { grid-template-columns: 1fr; }
+      .bits, .row, .board-heading, article, .neighbors, .normalization, .formula-overview { padding: 20px 16px; }
+      .number-line { gap: 8px; }
+      .tick code { font-size: 11px; }
+      .formula { font-size: 15px; }
+      .toolbar label:first-child { width: 100%; }
+      input, #value { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .normalization-comma, .normalization-digit { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><strong>FP / einfach erklärt</strong></header>
+    <p class="eyebrow">DIE ZAHL HINTER DEN BITS</p>
+    <h1>Floating Point<br><span>Das Komma gleitet.<br>Die Präzision hat Grenzen.</span></h1>
+    <p class="intro">Eine Gleitkommazahl ist die binäre Variante wissenschaftlicher Schreibweise: Statt <code>1,325 × 10¹</code> speichert der Computer <code>1,10101₂ × 2³</code>. Beides ist 13,25. <strong>Hier siehst du alle Bits und die ganze Rechnung – und kannst beides verändern.</strong></p>
+    <noscript><p>Die Erklärtexte funktionieren offline auch ohne JavaScript. Für die interaktive Bitansicht bitte JavaScript aktivieren.</p></noscript>
+
+    <section class="formula-overview" aria-labelledby="formula-overview-title">
+      <p class="eyebrow">DAS GRUNDPRINZIP · NORMALE ZAHLEN</p>
+      <h2 id="formula-overview-title">Vorzeichen × Signifikand × Zweierpotenz</h2>
+      <div class="overview-equation">
+        <span>Zahl =</span>
+        <span class="overview-factor sign">(−1)<sup>s</sup><small>positiv oder negativ</small></span>
+        <span>×</span>
+        <span class="overview-factor fraction">(1 + <span class="math-fraction" role="math" aria-label="F geteilt durch 2 hoch m"><span>F</span><span>2<sup>m</sup></span></span>)<small>führende 1 + Bruchfeld</small></span>
+        <span>×</span>
+        <span class="overview-factor exponent">2<sup>E − Bias</sup><small>Skalierung: Wo steht das Komma?</small></span>
+      </div>
+      <p><code>s</code>: Vorzeichenbit · <code>F</code>: Bruchfeld · <code>m</code>: dessen Bitanzahl · <code>E</code>: gespeicherter Exponent. Der Bias wird von <code>E</code> abgezogen.</p>
+      <p>Diese Formel gilt für <strong>normale Zahlen</strong>. Null, Subnormalzahlen, ∞ und NaN werden weiter unten erklärt.</p>
+    </section>
+
+    <div class="toolbar">
+      <label>Zahl (Punkt oder Komma)<input id="value" type="text" inputmode="decimal" value="13,25" spellcheck="false" autocomplete="off" aria-describedby="status" autofocus></label>
+      <label>IEEE-754-Format<select id="format"><option value="16" selected>Float16 · 16 Bit</option><option value="32">Float32 · 32 Bit</option><option value="64">Float64 · 64 Bit</option></select></label>
+      <button id="previous" type="button">← Nächster kleinerer Wert</button>
+      <button id="next" type="button">Nächster größerer Wert →</button>
+    </div>
+    <div class="presets" aria-label="Beispielzahlen">
+      <button type="button" data-preset="13.25">13,25 · exakt</button>
+      <button type="button" data-preset="0.1">0,1 · gerundet</button>
+      <button type="button" data-preset="-0">−0</button>
+      <button type="button" data-preset="smallest">Kleinste positive Zahl</button>
+      <button type="button" data-preset="normal">Kleinste normale Zahl</button>
+      <button type="button" data-preset="largest">Größte endliche Zahl</button>
+      <button type="button" data-preset="Infinity" aria-label="Positive Unendlichkeit">∞</button>
+      <button type="button" data-preset="NaN">NaN</button>
+    </div>
+    <p id="status" role="status" aria-live="polite" aria-atomic="true">Wähle eine Zahl oder klicke einzelne Bits an.</p>
+
+    <section class="board" aria-label="Zerlegung der Gleitkommazahl">
+      <div class="board-heading"><h2>Eine Zahl. Drei Bausteine.</h2><span class="badge" id="classification">Normale Zahl</span></div>
+      <div id="bits" class="bits"></div>
+      <p class="bit-note">Höchstwertiges Bit jeweils links. Jedes Bit ist anklickbar; die Farben und Beschriftungen unterscheiden die drei Felder.</p>
+      <div class="row"><div class="step"><span class="number">1</span> Vorzeichen</div><div id="sign-detail"></div></div>
+      <div class="row"><div class="step"><span class="number">2</span> Exponent</div><div id="exponent-detail"></div></div>
+      <div class="row"><div class="step"><span class="number">3</span> Signifikand</div><div id="fraction-detail"></div></div>
+      <div class="row"><div class="step"><span class="number">4</span> Zusammensetzen</div><div id="formula-detail"></div></div>
+      <div class="row"><div class="step"><span class="number">5</span> Tatsächlicher Wert</div><div>
+        <div class="formula" id="stored-value"></div>
+        <p id="rounding"></p>
+        <details><summary>Vollständigen exakten Dezimalwert anzeigen</summary><code class="exact" id="exact-value"></code></details>
+        <p>Die kurze Anzeige verwendet genug Stellen zum Zurücklesen derselben Bits. Sie ist nicht unbedingt die vollständige Dezimaldarstellung des gespeicherten Werts.</p>
+        <p>Bitmuster (hexadezimal): <code id="hex"></code></p>
+      </div></div>
+    </section>
+
+    <section class="neighbors" aria-labelledby="neighbors-title">
+      <h2 id="neighbors-title">Zwischen zwei Werten ist eine Lücke.</h2>
+      <p>Es gibt nur endlich viele Bitmuster. Die Pfeil-Buttons oben springen zum unmittelbar benachbarten Zahlenwert. <strong>Je größer der Betrag, desto gröber wird im Allgemeinen das Raster.</strong></p>
+      <div class="number-line" id="number-line"></div>
+      <div class="gaps" id="gaps"></div>
+      <p>Die Markierungen sind schematisch, nicht maßstabsgetreu. An Zweierpotenzen können die Abstände links und rechts verschieden sein. −0 und +0 sind verschiedene Bitmuster, aber derselbe Zahlenwert.</p>
+    </section>
+
+    <section class="normalization" id="normalization" data-step="0" aria-labelledby="normalization-title">
+      <p class="eyebrow">FESTES BEISPIEL · 13,25</p>
+      <h2 id="normalization-title">Das Komma wandert. Der Wert bleibt.</h2>
+      <p><code>13,25 = 8 + 4 + 1 + ¼ = 1101,01₂</code>. Für eine normale Gleitkommazahl bringen wir das in die Form <code>1,…₂ × 2<sup>e</sup></code>.</p>
+      <div class="normalization-equation" aria-hidden="true">
+        <span class="normalization-digits"><span class="normalization-digit">1</span><span class="normalization-digit">1</span><span class="normalization-digit">0</span><span class="normalization-digit">1</span><span class="normalization-digit">0</span><span class="normalization-digit">1</span><span class="normalization-comma">,</span><sub>2</sub></span>
+        <span class="exponent">× 2<sup id="normalization-exponent">0</sup></span>
+        <span class="normalization-value">= 13,25</span>
+      </div>
+      <p id="normalization-description" role="status" aria-live="polite" aria-atomic="true">1101,01₂ × 2⁰ = 13,25. Das Komma steht noch an seiner ursprünglichen Position.</p>
+      <div class="normalization-controls" id="normalization-controls" hidden>
+        <button id="normalization-play" type="button">▶ Komma verschieben</button>
+        <button id="normalization-step" class="secondary" type="button">Ein Schritt →</button>
+        <button id="normalization-reset" class="secondary" type="button" disabled>↺ Zurücksetzen</button>
+        <span id="normalization-progress">0 / 3 Verschiebungen</span>
+      </div>
+      <div class="normalization-result" id="normalization-result" hidden>
+        <span class="sign">Vorzeichen: <code>0</code> (positiv)</span>
+        <span class="exponent" id="normalization-exponent-bits"></span>
+        <span class="fraction">Bruchfeld: <code>10101…</code> (mit Nullen aufgefüllt)</span>
+      </div>
+      <p>Jede Verschiebung nach links halbiert den Signifikanden; eine zusätzliche Zweierpotenz gleicht das aus. Ziel: <code><span style="color:var(--muted)">1</span>,<span class="fraction">10101</span>₂ × <span class="exponent">2³</span></code>. Die führende <code>1</code> wird bei normalen Zahlen nicht gespeichert.</p>
+      <p><strong>Im Speicher bewegt sich kein Komma.</strong> Die Animation zeigt nur die Umformung. Gespeichert werden Vorzeichen, Exponent und Bruchfeld – wie in der Bitansicht darüber.</p>
+    </section>
+
+    <section class="details" aria-label="Grundlagen">
+      <article>
+        <p class="eyebrow">WAS GENAU WIRD GESPEICHERT?</p>
+        <h2>Die Bitfelder im Detail</h2>
+        <p>Für normale Zahlen gilt: <strong>s</strong> ist das Vorzeichenbit, <strong>E</strong> der gespeicherte Exponent als vorzeichenlose Ganzzahl, <strong>F</strong> das Bruchfeld als Ganzzahl und <strong>m</strong> dessen Bitanzahl. Der <strong>Bias</strong> verschiebt den Exponentenbereich, damit auch negative Exponenten ohne eigenes Vorzeichenbit möglich sind.</p>
+        <p>Die führende <code>1</code> wird bei normalen Zahlen nicht gespeichert. Sie ist implizit. Das ergibt ein zusätzliches Bit Präzision. Der ganze Faktor <code>1,…₂</code> heißt <strong>Signifikand</strong> (oft „Mantisse“ genannt).</p>
+        <div class="format-table" tabindex="0" role="region" aria-label="Vergleich der IEEE-754-Formate, bei Bedarf horizontal scrollbar">
+          <table>
+            <caption>IEEE-754-Formate im Vergleich</caption>
+            <thead><tr><th scope="col">Format</th><th scope="col">Vorzeichen (<code>s</code>)</th><th scope="col">Exponent (<code>E</code>)</th><th scope="col">Bruchfeld (<code>F</code>)</th><th scope="col">Bias</th><th scope="col">Präzision (<code>m + 1</code>)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Float16</th><td>1 Bit</td><td>5 Bit</td><td>10 Bit</td><td>15</td><td>11 Bit ≈ 3 Dezimalstellen</td></tr>
+              <tr><th scope="row">Float32</th><td>1 Bit</td><td>8 Bit</td><td>23 Bit</td><td>127</td><td>24 Bit ≈ 7 Dezimalstellen</td></tr>
+              <tr><th scope="row">Float64</th><td>1 Bit</td><td>11 Bit</td><td>52 Bit</td><td>1023</td><td>53 Bit ≈ 16 Dezimalstellen</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Die Dezimalstellen sind nur eine Faustregel für signifikante Stellen, keine feste Anzahl an Nachkommastellen. JavaScript-<code>Number</code> verwendet Float64; für Float16 und Float32 rundet diese Seite ausdrücklich nach jeder demonstrierten Rechenoperation.</p>
+      </article>
+      <article>
+        <p class="eyebrow">WARUM AUSGERECHNET 0,1?</p>
+        <h2>Endlich im Dezimalsystem. Periodisch im Binärsystem.</h2>
+        <div class="formula">0,5 = 0,1₂ = 2<sup>−1</sup><br>0,25 = 0,01₂ = 2<sup>−2</sup><br>0,1 = 0,0001100110011…₂</div>
+        <p>Eine endliche binäre Bruchzahl ist immer eine Ganzzahl geteilt durch eine Zweierpotenz. Nach dem Kürzen darf ihr Nenner also nur den Primfaktor 2 enthalten. <code>1/10</code> enthält zusätzlich den Faktor 5 – seine Binärdarstellung endet nie.</p>
+        <p>Das Bruchfeld hat aber nur 10, 23 oder 52 Bits. Deshalb wird auf den nächsten darstellbaren Wert gerundet. Bei einem exakten Gleichstand gewinnt der Wert mit geradem niederwertigstem Signifikand-Bit: <strong>round to nearest, ties to even</strong>.</p>
+        <p>Das ist kein Defekt, sondern eine Folge der begrenzten Darstellung. Auch im Dezimalsystem ist <code>1/3 = 0,333…</code> mit endlich vielen Stellen nicht exakt darstellbar.</p>
+      </article>
+    </section>
+
+    <p class="eyebrow">AUSPROBIEREN STATT NUR GLAUBEN</p>
+    <h2>Vier Folgen der begrenzten Präzision</h2>
+    <p class="intro">Diese Beispiele folgen dem oben gewählten Format. Eingaben und jedes Zwischenergebnis werden in diesem Format gerundet.</p>
+    <section class="examples" aria-label="Beispiele für Rundung">
+      <article><h3>0,1 + 0,2 ist nicht exakt 0,3.</h3><div class="example-result" id="addition-example"></div><p>Schon die Operanden sind Näherungen. Danach wird auch die Summe gerundet. Die Gleichheitsprüfung vergleicht die gerundete Summe mit dem gespeicherten Wert von 0,3, nicht mit der exakten rationalen Zahl 3/10. <strong>Bei Float32 sind diese beiden Näherungen gleich; bei Float16 und Float64 nicht.</strong></p></article>
+      <article><h3>Eine ganze Zahl geht verloren.</h3><div class="example-result" id="integer-example"></div><p>Ab 2<sup id="precision-power">11</sup> beträgt der Abstand zum nächstgrößeren Wert 2. Die Addition von 1 liegt genau in der Mitte und wird zum geraden Signifikanden abgerundet. Bis zu dieser Grenze sind alle ganzen Zahlen exakt darstellbar, darüber nur noch manche.</p></article>
+      <article><h3>Klammern ändern das Ergebnis.</h3><div class="example-result" id="order-example"></div><p>Bei <code>a + 1</code> verschwindet die 1 durch Rundung. <code>1 + (−a)</code> ist dagegen exakt darstellbar: Auf der Seite mit kleinerem Betrag ist das Raster noch fein genug. Nur die Klammerung ändert sich – und damit das Ergebnis. Gleitkomma-Addition ist nicht allgemein assoziativ.</p></article>
+      <article><h3>Auch ganz unten wird gerundet.</h3><div class="example-result" id="underflow-example"></div><p>Subnormalzahlen verkleinern die Lücke zwischen 0 und der kleinsten normalen Zahl. Aber auch ihr Raster endet: Die Hälfte der kleinsten positiven Zahl liegt genau zwischen 0 und dieser Zahl und wird zu 0 gerundet.</p></article>
+    </section>
+
+    <section class="details" aria-label="Sonderfälle und praktische Hinweise">
+      <article>
+        <p class="eyebrow">RESERVIERTE EXPONENTEN</p>
+        <h2>Null, subnormal, unendlich, NaN</h2>
+        <div class="special-case">
+          <div class="special-case-heading"><strong>+0 / −0</strong><code>E = 0, F = 0</code></div>
+          <div class="mini-bits" id="special-zero-bits" tabindex="0" role="region" aria-label="Bitmuster für positive und negative Null, bei Bedarf horizontal scrollbar"></div>
+          <p>Beide sind bei <code>===</code> gleich; aber <code>1 / +0 = +∞</code> und <code>1 / −0 = −∞</code>.</p>
+        </div>
+        <div class="special-case">
+          <div class="special-case-heading"><strong>Subnormal</strong><code>E = 0, F ≠ 0</code></div>
+          <div class="mini-bits" id="special-subnormal-bits" tabindex="0" role="region" aria-label="Beispielbitmuster für Subnormalzahlen, bei Bedarf horizontal scrollbar"></div>
+          <p class="mini-bit-note">Beispielmuster mit kleinstem Betrag; andere Bruchfelder ungleich 0 sind ebenfalls möglich.</p>
+          <p>Die implizite führende Ziffer ist <code>0</code> statt <code>1</code>, und der Exponent ist <code>1 − Bias</code>. So nähert sich das Format mit abnehmender relativer Präzision der Null.</p>
+        </div>
+        <div class="special-case">
+          <div class="special-case-heading"><strong>+∞ / −∞</strong><code>E nur Einsen, F = 0</code></div>
+          <div class="mini-bits" id="special-infinity-bits" tabindex="0" role="region" aria-label="Bitmuster für positive und negative Unendlichkeit, bei Bedarf horizontal scrollbar"></div>
+          <p>Beispielsweise durch Überlauf oder Division einer endlichen Nichtnull-Zahl durch Null.</p>
+        </div>
+        <div class="special-case">
+          <div class="special-case-heading"><strong>NaN</strong><code>E nur Einsen, F ≠ 0</code></div>
+          <div class="mini-bits" id="special-nan-bits" tabindex="0" role="region" aria-label="Beispielbitmuster für NaN, bei Bedarf horizontal scrollbar"></div>
+          <p class="mini-bit-note">Zwei Beispielmuster. Das Vorzeichenbit ist bei NaN kein numerisches Vorzeichen.</p>
+          <p>„Not a Number“, beispielsweise für <code>0 / 0</code> oder <code>∞ − ∞</code>. NaN ist nicht einmal sich selbst gleich. Dafür gibt es <code>Number.isNaN()</code>.</p>
+        </div>
+        <p>Viele Bitmuster stehen für NaN. Diese Seite zeigt auch das angeklickte NaN-Bitmuster unverändert; die JavaScript-Engine kann bei anschließenden Rechenoperationen NaNs kanonisieren.</p>
+      </article>
+      <article>
+        <p class="eyebrow">WAS HEISST DAS FÜR CODE?</p>
+        <h2>Mit passenden Zahlen rechnen.</h2>
+        <p><strong>Vergleiche mit fachlich gewählten Toleranzen.</strong> Eine mögliche Regel für endliche Werte ist <code>|a − b| ≤ max(absTol, relTol × max(|a|, |b|))</code>. Welche Toleranzen sinnvoll sind, hängt von Größenordnung und Anwendung ab.</p>
+        <p><code>Number.EPSILON</code> ist nur der Abstand zwischen 1 und dem nächsten Float64-Wert – keine universelle Fehlerschranke für beliebige Rechnungen.</p>
+        <p><strong>Geldbeträge:</strong> Je nach Anwendung ganze Einheiten wie Cent oder einen geeigneten Dezimaltyp verwenden; Skalierung, Überläufe und Rundungsregeln ausdrücklich festlegen. Für exakte Brüche eignen sich rationale Zahlen.</p>
+        <p><strong>Ausgabe ist nicht Speicherung.</strong> <code>toFixed(2)</code> formatiert eine Zeichenkette. Es repariert nicht die intern gespeicherte Zahl. Binäre Gleitkommazahlen sind trotzdem sehr nützlich: schnell, standardisiert und mit großem Wertebereich.</p>
+      </article>
+    </section>
+    <aside class="warning"><strong>Das Modell ist IEEE 754 binary16 / binary32 / binary64 mit Rundung zum nächsten Wert, bei Gleichstand zum geraden Signifikanden.</strong><p>Die Bitzerlegung und exakte Dezimalanzeige lesen das tatsächliche Bitmuster. Float64-Dezimaleingaben werden durch JavaScript konvertiert. Float16- und Float32-Dezimaleingaben werden hier direkt mit Ganzzahlarithmetik gerundet, um eine zusätzliche Float64-Zwischenrundung zu vermeiden. Die Rechenbeispiele nutzen JavaScript mit anschließender Rundung ins gewählte Format; die Float16-Konvertierung funktioniert auch ohne native Float16-Unterstützung im Browser. Andere Sprachen, Rundungsmodi oder zusammengefasste Operationen (z. B. FMA) können sich anders verhalten.</p></aside>
+    <footer>Offline nutzbar · keine externen Ressourcen · keine Datenübertragung durch diese Website</footer>
+  </main>
+  <script>
+    "use strict"
+
+    const $ = id => document.getElementById(id)
+    const formats = {
+      16: { width: 16, exponent: 5, fraction: 10, bias: 15 },
+      32: { width: 32, exponent: 8, fraction: 23, bias: 127 },
+      64: { width: 64, exponent: 11, fraction: 52, bias: 1023 }
+    }
+    let config = formats[16]
+    let bits = 0n
+    let source = null
+    const buffer = new ArrayBuffer(8)
+    const view = new DataView(buffer)
+    const motionPreference = window.matchMedia?.("(prefers-reduced-motion: reduce)")
+    const normalizationForms = ["1101,01", "110,101", "11,0101", "1,10101"]
+    let normalizationStep = 0
+    let normalizationTimer = null
+
+    const formatNumber = value => String(value).replace(".", ",").replace(/-/g, "−")
+    const mathPower = power => `2<sup>${formatNumber(power)}</sup>`
+    const mathFraction = (numerator, power) => `<span class="math-fraction" role="math" aria-label="${numerator} geteilt durch 2 hoch ${formatNumber(power)}"><span>${numerator}</span><span>${mathPower(power)}</span></span>`
+
+    function renderNormalization() {
+      $("normalization").dataset.step = normalizationStep
+      $("normalization").style.setProperty("--shift", normalizationStep)
+      $("normalization-exponent").textContent = normalizationStep
+      const explanation = normalizationStep === 0 ? "Das Komma steht noch an seiner ursprünglichen Position." : normalizationStep === 3 ? "Normalisiert: Nur noch eine 1 steht vor dem Komma. Der Wert ist unverändert." : "Das Komma wandert nach links; der Exponent steigt zum Ausgleich. Der Wert ist unverändert."
+      const description = `${normalizationForms[normalizationStep]}₂ × ${mathPower(normalizationStep)} = 13,25. ${explanation}`
+      if ($("normalization-description").innerHTML !== description) $("normalization-description").innerHTML = description
+      $("normalization-progress").textContent = `${normalizationStep} / 3 Verschiebungen`
+      $("normalization-play").textContent = normalizationTimer !== null ? "Ⅱ Pause" : motionPreference?.matches ? "Normalisierte Form zeigen" : normalizationStep === 3 ? "↺ Noch einmal verschieben" : normalizationStep === 0 ? "▶ Komma verschieben" : "▶ Weiter verschieben"
+      $("normalization-step").disabled = normalizationStep === 3
+      $("normalization-reset").disabled = normalizationStep === 0 && normalizationTimer === null
+      $("normalization-result").hidden = normalizationStep !== 3
+      $("normalization-exponent-bits").textContent = `Exponent: 3 + Bias ${config.bias} → E = ${3 + config.bias} (Float${config.width})`
+    }
+
+    function stopNormalization() {
+      clearInterval(normalizationTimer)
+      normalizationTimer = null
+    }
+
+    function advanceNormalization() {
+      normalizationStep = Math.min(normalizationStep + 1, 3)
+      if (normalizationStep === 3) stopNormalization()
+      renderNormalization()
+    }
+
+    function fromNumber(value) {
+      if (config.width === 16) {
+        if (Number.isNaN(value)) return 0x7e00n
+        if (!Number.isFinite(value)) return value < 0 ? 0xfc00n : 0x7c00n
+        // Read the exact Float64 operand, then round it directly to Float16.
+        view.setFloat64(0, value, false)
+        const pattern = view.getBigUint64(0, false)
+        const negative = (pattern >> 63n) !== 0n
+        const exponent = Number((pattern >> 52n) & 2047n)
+        const coefficient = (exponent === 0 ? 0n : 1n << 52n) + (pattern & ((1n << 52n) - 1n))
+        const power = (exponent === 0 ? 1 : exponent) - 1023 - 52
+        return power >= 0 ? ratioToBits(coefficient << BigInt(power), 1n, negative) : ratioToBits(coefficient, 1n << BigInt(-power), negative)
+      }
+      if (config.width === 32) {
+        view.setFloat32(0, value, false)
+        return BigInt(view.getUint32(0, false))
+      }
+      view.setFloat64(0, value, false)
+      return view.getBigUint64(0, false)
+    }
+
+    function toNumber(pattern) {
+      if (config.width === 16) {
+        const part = unpack(pattern)
+        if (part.kind === "nan") return NaN
+        if (part.kind === "infinity") return part.sign ? -Infinity : Infinity
+        return (part.sign ? -1 : 1) * Number(part.coefficient) * 2 ** (part.power - config.fraction)
+      }
+      if (config.width === 32) {
+        view.setUint32(0, Number(pattern), false)
+        return view.getFloat32(0, false)
+      }
+      view.setBigUint64(0, pattern, false)
+      return view.getFloat64(0, false)
+    }
+
+    function unpack(pattern) {
+      const m = BigInt(config.fraction)
+      const sign = Number(pattern >> BigInt(config.width - 1))
+      const exponent = Number((pattern >> m) & ((1n << BigInt(config.exponent)) - 1n))
+      const fraction = pattern & ((1n << m) - 1n)
+      const maxExponent = 2 ** config.exponent - 1
+      const kind = exponent === maxExponent ? (fraction === 0n ? "infinity" : "nan") : exponent === 0 ? (fraction === 0n ? "zero" : "subnormal") : "normal"
+      const power = (exponent === 0 ? 1 : exponent) - config.bias
+      const coefficient = (exponent === 0 ? 0n : 1n << m) + fraction
+      return { sign, exponent, fraction, kind, power, coefficient }
+    }
+
+    // Every finite binary float is an integer times a power of two.
+    function rational(pattern) {
+      const part = unpack(pattern)
+      if (part.kind === "infinity" || part.kind === "nan") return null
+      const power = part.power - config.fraction
+      const signed = part.sign ? -part.coefficient : part.coefficient
+      return power >= 0 ? { numerator: signed << BigInt(power), denominator: 1n } : { numerator: signed, denominator: 1n << BigInt(-power) }
+    }
+
+    function exactDecimal(pattern) {
+      const part = unpack(pattern)
+      if (part.kind === "nan") return "NaN"
+      if (part.kind === "infinity") return part.sign ? "−∞" : "∞"
+      if (part.coefficient === 0n) return part.sign ? "−0" : "0"
+      const power = part.power - config.fraction
+      const sign = part.sign ? "−" : ""
+      if (power >= 0) return sign + (part.coefficient << BigInt(power)).toString()
+      const places = -power
+      const digits = (part.coefficient * 5n ** BigInt(places)).toString().padStart(places + 1, "0")
+      return sign + (digits.slice(0, -places) + "." + digits.slice(-places)).replace(/0+$/, "").replace(/\.$/, "")
+    }
+
+    function short(pattern) {
+      const value = toNumber(pattern)
+      if (Object.is(value, -0)) return "−0"
+      if (value === Infinity) return "∞"
+      if (value === -Infinity) return "−∞"
+      if (!Number.isFinite(value) || config.width === 64) return String(value)
+      // Use enough significant digits to round-trip to the selected format.
+      const maxDigits = Math.ceil(1 + (config.fraction + 1) * Math.LOG10E * Math.LN2)
+      for (let precision = 1; precision <= maxDigits; precision++) {
+        const text = value.toPrecision(precision)
+        if (fromNumber(Number(text)) === pattern) return String(Number(text))
+      }
+      return String(value)
+    }
+
+    function parseDecimal(text) {
+      const normalized = text.trim().replace(",", ".").replace(/−/g, "-").replace(/^([+-]?)∞$/, "$1Infinity")
+      if (/^[+-]?(?:Infinity|NaN)$/i.test(normalized)) {
+        return { special: /nan/i.test(normalized) ? NaN : normalized.startsWith("-") ? -Infinity : Infinity }
+      }
+      const match = /^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:e([+-]?\d+))?$/i.exec(normalized)
+      if (!match) throw new Error("Bitte eine Dezimalzahl, ∞ oder NaN eingeben.")
+      const digits = (match[2] || "") + (match[3] || match[4] || "")
+      const exponent = Number(match[5] || 0) - (match[3] || match[4] || "").length
+      if (digits.length > 2000 || !Number.isSafeInteger(exponent) || Math.abs(exponent) > 2000) {
+        throw new Error("Für diese Lernseite sind höchstens 2000 Ziffern erlaubt. Der intern berechnete Dezimalexponent muss zwischen −2000 und 2000 liegen: eingegebener Exponent minus Anzahl der Nachkommastellen (z. B. 0,1e−2000 → −2001).")
+      }
+      const sign = match[1] === "-"
+      const coefficient = BigInt(digits)
+      return {
+        normalized,
+        sign,
+        numerator: (sign ? -coefficient : coefficient) * (exponent >= 0 ? 10n ** BigInt(exponent) : 1n),
+        denominator: exponent < 0 ? 10n ** BigInt(-exponent) : 1n
+      }
+    }
+
+    function roundRatio(numerator, denominator) {
+      const quotient = numerator / denominator
+      const remainder = numerator % denominator
+      return quotient + (2n * remainder > denominator || (2n * remainder === denominator && quotient % 2n === 1n) ? 1n : 0n)
+    }
+
+    // Shared exact rounding for binary16 and binary32, including subnormals.
+    function ratioToBits(numerator, denominator, negative) {
+      const m = BigInt(config.fraction)
+      const sign = negative ? 1n << BigInt(config.width - 1) : 0n
+      const infinity = ((1n << BigInt(config.exponent)) - 1n) << m
+      const minPower = 1 - config.bias
+      const maxPower = config.bias
+      if (numerator === 0n) return sign
+      let power = numerator.toString(2).length - denominator.toString(2).length
+      if (power >= 0 ? numerator < (denominator << BigInt(power)) : (numerator << BigInt(-power)) < denominator) power--
+      if (power > maxPower) return sign | infinity
+      const scale = Math.max(power, minPower) - config.fraction
+      let coefficient = scale >= 0 ? roundRatio(numerator, denominator << BigInt(scale)) : roundRatio(numerator << BigInt(-scale), denominator)
+      if (power < minPower) return sign | coefficient
+      if (coefficient === 1n << (m + 1n)) {
+        coefficient >>= 1n
+        power++
+      }
+      if (power > maxPower) return sign | infinity
+      return sign | (BigInt(power + config.bias) << m) | (coefficient - (1n << m))
+    }
+
+    function decimalToBits(decimal) {
+      if ("special" in decimal) return fromNumber(decimal.special)
+      if (config.width === 64) return fromNumber(Number(decimal.normalized))
+      const numerator = decimal.numerator < 0n ? -decimal.numerator : decimal.numerator
+      return ratioToBits(numerator, decimal.denominator, decimal.sign)
+    }
+
+    function adjacent(pattern, direction) {
+      const part = unpack(pattern)
+      const signMask = 1n << BigInt(config.width - 1)
+      if (part.kind === "nan") return null
+      if (part.kind === "infinity" && (part.sign ? direction < 0 : direction > 0)) return null
+      if (part.kind === "zero") return direction < 0 ? signMask | 1n : 1n
+      return pattern + (part.sign ? -BigInt(direction) : BigInt(direction))
+    }
+
+    function differenceLabel(left, right) {
+      const a = rational(left)
+      const b = rational(right)
+      if (!a || !b) return "kein endlicher Abstand"
+      const numerator = b.numerator * a.denominator - a.numerator * b.denominator
+      const denominator = a.denominator * b.denominator
+      // Adjacent finite floats differ by an exact power of two.
+      const power = numerator.toString(2).length - denominator.toString(2).length
+      return mathPower(power)
+    }
+
+    function renderBits() {
+      const binary = bits.toString(2).padStart(config.width, "0")
+      const groups = [
+        { name: "Vorzeichen (s)", css: "sign", start: 0, count: 1 },
+        { name: "Exponent (E)", css: "exponent", start: 1, count: config.exponent },
+        { name: "Bruchfeld (F)", css: "fraction", start: 1 + config.exponent, count: config.fraction }
+      ]
+      $("bits").innerHTML = groups.map(group => `<div class="bit-group"><div class="bit-label ${group.css}">${group.name} · ${group.count} Bit${group.css === "fraction" ? ` (m = ${group.count})` : ""}</div><div class="bit-buttons">${Array.from({ length: group.count }, (_, index) => {
+        const position = group.start + index
+        const digit = binary[position]
+        return `<button type="button" class="bit ${group.css}" data-bit="${config.width - 1 - position}" aria-label="${group.name}, Bit ${index + 1} von links" aria-pressed="${digit === "1"}">${digit}</button>`
+      }).join("")}</div></div>`).join("")
+    }
+
+    function renderRounding() {
+      if (!source || "special" in source) {
+        $("rounding").textContent = source ? "Explizit gewählter Sonderwert." : "Direkt gewähltes Bitmuster – kein Vergleich mit einer Dezimaleingabe."
+        return
+      }
+      const stored = rational(bits)
+      if (!stored) {
+        $("rounding").textContent = `Überlauf: Die endliche Dezimaleingabe wurde zu ${short(bits)} gerundet.`
+        return
+      }
+      const delta = stored.numerator * source.denominator - source.numerator * stored.denominator
+      if (delta === 0n) {
+        $("rounding").textContent = "Exakt: Die Dezimaleingabe ist in diesem Format ohne Rundungsfehler darstellbar."
+        return
+      }
+      const direction = delta > 0n ? "größer" : "kleiner"
+      const underflow = unpack(bits).kind === "zero" ? "Unterlauf zu Null. " : ""
+      $("rounding").textContent = `${underflow}Gerundet: Der gespeicherte Wert ist ${direction} als die exakte Dezimaleingabe. Die vollständige Anzeige unten zeigt den Unterschied ohne Ausgaberundung.`
+    }
+
+    function renderNeighbors() {
+      const previous = adjacent(bits, -1)
+      const next = adjacent(bits, 1)
+      $("previous").disabled = previous === null
+      $("next").disabled = next === null
+      $("number-line").innerHTML = [[previous, "Nächstkleiner"], [bits, "Gespeichert"], [next, "Nächstgrößer"]].map(([pattern, label], index) => `<div class="tick ${index === 1 ? "current" : ""}"><small>${label}</small><code>${pattern === null ? "—" : formatNumber(short(pattern))}</code></div>`).join("")
+      $("gaps").innerHTML = unpack(bits).kind === "nan" ? "NaN hat keine Ordnung und deshalb keine numerischen Nachbarn." : `Abstand links: ${previous === null ? "—" : differenceLabel(previous, bits)} · Abstand rechts: ${next === null ? "—" : differenceLabel(bits, next)}`
+    }
+
+    function renderSpecialBits() {
+      const maxExponent = 2 ** config.exponent - 1
+      const nanFraction = 1n << BigInt(config.fraction - 1)
+      const cases = [
+        { id: "zero", exponent: 0, fraction: 0n, labels: ["+0", "−0"] },
+        { id: "subnormal", exponent: 0, fraction: 1n, labels: ["+min", "−min"] },
+        { id: "infinity", exponent: maxExponent, fraction: 0n, labels: ["+∞", "−∞"] },
+        { id: "nan", exponent: maxExponent, fraction: nanFraction, labels: ["NaN (s=0)", "NaN (s=1)"] }
+      ]
+      for (const entry of cases) {
+        const exponent = entry.exponent.toString(2).padStart(config.exponent, "0")
+        const fraction = entry.fraction.toString(2).padStart(config.fraction, "0")
+        $("special-" + entry.id + "-bits").innerHTML = entry.labels.map((label, sign) => `<div class="mini-bit-row"><small>${label}</small><div class="mini-bit-pattern" role="img" aria-label="Float${config.width}: Vorzeichen ${sign}, Exponent ${exponent}, Bruchfeld ${fraction}"><span class="sign">${sign}</span><span class="exponent">${exponent}</span><span class="fraction">${fraction}</span></div></div>`).join("")
+      }
+    }
+
+    function renderExamples() {
+      const round = config.width === 64 ? value => value : value => toNumber(fromNumber(value))
+      const display = value => formatNumber(short(fromNumber(value)))
+      const sum = round(round(0.1) + round(0.2))
+      const target = round(0.3)
+      $("addition-example").innerHTML = `<code>0,1 + 0,2 → ${display(sum)}<br>0,3 gespeichert → ${display(target)}<br>Gleich? → ${sum === target ? "ja" : "nein"}<br>Summe mit 17 Stellen:<br>${formatNumber(sum.toPrecision(17))}</code>`
+      const precision = config.fraction + 1
+      const a = 2 ** precision
+      $("precision-power").textContent = precision
+      $("integer-example").innerHTML = `<code>a = ${mathPower(precision)} = ${a}<br>a + 1 → ${display(round(a + 1))}<br>a + 2 → ${display(round(a + 2))}</code>`
+      $("order-example").innerHTML = `<code>(a + 1) + (−a) → ${display(round(round(a + 1) - a))}<br>a + (1 + (−a)) → ${display(round(a + round(1 - a)))}<br>mit a = ${a}</code>`
+      const smallest = toNumber(1n)
+      $("underflow-example").innerHTML = `<code>min = ${mathPower(1 - config.bias - config.fraction)}<br>min → ${display(smallest)}<br>${mathFraction("min", 1)} → ${display(round(smallest / 2))}</code>`
+    }
+
+    function render() {
+      const part = unpack(bits)
+      const names = { normal: "Normale Zahl", subnormal: "Subnormale Zahl", zero: part.sign ? "Negative Null" : "Positive Null", infinity: part.sign ? "Negative Unendlichkeit" : "Positive Unendlichkeit", nan: "NaN · keine Zahl" }
+      $("classification").textContent = names[part.kind]
+      renderBits()
+      $("sign-detail").innerHTML = `<div class="formula sign">s = ${part.sign} → (−1)<sup>${part.sign}</sup> = ${part.sign ? "−1" : "+1"}</div><p>${part.kind === "nan" ? "Bei NaN ist dieses Bit kein numerisches Vorzeichen." : "0 bedeutet positiv, 1 bedeutet negativ. Auch Null besitzt ein Vorzeichenbit."}</p>`
+      const special = part.kind === "infinity" || part.kind === "nan"
+      $("exponent-detail").innerHTML = `<div class="formula exponent">E = ${part.exponent}${special ? " → reserviert" : ` → e = ${part.exponent === 0 ? "1" : part.exponent} − ${config.bias} = ${formatNumber(part.power)}`}</div><p>${special ? "Alle Exponentbits sind 1: Das ist keine gewöhnliche Zweierpotenz." : part.exponent === 0 ? "E = 0 ist reserviert: Für Null und Subnormalzahlen gilt e = 1 − Bias, nicht E − Bias." : `Der gespeicherte Exponent enthält den Bias ${config.bias}. Erst nach dem Abziehen erhältst du die tatsächliche Zweierpotenz.`}</p>`
+      const binaryFraction = part.fraction.toString(2).padStart(config.fraction, "0")
+      $("fraction-detail").innerHTML = `<div class="formula fraction">F = ${part.fraction}<br>${special ? `F ${part.fraction === 0n ? "= 0 → ∞" : "≠ 0 → NaN"}` : `Signifikand = ${part.exponent === 0 ? "0" : "1"},${binaryFraction}₂<br>= ${part.exponent === 0 ? "0" : "1"} + ${mathFraction(part.fraction, config.fraction)}`}</div><p>${special ? "Das Bruchfeld unterscheidet Unendlichkeit von NaN; es wird hier nicht als Bruch interpretiert." : part.exponent === 0 ? "Hier gibt es keine implizite führende 1. Jedes gesetzte Bruchfeld-Bit trägt 2⁻¹, 2⁻², 2⁻³, … zum Signifikanden bei." : "Die führende 1 ist implizit. Die gespeicherten Bits danach haben die Gewichte 2⁻¹, 2⁻², 2⁻³, …"}</p>`
+      $("formula-detail").innerHTML = special ? `<div class="formula">${names[part.kind]}</div><p>Die Formel für endliche Zahlen gilt für dieses reservierte Bitmuster nicht.</p>` : `<div class="formula"><div class="composition-line"><span class="sign">${part.sign ? "−1" : "+1"}</span><span class="composition-factor"><span>×</span><span class="fraction">(${part.exponent === 0 ? "0" : "1"} + ${mathFraction(part.fraction, config.fraction)})</span></span><span class="composition-factor"><span>×</span><span class="exponent">${mathPower(part.power)}</span></span></div><div class="composition-line"><span>=</span><span class="fraction">${part.sign ? "−" : ""}${part.coefficient}</span><span class="composition-factor"><span>×</span><span class="exponent">${mathPower(part.power - config.fraction)}</span></span></div></div><p>Die zweite Schreibweise verwendet einen ganzzahligen Signifikanden und macht den exakten Wert besonders leicht nachprüfbar.</p>`
+      $("stored-value").textContent = formatNumber(short(bits))
+      $("exact-value").textContent = formatNumber(exactDecimal(bits))
+      $("hex").textContent = "0x" + bits.toString(16).padStart(config.width / 4, "0")
+      renderRounding()
+      renderNeighbors()
+      renderExamples()
+      renderSpecialBits()
+      renderNormalization()
+    }
+
+    function readInput() {
+      try {
+        const decimal = parseDecimal($("value").value)
+        bits = decimalToBits(decimal)
+        source = decimal
+        $("value").setAttribute("aria-invalid", "false")
+        $("status").dataset.error = "false"
+        render()
+        $("status").textContent = `Die Bitansicht zeigt die aktuelle Eingabe. Gespeichert: ${$("stored-value").textContent}; ${$("classification").textContent}. Klicke ein Bit, um das Muster zu verändern.`
+      } catch (error) {
+        $("value").setAttribute("aria-invalid", "true")
+        $("status").dataset.error = "true"
+        $("status").textContent = `${error.message} Die Ansicht zeigt weiterhin das letzte gültige Bitmuster.`
+      }
+    }
+
+    function selectBits(pattern) {
+      bits = pattern
+      source = null
+      // Use the exact decimal, so even a later format change preserves this value.
+      $("value").value = formatNumber(exactDecimal(bits))
+      $("value").setAttribute("aria-invalid", "false")
+      $("status").dataset.error = "false"
+      render()
+      $("status").textContent = `Bitmuster direkt geändert. Gespeichert: ${$("stored-value").textContent}; ${$("classification").textContent}. Die Eingabe enthält jetzt den exakten gespeicherten Wert.`
+    }
+
+    $("normalization-controls").hidden = false
+    $("normalization-play").addEventListener("click", () => {
+      if (normalizationTimer !== null) {
+        stopNormalization()
+        renderNormalization()
+        return
+      }
+      if (motionPreference?.matches) {
+        normalizationStep = 3
+        renderNormalization()
+        return
+      }
+      if (normalizationStep === 3) normalizationStep = 0
+      normalizationTimer = setInterval(advanceNormalization, 1400)
+      renderNormalization()
+    })
+    $("normalization-step").addEventListener("click", () => {
+      stopNormalization()
+      advanceNormalization()
+    })
+    $("normalization-reset").addEventListener("click", () => {
+      stopNormalization()
+      normalizationStep = 0
+      renderNormalization()
+    })
+    motionPreference?.addEventListener("change", () => {
+      stopNormalization()
+      renderNormalization()
+    })
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopNormalization()
+        renderNormalization()
+      }
+    })
+    $("value").addEventListener("input", readInput)
+    $("format").addEventListener("change", () => {
+      const lastExactValue = exactDecimal(bits).replace("−", "-")
+      config = formats[$("format").value]
+      // Reinterpret the last valid value when the text currently is invalid.
+      if ($("value").getAttribute("aria-invalid") === "true") {
+        $("value").value = source ? ("special" in source ? String(source.special) : source.normalized) : lastExactValue
+      }
+      readInput()
+    })
+    $("bits").addEventListener("click", event => {
+      const button = event.target.closest("button[data-bit]")
+      if (!button) return
+      const position = button.dataset.bit
+      selectBits(bits ^ (1n << BigInt(position)))
+      $("bits").querySelector(`[data-bit="${position}"]`).focus()
+    })
+    for (const [id, direction] of [["previous", -1], ["next", 1]]) {
+      $(id).addEventListener("click", () => {
+        const neighbor = adjacent(bits, direction)
+        if (neighbor !== null) selectBits(neighbor)
+      })
+    }
+    document.querySelectorAll("[data-preset]").forEach(button => button.addEventListener("click", () => {
+      const preset = button.dataset.preset
+      const maxExponent = (1n << BigInt(config.exponent)) - 1n
+      if (preset === "smallest") selectBits(1n)
+      else if (preset === "normal") selectBits(1n << BigInt(config.fraction))
+      else if (preset === "largest") selectBits((maxExponent << BigInt(config.fraction)) - 1n)
+      else {
+        $("value").value = preset === "Infinity" ? "∞" : formatNumber(preset)
+        readInput()
+      }
+    }))
+    readInput()
+  </script>
+</body>
+</html>
