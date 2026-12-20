@@ -21,7 +21,9 @@
     .formula-overview { margin: 28px 0; padding: 24px; background: white; border: 1px solid var(--line); border-radius: 12px; }
     .formula-overview .eyebrow { margin-top: 0; }
     .overview-equation { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 24px 0; font: clamp(22px, 3.5vw, 34px) ui-monospace, monospace; }
-    .overview-factor { text-align: center; }
+    .overview-factor { text-align: center; white-space: nowrap; }
+    /* keep an operator glued to its factor so narrow screens break only between factors */
+    .overview-term { display: inline-flex; align-items: baseline; gap: 12px; }
     .overview-factor small { display: block; margin-top: 8px; font: 12px system-ui, sans-serif; color: var(--muted); }
     .math-fraction { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .85em; line-height: 1.2; }
     .math-fraction > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 6px 2px; }
@@ -168,10 +170,8 @@
       <div class="overview-equation">
         <span>Zahl =</span>
         <span class="overview-factor sign">(−1)<sup>s</sup><small>positiv oder negativ</small></span>
-        <span>×</span>
-        <span class="overview-factor fraction">(1 + <span class="math-fraction" role="math" aria-label="F geteilt durch 2 hoch m"><span>F</span><span>2<sup>m</sup></span></span>)<small>führende 1 + Bruchfeld</small></span>
-        <span>×</span>
-        <span class="overview-factor exponent">2<sup>E − Bias</sup><small>Skalierung: Wo steht das Komma?</small></span>
+        <span class="overview-term"><span>×</span><span class="overview-factor fraction">(1 + <span class="math-fraction" role="math" aria-label="F geteilt durch 2 hoch m"><span>F</span><span>2<sup>m</sup></span></span>)<small>führende 1 + Bruchfeld</small></span></span>
+        <span class="overview-term"><span>×</span><span class="overview-factor exponent">2<sup>E − Bias</sup><small>Skalierung: Wo steht das Komma?</small></span></span>
       </div>
       <p><code>s</code>: Vorzeichenbit · <code>F</code>: Bruchfeld · <code>m</code>: dessen Bitanzahl · <code>E</code>: gespeicherter Exponent. Der Bias wird von <code>E</code> abgezogen.</p>
       <p>Diese Formel gilt für <strong>normale Zahlen</strong>. Null, Subnormalzahlen, ∞ und NaN werden weiter unten erklärt.</p>
