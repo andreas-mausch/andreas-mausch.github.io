@@ -1,9 +1,15 @@
+/* Our own copy of iconism's CSS template (see eleventy/icon-font.js).
+   Deviates from upstream iconism@2.0.1 in two spots marked with "FIX:" below,
+   both of which made the icon font never render. */
+
 :root {
   --iconism-font-family: "iconism";
 }
 
 @font-face {
-  font-family: var(--iconism-font-family);
+  /* FIX: custom properties are not allowed in at-rule descriptors,
+     the rule was discarded and the font never loaded */
+  font-family: "iconism";
   src: url("./iconism.woff2") format("woff2"),
 	 url("./iconism.ttf") format("truetype");
   font-display: swap;
@@ -12,7 +18,10 @@
 }
 
 
-:where([class^="icon-"], [class*=" icon-"]):where(:before, :after) {
+/* FIX: pseudo-elements inside :where() never match (Selectors Level 4),
+   so the font-family was never applied */
+:where([class^="icon-"], [class*=" icon-"])::before,
+:where([class^="icon-"], [class*=" icon-"])::after {
   font-family: var(--iconism-font-family) !important;
   font-weight: normal !important;
   font-style: normal;
