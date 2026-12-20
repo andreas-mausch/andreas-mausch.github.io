@@ -1,0 +1,74 @@
+@use "color-palette";
+@use "sass:color";
+
+// Homepage (index.njk): the "How I work." section
+
+.how-i-work {
+  h1 {
+    font-size: 34px;
+    letter-spacing: -0.8px;
+    margin-bottom: 0;
+
+    &::after {
+      background-color: color-palette.$highlight-color;
+      border-radius: 2px;
+      content: "";
+      display: block;
+      height: 4px;
+      margin-top: 12px;
+      width: 48px;
+    }
+  }
+}
+
+.how-i-work-values {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  margin-top: 36px;
+
+  > div {
+    background-color: color.change(#fff, $alpha: 0.045);
+    border-radius: 16px;
+    padding: 32px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 10px 24px color.change(#000, $alpha: 0.18);
+      transform: translateY(-3px);
+    }
+  }
+
+  img {
+    height: 56px;
+    margin-bottom: 18px;
+    width: 56px;
+  }
+
+  h2 {
+    font-size: 20px;
+    letter-spacing: -0.3px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: color.scale(color-palette.$text-color-dark, $lightness: -15%);
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .how-i-work-values > div {
+    background-color: color.change(#000, $alpha: 0.035);
+
+    &:hover {
+      box-shadow: 0 10px 24px color.change(#000, $alpha: 0.1);
+    }
+  }
+
+  .how-i-work-values p {
+    color: color.scale(color-palette.$text-color-light, $lightness: 25%);
+  }
+}
