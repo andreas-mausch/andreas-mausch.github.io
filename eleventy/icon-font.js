@@ -8,9 +8,11 @@ async function generateIconFont() {
   const cache = "./_site/.cache"
   const manifest = `${cache}/icon-font`
   const config = readFileSync("./icon-font.json", "utf8")
+  const cssTemplate = "./eleventy/icon-font.css.ejs"
   const inputs = [
     config,
     readFileSync(import.meta.filename, "utf8"),
+    readFileSync(cssTemplate, "utf8"),
     readFileSync("./package-lock.json", "utf8"),
     ...JSON.parse(config).map(icon => readFileSync(icon.path, "utf8"))
   ]
@@ -30,6 +32,9 @@ async function generateIconFont() {
     output,
     types: ["ttf", "woff2"],
     assets: ["css"],
+    // our own CSS template instead of iconism's broken default,
+    // see the comment in eleventy/icon-font.css.ejs
+    templates: { css: cssTemplate },
     debug: true,
     prefix: "icon",
     input: "./icon-font.json"
