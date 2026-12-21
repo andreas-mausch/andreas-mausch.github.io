@@ -3,9 +3,11 @@
 
 table {
   border-collapse: collapse;
-  display: block;
-  overflow-x: auto;
   width: 100%;
+}
+
+.table-scroll {
+  overflow-x: auto;
 }
 
 table td,

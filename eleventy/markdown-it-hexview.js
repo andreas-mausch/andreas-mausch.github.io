@@ -36,8 +36,14 @@ function buildHexView(document, rawData, caption, step, showLineNums, wordSize, 
   const hexview = document.createElement("div")
   hexview.classList.add("hexview")
 
+  // The table is generated directly instead of through the table renderer
+  // rules, so it needs the scroll container added here as well.
+  const tableScroll = document.createElement("div")
+  tableScroll.classList.add("table-scroll")
+  hexview.appendChild(tableScroll)
+
   var table = document.createElement("table")
-  hexview.appendChild(table)
+  tableScroll.appendChild(table)
 
   var offset = 0
 
