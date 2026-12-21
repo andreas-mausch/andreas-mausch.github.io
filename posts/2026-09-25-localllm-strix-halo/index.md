@@ -2,6 +2,7 @@
 title: "LocalLLM: Running Qwen3.8-Flash-Next on Strix Halo (Asus ProArt PX13)"
 date: 2026-09-25T22:00:00+02:00
 tags: ['ai', 'gufo', 'llama.cpp', 'Strix Halo']
+thumbnail: thumbnail.jpg
 ---
 
 # tl;dr

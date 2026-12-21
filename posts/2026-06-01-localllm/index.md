@@ -2,6 +2,7 @@
 title: "LocalLLM: Running Qwen3.6-35B-A3B on an RTX 4070 Ti"
 date: 2026-06-01T22:00:00+02:00
 tags: ['ai', 'ollama', 'LM Studio', 'llama.cpp', 'omlx']
+thumbnail: thumbnail.jpg
 ---
 
 # tl;dr

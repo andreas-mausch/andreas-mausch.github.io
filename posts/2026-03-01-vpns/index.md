@@ -2,6 +2,7 @@
 title: "VPNs on OpenWrt: WireGuard vs. IKEv2/IPSec vs. OpenVPN TAP mode"
 date: 2026-03-01T14:00:00+01:00
 tags: ['network', 'openwrt', 'vpn']
+thumbnail: thumbnail.jpg
 ---
 
 # Goals
