@@ -2,24 +2,35 @@
 layout: page
 ---
 
-<h1>{{ title | safe }}</h1>
-<div>
-  <time class="postlist-date" datetime="{{ date | isoDateTime }}">{{ date | date }}</time>
-  <ul class="tags">
-    {% for tag in tags | sort %}
-        {% if tag not in ["post"] %}
-          <li><a href="/blog/tags/{{ tag | urlencode }}">#{{ tag }}</a></li>
-        {% endif %}
-    {% endfor %}
-  </ul>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>{{ title | safe }}</h1>
+    <time class="postlist-date" datetime="{{ date | isoDateTime }}">{{ date | date }}</time>
+    <ul class="tags">
+      {% for tag in tags | sort %}
+          {% if tag not in ["post"] %}
+            <li><a href="/blog/tags/{{ tag | urlencode }}">#{{ tag }}</a></li>
+          {% endif %}
+      {% endfor %}
+    </ul>
+  </header>
+
+  {%- set tocHtml = content | toc -%}
+  {% if tocHtml and tocHtml.length > 60 %}
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        {{ tocHtml | safe }}
+      </details>
+    </aside>
+  {% endif %}
+
+  <article class="post">
+    {{ content | safe }}
+  </article>
 </div>
-
-{% if toc and content | toc %}
-  <aside>
-    {{ content | toc | safe }}
-  </aside>
-{% endif %}
-
-{{ content | safe }}
 
 <script async src="/scripts/index.js"></script>

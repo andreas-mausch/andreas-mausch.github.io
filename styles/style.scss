@@ -8,6 +8,7 @@
 @use "image-comparison-slider";
 @use "table";
 @use "home";
+@use "readability";
 @use "large";
 @use "print";
 
@@ -26,6 +27,12 @@ html,
 body {
   margin: 0;
   padding: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -205,18 +212,6 @@ a {
 
 .postlist-title {
   font-size: 14pt;
-}
-
-.toc {
-  border: 1px solid color-palette.$border-color-dark;
-  font-size: 11pt;
-  margin-bottom: calc($spacing-unit / 2);
-  padding: 7px;
-}
-
-.toc ol {
-  list-style-type: none;
-  margin: 0 0 0 calc($spacing-unit / 4);
 }
 
 .external-link::after {
@@ -433,10 +428,6 @@ $site-nav-spacing: calc($site-nav-width / 4);
 
   .site-nav-items {
     background-color: color-palette.$background-color-light;
-  }
-
-  .toc {
-    border-color: color-palette.$border-color-light;
   }
 
   .external-link::after {

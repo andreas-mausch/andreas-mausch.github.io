@@ -5,7 +5,7 @@
     "moduleResolution": "Bundler",
     "types": [],
     "esModuleInterop": true,
-    "lib": [ "dom", "es2015" ],
+    "lib": [ "dom", "dom.iterable", "es2015" ],
     "noEmit": true,
     "noImplicitAny": true
   },

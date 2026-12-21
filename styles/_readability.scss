@@ -1,0 +1,288 @@
+// Long-form reading layout for blog posts (layouts/post.njk wraps each post
+// in a .post-layout grid containing <article class="post"> and an optional
+// table of contents). Below the layout breakpoint the contents live in a
+// bottom sheet with a fixed status bar; above it they become a sticky rail.
+
+@use "color-palette";
+@use "sass:color";
+
+$breakpoint: 1140px;
+
+.post-layout {
+  display: grid;
+  grid-template-columns: 100%;
+}
+
+.post-header {
+  margin-bottom: 32px;
+}
+
+// Display type wants tighter leading than body text, and the sizes are set
+// explicitly instead of relying on browser defaults. Posts use h1 for their
+// numbered top-level sections, so the ladder starts below the page title
+// (32px, reserved for .post-header h1) and steps up by roughly a factor of
+// 1.2; the h4 step above body text is intentionally subtle.
+.post-layout {
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.2;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  h3 {
+    font-size: 19px;
+  }
+
+  h4 {
+    font-size: 17px;
+  }
+}
+
+// The page title is the largest heading tier.
+.post-header h1 {
+  font-size: 32px;
+  text-wrap: balance;
+}
+
+// Narrow viewports: shrink the whole ladder together so its order cannot
+// invert (a fluid title alone would fall below the fixed section sizes).
+// The steps stay between the 16px body and the title at every size.
+@media only screen and (max-width: 600px) {
+  .post-layout {
+    h1 {
+      font-size: 22px;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    h3 {
+      font-size: 18px;
+    }
+
+    h4 {
+      font-size: 17px;
+    }
+  }
+
+  .post-header h1 {
+    font-size: 24px;
+  }
+}
+
+.post {
+  min-width: 0; // keep long code lines from stretching the grid column
+
+  li {
+    line-height: 1.7;
+  }
+
+  .swiffy-slider {
+    width: 100%;
+  }
+}
+
+.post-toc {
+  font-size: 11pt;
+
+  ol {
+    border-left: 2px solid color.change(color-palette.$highlight-color, $alpha: 0.2);
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+
+    ol {
+      border-left: 0;
+      margin-left: 14px;
+      margin-bottom: 0;
+    }
+  }
+
+  li {
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  a {
+    border-left: 2px solid transparent;
+    color: color.scale(color-palette.$text-color-dark, $lightness: -20%);
+    display: block;
+    margin-left: -2px;
+    padding: 6px 0 6px 14px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: color-palette.$highlight-color;
+    }
+  }
+
+  a.toc-active {
+    border-left-color: color-palette.$highlight-color;
+    color: color-palette.$highlight-color;
+    font-weight: 600;
+  }
+
+  li.toc-parent-active > a {
+    color: color-palette.$text-color-dark;
+  }
+}
+
+@media only screen and (max-width: ($breakpoint - 1px)) {
+  // Give the last lines of the article room below the fixed status bar.
+  .post-layout {
+    padding-bottom: 64px;
+  }
+
+  .post-toc {
+    background-color: transparent; // the backdrop paints through the gaps
+    inset-inline: 0;
+    inset-block-end: 0;
+    position: fixed;
+    z-index: 100;
+  }
+
+  .post-toc details {
+    display: flex;
+    flex-direction: column-reverse; // sheet grows upward from the bar
+  }
+
+  .post-toc-backdrop {
+    display: none;
+  }
+
+  .post-toc details[open] .post-toc-backdrop {
+    background-color: color.change(#000, $alpha: 0.55);
+    display: block;
+    inset: 0;
+    position: fixed;
+  }
+
+  .post-toc-bar {
+    align-items: center;
+    background-color: color-palette.$content-background-color-dark;
+    border-top: 1px solid color.change(color-palette.$highlight-color, $alpha: 0.4);
+    color: color-palette.$text-color-dark;
+    cursor: pointer;
+    display: flex;
+    font-size: 14px;
+    justify-content: space-between;
+    list-style: none;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    // A positive z-index is required to paint above the backdrop: as a
+    // summary element this sits below later-positioned siblings otherwise,
+    // which would swallow both its native toggle and clicks.
+    position: relative;
+    user-select: none;
+    z-index: 1;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "+";
+      flex-shrink: 0;
+      font-weight: 700;
+      padding-left: 16px;
+    }
+  }
+
+  .post-toc details[open] .post-toc-bar::after {
+    content: "-";
+  }
+
+  .post-toc-current {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .post-toc nav {
+    background-color: color-palette.$content-background-color-dark;
+    border-top: 1px solid color.change(color-palette.$border-color-dark, $alpha: 0.5);
+    margin-inline: 0;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    position: relative;
+  }
+}
+
+@media only screen and (min-width: $breakpoint) {
+  .post-layout {
+    align-items: start;
+    column-gap: 48px;
+    grid-template-columns: minmax(0, 680px) 264px;
+    justify-content: center;
+  }
+
+  .post-header {
+    grid-column: 1;
+  }
+
+  .post {
+    grid-column: 1;
+  }
+
+  .post-toc {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    position: sticky;
+    top: 24px;
+
+    &::before {
+      color: color-palette.$highlight-color;
+      content: "On this page";
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+  }
+
+  // The rail is always visible: no status bar, no backdrop.
+  .post-toc-backdrop,
+  .post-toc-bar {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .post-toc a {
+    color: color.scale(color-palette.$text-color-light, $lightness: 25%);
+
+    &:hover {
+      color: color-palette.$highlight-color;
+    }
+  }
+
+  .post-toc li.toc-parent-active > a {
+    color: color-palette.$text-color-light;
+  }
+
+  .post-toc-bar {
+    background-color: color-palette.$content-background-color-light;
+    color: color-palette.$text-color-light;
+  }
+
+  .post-toc nav {
+    background-color: color-palette.$content-background-color-light;
+    border-top-color: color.change(color-palette.$border-color-light, $alpha: 0.5);
+  }
+}
