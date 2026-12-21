@@ -113,47 +113,6 @@ a {
   }
 }
 
-.me {
-  margin-bottom: 60px;
-  text-align: center;
-}
-
-.me-image {
-  background-image: url("../images/me-2000.jpg");
-  background-size: 200px;
-  border-radius: 30px;
-  height: 200px;
-  margin: 0 auto 30px;
-  vertical-align: text-bottom;
-  width: 200px;
-}
-
-.me-image img {
-  border-radius: 30px;
-  height: 200px;
-  opacity: 1;
-  transition: opacity 1s ease-in-out;
-  vertical-align: text-bottom;
-  width: 200px;
-}
-
-.me-image img:hover,
-.me-image img:active {
-  opacity: 0;
-}
-
-.me .location,
-.me .contact-email,
-.me .contact-phone {
-  white-space: nowrap;
-}
-
-.social-links {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
 .postlist {
   display: flex;
   flex-direction: column;
@@ -331,6 +290,10 @@ $site-nav-width: 38px;
 $site-nav-spacing: calc($site-nav-width / 4);
 
 .site-nav-items {
+  // Page content that animates with transforms forms stacking contexts
+  // painted above the header; the dropdown needs an explicit level to stay
+  // visible and clickable.
+  z-index: 2;
   background-color: color-palette.$background-color-dark;
   box-sizing: border-box;
   display: flex;

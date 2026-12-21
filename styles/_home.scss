@@ -1,51 +1,336 @@
 @use "color-palette";
 @use "sass:color";
 
-// Homepage (index.njk): the "How I work." section
+// Homepage (index.njk)
 
-.how-i-work {
-  h1 {
-    font-size: 34px;
+$hero-glow: color.change(color-palette.$highlight-color, $alpha: 0.16);
+$hero-glow-soft: color.change(color-palette.$highlight-color, $alpha: 0.07);
+$card-bg-dark: color.change(#fff, $alpha: 0.045);
+$card-bg-light: color.change(#000, $alpha: 0.035);
+
+@keyframes home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes home-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color.change(#4ade80, $alpha: 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px color.change(#4ade80, $alpha: 0);
+  }
+}
+
+.home-hero {
+  align-items: center;
+  animation: home-rise 0.7s ease-out both;
+  background-color: color.change(#000, $alpha: 0.12);
+  background-image:
+    radial-gradient(60% 90% at 85% 10%, $hero-glow 0%, transparent 60%),
+    radial-gradient(50% 80% at 5% 90%, $hero-glow-soft 0%, transparent 65%);
+  border: 1px solid color.change(color-palette.$highlight-color, $alpha: 0.18);
+  border-radius: 24px;
+  display: grid;
+  gap: clamp(32px, 6vw, 64px);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  margin-bottom: 72px;
+  overflow: hidden;
+  padding: clamp(32px, 6vw, 72px);
+}
+
+.home-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-eyebrow {
+  align-items: center;
+  color: color-palette.$highlight-color;
+  display: flex;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 10px;
+  letter-spacing: 4px;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+.home-status-dot {
+  animation: home-pulse 2.4s ease-in-out infinite;
+  background-color: #4ade80;
+  border-radius: 50%;
+  display: inline-block;
+  height: 9px;
+  width: 9px;
+}
+
+.home-name {
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.home-name-accent {
+  background-clip: text;
+  background-image: linear-gradient(100deg,
+  color-palette.$highlight-color 0%,
+  color.scale(color-palette.$highlight-color, $lightness: 30%) 55%,
+  color-palette.$highlight-color 100%);
+  color: transparent;
+}
+
+.home-sub {
+  color: color.scale(color-palette.$text-color-dark, $lightness: -18%);
+  font-size: 18px;
+  margin: 10px 0 0;
+
+  .location,
+  .contact-email,
+  .contact-phone {
+    white-space: nowrap;
+  }
+}
+
+.social-links {
+  animation: home-rise 0.7s ease-out 0.15s both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-start;
+  margin-top: 14px;
+
+  a {
+    align-items: center;
+    border: 1px solid color-palette.$border-color-dark;
+    border-radius: 999px;
+    display: inline-flex;
+    gap: 8px;
+    padding: 8px 18px;
+    text-decoration: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+
+    &:hover {
+      border-color: color-palette.$highlight-color;
+      box-shadow: 0 4px 18px $hero-glow;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.home-portrait {
+  animation: home-rise 0.7s ease-out 0.25s both;
+  aspect-ratio: 1;
+  background-image: url("../images/me-2000.jpg");
+  background-position: center;
+  background-size: cover;
+  border-radius: 50%;
+  justify-self: center;
+  max-width: 340px;
+  padding: 6px;
+  position: relative;
+  width: min(100%, 340px);
+
+  &::before {
+    background-image: conic-gradient(from 180deg,
+    color-palette.$highlight-color,
+    color.change(color-palette.$highlight-color, $alpha: 0.1),
+    color-palette.$highlight-color);
+    border-radius: 50%;
+    content: "";
+    inset: 0;
+    mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 7px));
+    position: absolute;
+    z-index: 0;
+  }
+
+  img {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+    position: relative;
+    transition: opacity 0.6s ease-in-out;
+    width: 100%;
+    z-index: 1;
+
+    &:hover,
+    &:active {
+      opacity: 0;
+    }
+  }
+}
+
+.home-section-head {
+  align-items: baseline;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 32px;
+
+  h2 {
+    font-size: 32px;
     letter-spacing: -0.8px;
-    margin-bottom: 0;
+    margin: 0;
 
     &::after {
-      background-color: color-palette.$highlight-color;
+      background-image: linear-gradient(90deg, color-palette.$highlight-color, transparent);
       border-radius: 2px;
       content: "";
       display: block;
       height: 4px;
       margin-top: 12px;
-      width: 48px;
+      width: 72px;
     }
   }
 }
 
-.how-i-work-values {
-  display: grid;
-  gap: 24px;
-  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
-  margin-top: 36px;
+.home-all-link {
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
 
-  > div {
-    background-color: color.change(#fff, $alpha: 0.045);
-    border-radius: 16px;
-    padding: 32px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  &::after {
+    content: " ->";
+  }
+}
+
+.home-latest {
+  animation: home-rise 0.7s ease-out 0.3s both;
+  margin-bottom: 72px;
+}
+
+.home-latest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-latest-item {
+  align-items: baseline;
+  background-color: $card-bg-dark;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  display: grid;
+  gap: 6px 20px;
+  grid-template-columns: auto 1fr;
+  margin: 0;
+  padding: 18px 24px;
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+
+  &:hover {
+    background-color: color.change(#fff, $alpha: 0.07);
+    border-color: color.change(color-palette.$highlight-color, $alpha: 0.35);
+    transform: translateX(4px);
+  }
+}
+
+.home-latest-date {
+  color: color.scale(color-palette.$text-color-dark, $lightness: -25%);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.home-latest-title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.home-latest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 8px;
+  grid-column: 2;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  a {
+    background-color: color.change(#000, $alpha: 0.25);
+    border-radius: 999px;
+    color: color.scale(color-palette.$text-color-dark, $lightness: -25%);
+    display: inline-block;
+    padding: 2px 10px;
+    text-decoration: none;
+    transition: color 0.3s ease;
 
     &:hover {
-      box-shadow: 0 10px 24px color.change(#000, $alpha: 0.18);
-      transform: translateY(-3px);
+      color: color-palette.$highlight-color;
     }
+  }
+}
+
+.how-i-work {
+  animation: home-rise 0.7s ease-out 0.4s both;
+}
+
+.how-i-work-values {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.how-i-work-card {
+  background-color: $card-bg-dark;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 32px;
+  position: relative;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+
+  &::before {
+    background-image: linear-gradient(90deg, color-palette.$highlight-color, transparent);
+    content: "";
+    display: block;
+    height: 3px;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+
+  &:hover {
+    box-shadow: 0 12px 32px color.change(#000, $alpha: 0.22);
+    transform: translateY(-4px);
   }
 
   img {
-    height: 56px;
-    margin-bottom: 18px;
-    width: 56px;
+    background-color: color.change(#000, $alpha: 0.2);
+    border-radius: 14px;
+    height: 64px;
+    margin-bottom: 20px;
+    padding: 12px;
+    width: 64px;
   }
 
-  h2 {
+  h3 {
     font-size: 20px;
     letter-spacing: -0.3px;
     margin-bottom: 10px;
@@ -59,12 +344,93 @@
   }
 }
 
+.how-i-work-num {
+  color: color.change(color-palette.$highlight-color, $alpha: 0.3);
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1;
+  pointer-events: none;
+  position: absolute;
+  right: 24px;
+  top: 20px;
+}
+
+@media (max-width: 720px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .how-i-work-values {
+    grid-template-columns: 1fr;
+  }
+
+  .home-portrait {
+    order: -1;
+  }
+
+  .home-latest-item {
+    grid-template-columns: 1fr;
+    padding: 16px 18px;
+  }
+
+  .home-latest-tags {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero,
+  .home-hero-text,
+  .home-portrait,
+  .social-links,
+  .home-latest,
+  .how-i-work,
+  .home-status-dot {
+    animation: none;
+  }
+}
+
 @media (prefers-color-scheme: light) {
-  .how-i-work-values > div {
-    background-color: color.change(#000, $alpha: 0.035);
+  .home-hero {
+    background-color: color.change(#fff, $alpha: 0.5);
+    border-color: color.change(color-palette.$highlight-color, $alpha: 0.25);
+  }
+
+  .home-sub {
+    color: color.scale(color-palette.$text-color-light, $lightness: 32%);
+  }
+
+  .social-links a {
+    border-color: color-palette.$border-color-light;
+  }
+
+  .home-latest-item {
+    background-color: $card-bg-light;
 
     &:hover {
-      box-shadow: 0 10px 24px color.change(#000, $alpha: 0.1);
+      background-color: color.change(#000, $alpha: 0.05);
+    }
+  }
+
+  .home-latest-date {
+    color: color.scale(color-palette.$text-color-light, $lightness: 40%);
+  }
+
+  .home-latest-tags a {
+    background-color: color.change(#000, $alpha: 0.06);
+    color: color.scale(color-palette.$text-color-light, $lightness: 30%);
+  }
+
+  .how-i-work-card {
+    background-color: $card-bg-light;
+
+    &:hover {
+      box-shadow: 0 12px 32px color.change(#000, $alpha: 0.1);
+    }
+
+    img {
+      background-color: color.change(#fff, $alpha: 0.6);
     }
   }
 

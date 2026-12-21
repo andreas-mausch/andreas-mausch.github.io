@@ -2,78 +2,121 @@
 layout: page
 ---
 
-<div class="me">
-  <div class="me-image">
-    <img src="/images/me-2021.jpg">
+<section class="home-hero">
+  <div class="home-hero-text">
+    <p class="home-eyebrow">
+      <span class="home-status-dot" aria-hidden="true"></span>
+      Software developer
+    </p>
+    <h1 class="home-name">
+      Hi, I'm<br>
+      <span class="home-name-accent">Andreas Mausch</span>
+    </h1>
+    <p class="home-sub">
+      Based in
+      <span class="location">
+        <i class="icon icon-location-dot"></i>
+        <a href="https://www.google.com/maps/place/Hamburg" target="_blank">Hamburg, Germany</a>
+      </span>
+    </p>
+    <div class="social-links">
+      <a href="https://github.com/andreas-mausch" target="_blank">
+        <i class="icon icon-github"></i>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/andreas-mausch-78483058" target="_blank">
+        <i class="icon icon-linkedin"></i>
+        LinkedIn
+      </a>
+      <a href="https://www.xing.com/profile/Andreas_Mausch2" target="_blank">
+        <i class="icon icon-xing"></i>
+        Xing
+      </a>
+      <a href="openpgp.asc" title="6FB79D6D075A268571DE9E42C2C14B464D7B72E9">
+        <i class="icon icon-key"></i>
+        OpenPGP
+      </a>
+    </div>
   </div>
-  <p>
-    Hello, my name is Andreas Mausch, I am a software developer from
-    <span class="location">
-      <i class="icon icon-location-dot"></i>
-      <a href="https://www.google.com/maps/place/Hamburg" target="_blank">Hamburg, Germany</a>.
-    </span>
-  </p>
-  <div class="social-links">
-    <span>
-      <i class="icon icon-github"></i>
-      <a href="https://github.com/andreas-mausch" target="_blank">GitHub</a>
-    </span>
-    <span>
-      <i class="icon icon-linkedin"></i>
-      <a href="https://www.linkedin.com/in/andreas-mausch-78483058" target="_blank">LinkedIn</a>
-    </span>
-    <span>
-      <i class="icon icon-xing"></i>
-      <a href="https://www.xing.com/profile/Andreas_Mausch2" target="_blank">Xing</a>
-    </span>
-    <span>
-      <i class="icon icon-key"></i>
-      <a href="openpgp.asc" title="6FB79D6D075A268571DE9E42C2C14B464D7B72E9">OpenPGP</a>
-    </span>
+  <div class="home-portrait">
+    <img src="/images/me-2021.jpg" width="640" height="640" alt="Andreas Mausch">
   </div>
-</div>
-<div class="how-i-work">
-  <h1>How I work.</h1>
+</section>
+
+<section class="home-latest">
+  <div class="home-section-head">
+    <h2>Latest writing</h2>
+    <a class="home-all-link" href="/blog/">All posts</a>
+  </div>
+  <ol class="home-latest-list">
+    {%- for post in collections.posts | reverse -%}
+      {%- if loop.index <= 4 -%}
+        <li class="home-latest-item">
+          <time class="home-latest-date" datetime="{{ post.date | isoDateTime }}">{{ post.date | date }}</time>
+          <a class="home-latest-title" href="{{ post.url | url }}">{{ post.data.title }}</a>
+          {% if post.data.tags and post.data.tags.length %}
+            <ul class="home-latest-tags">
+              {% for tag in post.data.tags %}
+                {% if tag != "post" %}
+                  <li><a href="/blog/tags/{{ tag | slug }}/">{{ tag }}</a></li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ol>
+</section>
+
+<section class="how-i-work">
+  <div class="home-section-head">
+    <h2>How I work</h2>
+  </div>
   <div class="how-i-work-values">
-    <div>
+    <div class="how-i-work-card">
+      <span class="how-i-work-num" aria-hidden="true">01</span>
       <img src="/images/automation.svg" alt="" width="100" height="100">
-      <h2>Automation</h2>
+      <h3>Automation</h3>
       <p>
-        I love to put a lot of time in automating recurring manual tasks to save even more time mid- to long-term. Let the
-        machines do the boring work and focus on the exciting stuff. Continuous Delivery is a given. Builds are reproducible.
-        Keep knowledge how to build and deploy in the repo, not in individual's brains. I dislike feature branches, I do like
-        (short-living!) toggles though.
+        The boring work is for machines. Every recurring manual task I automate pays compound interest, so I invest
+        early: Continuous Delivery is a given, builds are reproducible, and deploy knowledge lives in the repo where the
+        whole team can reach it. Given the choice between long-lived feature branches and short-lived toggles, I take
+        the toggles.
       </p>
     </div>
-    <div>
+    <div class="how-i-work-card">
+      <span class="how-i-work-num" aria-hidden="true">02</span>
       <img src="/images/testing.svg" alt="" width="100" height="100">
-      <h2>Testing</h2>
+      <h3>Testing</h3>
       <p>
-        Whether I work on a native mobile app, a web app, an API or a desktop application: It must be tested automatically, and
-        it must be tested from the outside. No more "Uh, not sure if we can change that, it might break something on the other
-        end of the app". I like to develop Test-driven, and I like if tests are readable for non-techies. Bug analysis is
-        stressful and time consuming and can be minimized by avoiding them.
+        "Uh, not sure if we can change that, it might break something on the other end of the app." That exact
+        sentence is why I test: automatically, and from the outside, whether it is a native mobile app, a web app, an API
+        or a desktop tool. Test-driven development leaves me with tests that stay readable for non-techies. And while
+        bug analysis is stressful and slow, the cheapest bugs are the ones never built.
       </p>
     </div>
-    <div>
+    <div class="how-i-work-card">
+      <span class="how-i-work-num" aria-hidden="true">03</span>
       <img src="/images/digdeep.svg" alt="" width="100" height="100">
-      <h2>Dig deep</h2>
+      <h3>Dig deep</h3>
       <p>
-        Having a good understanding how things work under the hood often helps me. I am familiar with Assembly, different
-        processor architectures, network protocols, etc. I've spent hundreds of hours in low-level analysis with OllyDbg and
-        Wireshark. If a software doesn't behave as expected I want to know (and not guess) why. I'm a fan of pair programming to
-        share knowledge inside the team and improve quality.
+        I keep taking the abstraction layers apart. Hundreds of hours in low-level analysis with OllyDbg and Wireshark
+        taught me that understanding Assembly, processor architectures or network protocols for real beats guessing
+        when software misbehaves. I pass along what I learn in pair programming: knowledge traveling through the team
+        raises quality on its way.
       </p>
     </div>
-    <div>
+    <div class="how-i-work-card">
+      <span class="how-i-work-num" aria-hidden="true">04</span>
       <img src="/images/open.svg" alt="" width="100" height="100">
-      <h2>Open</h2>
+      <h3>Open</h3>
       <p>
-        I try to find the best fitting technology for a given problem. While my professional background is mostly Java, I have
-        developed different projects with all kind of technologies out there: Kotlin, Groovy, Node, Python, just to name a few.
-        I am amazed how software development has changed over the last two decades and I don't want to miss chances to improve.
-        Also, I am a big fan of Open Source.
+        I pick the technology that fits the problem, not the other way around. My professional core is Java, but I have
+        shipped real projects in Rust, Kotlin, Groovy, Node.js and Python. Rust is my current favorite and the language
+        I want to work in every day: ESP8266 firmware, BLE smart-speaker control, FUSE filesystems, MCP servers and REST
+        APIs. Open Source makes all of this possible, so I build on it daily and happily give back.
       </p>
     </div>
   </div>
-</div>
+</section>
