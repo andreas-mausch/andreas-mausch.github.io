@@ -247,10 +247,6 @@ $card-bg-light: color.change(#000, $alpha: 0.035);
   flex-shrink: 0;
   width: 140px;
 
-  &:empty {
-    display: none;
-  }
-
   img {
     aspect-ratio: 16/10;
     border-radius: 8px;
