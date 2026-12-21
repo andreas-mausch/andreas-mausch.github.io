@@ -257,29 +257,39 @@ kbd {
   padding: 2px;
 }
 
-.quote {
-  margin: 0;
-}
-
 blockquote {
   background-color: color-palette.$background-color-dark;
-  border-radius: 0.5em;
-  font-family: Lucida Sans Typewriter, Lucida Console, monaco, Bitstream Vera Sans Mono, monospace;
-  font-size: 11pt;
-  padding: 0.3em 1em;
+  // The box shares the text column, so only the left edge marks it as a
+  // quote: without the rule its background is indistinguishable from a code
+  // block, which uses the same background colour.
+  border-left: 3px solid color-palette.$highlight-color;
+  border-radius: 0 0.5em 0.5em 0;
+  padding: 12px 20px;
 }
 
 blockquote p {
   margin: 0;
+
+  + p {
+    margin-top: calc($spacing-unit / 4);
+  }
 }
 
-blockquote,
-figcaption {
-  margin: 0.3em;
+// Quotes with an attribution are wrapped into a figure by
+// markdown-it-quote-attribution. The figure carries the vertical rhythm and
+// both of its children are flush with the text column, so quote and source
+// read as one block instead of two inset ones.
+.quote {
+  margin: calc($spacing-unit / 2) 0;
+
+  blockquote {
+    margin: 0;
+  }
 }
 
 figcaption {
   font-style: italic;
+  margin: calc($spacing-unit / 4) 0 0;
 }
 
 .site-header {
