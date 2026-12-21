@@ -41,27 +41,43 @@
     </header>
     <div class="content">
       
-<h1>Docker Swarm: Wait for deployment</h1>
-<div>
-  <time class="postlist-date" datetime="2025-03-12T18:00:00.000+00:00">Mar 12, 2025</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/containerization">#containerization</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/docker">#docker</a></li>
-        
-    
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Docker Swarm: Wait for deployment</h1>
+    <time class="postlist-date" datetime="2025-03-12T18:00:00.000+00:00">Mar 12, 2025</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/containerization">#containerization</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/docker">#docker</a></li>
+          
+      
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#example-with-keycloak">1. Example with Keycloak</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
 
-
-
-<p>I love Docker Compose files for their simplicity
+  <article class="post">
+    <p>I love Docker Compose files for their simplicity
 and use them a lot to start local services.</p>
 <p>However, when using them in a Docker Swarm, you always need to take precautions
 to validate a deployment was successful.</p>
@@ -136,6 +152,8 @@ Make sure to use a Docker version &gt;= 26.</p>
     </div><p>Note: <code class="language-plain">docker service update</code> has <code class="language-plain">--detach=false</code> by default, so you do not need to specify it here.
 Second note: <code class="language-plain">--args</code> is the docker command. Don't know why they use a different wording here.</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

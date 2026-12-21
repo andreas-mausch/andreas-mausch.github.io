@@ -41,31 +41,35 @@
     </header>
     <div class="content">
       
-<h1>Binary diffs</h1>
-<div>
-  <time class="postlist-date" datetime="2021-07-17T20:00:00.000+00:00">Jul 17, 2021</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/binary">#binary</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/diff">#diff</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/human-readable">#human-readable</a></li>
-        
-    
-        
-    
-  </ul>
-</div>
-
-
-  <aside>
-    <nav class="toc">
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Binary diffs</h1>
+    <time class="postlist-date" datetime="2021-07-17T20:00:00.000+00:00">Jul 17, 2021</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/binary">#binary</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/diff">#diff</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/human-readable">#human-readable</a></li>
+          
+      
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
                 <ol>
                     
                     <li><a href="#files-are-the-same-size%2C-and-some-bytes-are-changed">1. Files are the same size, and some bytes are changed</a>
@@ -105,10 +109,12 @@
             		</li>
                 </ol>
             </nav>
-  </aside>
+      </details>
+    </aside>
+  
 
-
-<p>When I searched the internet on how to diff two binary files,
+  <article class="post">
+    <p>When I searched the internet on how to diff two binary files,
 the first results were not helpful to me.</p>
 <p>Most of them only work well when the files are the same size and
 only differ in some bytes.</p>
@@ -268,6 +274,8 @@ and diff that outcome.</p>
 <img src="/blog/2021-07-17-binary-diffs/meld-xxd-inserted-bytes-c1.png" width="1972" height="902" alt="undefined">
 <img src="/blog/2021-07-17-binary-diffs/diff-offsets-only.png" width="1120" height="112" alt="undefined">
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

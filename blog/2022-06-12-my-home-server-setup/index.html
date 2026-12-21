@@ -41,59 +41,123 @@
     </header>
     <div class="content">
       
-<h1>My home server setup (Intel NUC)</h1>
-<div>
-  <time class="postlist-date" datetime="2022-06-12T16:00:00.000+00:00">Jun 12, 2022</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/caddy">#caddy</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/docker">#docker</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/gitea">#gitea</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/gitlab">#gitlab</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/intel%20nuc">#intel nuc</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/mini%20pc">#mini pc</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/nextcloud">#nextcloud</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/nginx">#nginx</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/portainer">#portainer</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/server">#server</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>My home server setup (Intel NUC)</h1>
+    <time class="postlist-date" datetime="2022-06-12T16:00:00.000+00:00">Jun 12, 2022</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/caddy">#caddy</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/docker">#docker</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/gitea">#gitea</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/gitlab">#gitlab</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/intel%20nuc">#intel nuc</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/mini%20pc">#mini pc</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/nextcloud">#nextcloud</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/nginx">#nginx</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/portainer">#portainer</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/server">#server</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#hardware">1. Hardware</a>
+            		</li>
 
+                    <li><a href="#reset-the-bios-password">2. Reset the BIOS password</a>
+            		</li>
 
+                    <li><a href="#services">3. Services</a>
+            		</li>
 
-<p>I have my setup for quite a while now, but since I need to make some changes to it, I thought it is a good time to share the process.</p>
+                    <li><a href="#router-and-dns-settings">4. Router and DNS settings</a>
+            		</li>
+
+                    <li><a href="#server-os">5. Server OS</a>
+            		</li>
+
+                    <li><a href="#backup">6. Backup</a>
+            		</li>
+
+                    <li><a href="#tls-(caddy-settings-and-let's-encrypt)">7. TLS (caddy settings and Let's encrypt)</a>
+            		</li>
+
+                    <li><a href="#portainer">8. Portainer</a>
+            		</li>
+
+                    <li><a href="#performance%2C-noise-and-power-consumption">9. Performance, noise and power consumption</a>
+            		</li>
+
+                    <li><a href="#screenshots">10. Screenshots</a>
+            		</li>
+
+                    <li><a href="#comparision-vs.-cloud-providers">11. Comparision vs. Cloud providers</a>
+            
+                <ol>
+                    
+                    <li><a href="#%F0%9F%91%8E-availability">11.1. 👎 Availability</a>
+            		</li>
+
+                    <li><a href="#%F0%9F%91%8E-maintenance">11.2. 👎 Maintenance</a>
+            		</li>
+
+                    <li><a href="#%F0%9F%91%8E-security">11.3. 👎 Security</a>
+            		</li>
+
+                    <li><a href="#%F0%9F%91%8D-storage">11.4. 👍 Storage</a>
+            		</li>
+
+                    <li><a href="#%F0%9F%91%8D-privacy">11.5. 👍 Privacy</a>
+            		</li>
+                </ol>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <p>I have my setup for quite a while now, but since I need to make some changes to it, I thought it is a good time to share the process.</p>
 <h1 id="hardware" tabindex="-1">1. Hardware <a class="header-anchor" href="#hardware" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <p>I use a Intel NUC for being my 24/7 server.</p>
 <p>Previously I have used a DC53427HYE (8 GB RAM, 120 GB SSD), and I now upgrade it to an D54250WYK (still old), but with 16 GB RAM and 500 GB SSD.
@@ -262,6 +326,8 @@ Cloud providers will detect suspicious behavior most certainly.</p>
 <h2 id="%F0%9F%91%8D-privacy" tabindex="-1">11.5. 👍 Privacy <a class="header-anchor" href="#%F0%9F%91%8D-privacy" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h2>
 <p>That's my main reason I want to host a private server and this outweights all drawbacks, at least for me.</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

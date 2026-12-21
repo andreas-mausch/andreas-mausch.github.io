@@ -41,35 +41,39 @@
     </header>
     <div class="content">
       
-<h1>Eleventy: Upgrade from v2 to v3</h1>
-<div>
-  <time class="postlist-date" datetime="2025-03-22T09:00:00.000+00:00">Mar 22, 2025</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/blog">#blog</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/eleventy">#eleventy</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/maintenance">#maintenance</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/website">#website</a></li>
-        
-    
-  </ul>
-</div>
-
-
-  <aside>
-    <nav class="toc">
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Eleventy: Upgrade from v2 to v3</h1>
+    <time class="postlist-date" datetime="2025-03-22T09:00:00.000+00:00">Mar 22, 2025</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/blog">#blog</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/eleventy">#eleventy</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/maintenance">#maintenance</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/website">#website</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
                 <ol>
                     
                     <li><a href="#problem-installing-eleventy-upgrade-help">1. Problem installing eleventy-upgrade-help</a>
@@ -121,10 +125,12 @@
             		</li>
                 </ol>
             </nav>
-  </aside>
+      </details>
+    </aside>
+  
 
-
-<p>I made a bigger update to the blog system I use on this website, <a href="https://www.11ty.dev/" class="external-link" target="_blank">Eleventy</a>.
+  <article class="post">
+    <p>I made a bigger update to the blog system I use on this website, <a href="https://www.11ty.dev/" class="external-link" target="_blank">Eleventy</a>.
 See my previous post about <a href="/blog/2022-08-11-migrate-blog-from-jekyll-to-eleventy/">setting Eleventy up</a>.</p>
 <p>My base repository for the setup is here:
 <a href="https://github.com/andreas-mausch/eleventy-sample" class="external-link" target="_blank">base repository</a></p>
@@ -352,6 +358,8 @@ Currently, you can move your <code class="language-plain">eleventy.config.js</co
 <p><a href="https://www.11ty.dev/docs/languages/typescript/#using-a-type-script-configuration-file" class="external-link" target="_blank">https://www.11ty.dev/docs/languages/typescript/#using-a-type-script-configuration-file</a></p>
 <p>It would be great if <code class="language-plain">tsx</code> wouldn't be a requirement here, but instead Eleventy cares about it.</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

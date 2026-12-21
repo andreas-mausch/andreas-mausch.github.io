@@ -41,35 +41,72 @@
     </header>
     <div class="content">
       
-<h1>minikube, a local Kubernetes</h1>
-<div>
-  <time class="postlist-date" datetime="2024-10-23T18:00:00.000+00:00">Oct 23, 2024</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/k3s">#k3s</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/kubernetes">#kubernetes</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/libvirt">#libvirt</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/microk8s">#microk8s</a></li>
-        
-    
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>minikube, a local Kubernetes</h1>
+    <time class="postlist-date" datetime="2024-10-23T18:00:00.000+00:00">Oct 23, 2024</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/k3s">#k3s</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/kubernetes">#kubernetes</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/libvirt">#libvirt</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/microk8s">#microk8s</a></li>
+          
+      
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#driver-support">1. Driver support</a>
+            		</li>
 
+                    <li><a href="#installation">2. Installation</a>
+            		</li>
 
+                    <li><a href="#set-driver-to-libvirt">3. Set driver to libvirt</a>
+            		</li>
 
-<p>I want to share my short experience with minikube:
+                    <li><a href="#simple-setup">4. Simple setup</a>
+            		</li>
+
+                    <li><a href="#run-your-own-service">5. Run your own service</a>
+            		</li>
+
+                    <li><a href="#some-kubectl-commands">6. Some kubectl commands</a>
+            		</li>
+
+                    <li><a href="#cleanup">7. Cleanup</a>
+            		</li>
+
+                    <li><a href="#update%3A-kind">8. Update: kind</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <p>I want to share my short experience with minikube:
 <a href="https://minikube.sigs.k8s.io/docs/" class="external-link" target="_blank">https://minikube.sigs.k8s.io/docs/</a></p>
 <p>I had a look at K3s and MicroK8s also, and I prefer minikube:</p>
 <blockquote>
@@ -218,6 +255,8 @@ kind is intended for testing, not replicating a full-blown production environmen
 <span class="highlight-line">kind delete cluster</span></code></pre>
 
     </div>
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

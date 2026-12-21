@@ -41,47 +41,99 @@
     </header>
     <div class="content">
       
-<h1>Cast your screen to a Chromecast without Chrome</h1>
-<div>
-  <time class="postlist-date" datetime="2022-02-19T16:00:00.000+00:00">Feb 19, 2022</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/avahi">#avahi</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/chromecast">#chromecast</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/hacking">#hacking</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/mdns">#mdns</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/reverse%20engineering">#reverse engineering</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/screen%20casting">#screen casting</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/tv">#tv</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Cast your screen to a Chromecast without Chrome</h1>
+    <time class="postlist-date" datetime="2022-02-19T16:00:00.000+00:00">Feb 19, 2022</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/avahi">#avahi</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/chromecast">#chromecast</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/hacking">#hacking</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/mdns">#mdns</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/reverse%20engineering">#reverse engineering</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/screen%20casting">#screen casting</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/tv">#tv</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#tools-tested">1. Tools tested</a>
+            
+                <ol>
+                    
+                    <li><a href="#google-chrome-%2F-chromium">1.1. Google Chrome / Chromium</a>
+            		</li>
 
+                    <li><a href="#miraclecast">1.2. miraclecast</a>
+            		</li>
 
+                    <li><a href="#gnome-network-displays">1.3. gnome-network-displays</a>
+            		</li>
 
-<p>I tried to cast my screen to my TV (with a built-in Chromecast).</p>
+                    <li><a href="#castnow">1.4. castnow</a>
+            		</li>
+
+                    <li><a href="#go-chromecast">1.5. go-chromecast</a>
+            		</li>
+
+                    <li><a href="#android%3A-miracast-widget">1.6. Android: miracast-widget</a>
+            		</li>
+                </ol>
+            		</li>
+
+                    <li><a href="#difference-between-google-chrome-and-the-other-tools">2. Difference between Google Chrome and the other tools</a>
+            		</li>
+
+                    <li><a href="#chromecast-protocol">3. Chromecast Protocol</a>
+            
+                <ol>
+                    
+                    <li><a href="#avahi">3.1. avahi</a>
+            		</li>
+
+                    <li><a href="#castv2">3.2. CASTV2</a>
+            		</li>
+                </ol>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <p>I tried to cast my screen to my TV (with a built-in Chromecast).</p>
 <h1 id="tools-tested" tabindex="-1">1. Tools tested <a class="header-anchor" href="#tools-tested" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <h2 id="google-chrome-%2F-chromium" tabindex="-1">1.1. Google Chrome / Chromium <a class="header-anchor" href="#google-chrome-%2F-chromium" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h2>
 <p>Best experience by far.
@@ -205,6 +257,8 @@ which emulates a Chromecast device and I was able to connect to it via Chrome.
 </blockquote>
 <p>That was in Jul 2021.</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

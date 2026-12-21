@@ -41,27 +41,27 @@
     </header>
     <div class="content">
       
-<h1>Connect Thunar to Nextcloud</h1>
-<div>
-  <time class="postlist-date" datetime="2020-04-10T16:00:00.000+00:00">Apr 10, 2020</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/nextcloud">#nextcloud</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/thunar">#thunar</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Connect Thunar to Nextcloud</h1>
+    <time class="postlist-date" datetime="2020-04-10T16:00:00.000+00:00">Apr 10, 2020</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/nextcloud">#nextcloud</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/thunar">#thunar</a></li>
+          
+      
+    </ul>
+  </header>
 
-
-
-<p>I was looking for a way to integrate the Nextcloud WebDAV interface into Thunar, a Linux file manager.</p>
+  <article class="post">
+    <p>I was looking for a way to integrate the Nextcloud WebDAV interface into Thunar, a Linux file manager.</p>
 <p>After some time I found you can just paste this link <em>davs://cloud.neonew.de/remote.php/dav/files/&lt;username&gt;</em>
 into the address line. Then I've right clicked -&gt; Store as bookmark.</p>
 <p>However, only the first part of the link was stored: <em>davs://cloud.neonew.de/remote.php/dav</em>. :(</p>
@@ -78,6 +78,8 @@ This is outdated tho, and the file is now located at <em>~/.config/gtk-3.0/bookm
 <p>One thing about the authentication: You should setup a new app password in your user settings (in case you use 2FA you even have to):</p>
 <img src="/blog/2020-04-10-nextcloud-thunar/nextcloud-authentication.png" width="1419" height="857" alt="undefined">
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

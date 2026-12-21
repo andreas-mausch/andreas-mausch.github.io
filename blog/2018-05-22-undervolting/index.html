@@ -41,39 +41,39 @@
     </header>
     <div class="content">
       
-<h1>Undervolting the XPS 15 9550 on Linux (i7-6700HQ)</h1>
-<div>
-  <time class="postlist-date" datetime="2018-05-22T20:00:00.000+00:00">May 22, 2018</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/dell">#dell</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/glances">#glances</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/intel">#intel</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/undervolting">#undervolting</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/xps">#xps</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Undervolting the XPS 15 9550 on Linux (i7-6700HQ)</h1>
+    <time class="postlist-date" datetime="2018-05-22T20:00:00.000+00:00">May 22, 2018</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/dell">#dell</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/glances">#glances</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/intel">#intel</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/undervolting">#undervolting</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/xps">#xps</a></li>
+          
+      
+    </ul>
+  </header>
 
-
-
-<p>Undervolting in notebooks is useful to reduce temperatures, avoid throttling and extend battery life.</p>
+  <article class="post">
+    <p>Undervolting in notebooks is useful to reduce temperatures, avoid throttling and extend battery life.</p>
 <p>I tried to undervolt my notebook already some months ago, and found <a href="https://github.com/mihic/linux-intel-undervolt" class="external-link" target="_blank">mihic/linux-intel-undervolt</a>. However, I didn't get it to work because I didn't know what I was doing and <code class="language-plain">rdmsr 0x150</code> always returned 0 for me, even after <code class="language-plain">sudo modprobe msr</code>.
 I think my mistake was to not execute it on every single core.</p>
 <p>But today, I found this <a href="https://github.com/georgewhewell/undervolt" class="external-link" target="_blank">georgewhewell/undervolt</a>. A small python script which does all the complicated work.
@@ -97,6 +97,8 @@ It's super easy to set up, and also provides an easy way to undervolt. It also c
 <p>All I did was installation (yay and systemctl) and changing the UNDERVOLT section in <code class="language-plain">/etc/lenovo_fix.conf</code> according to the readme.
 I've double-checked via <code class="language-plain">sudo undervolt --read</code> and boom it worked out-of-the-box.</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

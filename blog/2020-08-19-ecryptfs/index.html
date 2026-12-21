@@ -41,27 +41,52 @@
     </header>
     <div class="content">
       
-<h1>Unable to login after uninstalling eCryptFS</h1>
-<div>
-  <time class="postlist-date" datetime="2020-08-19T16:00:00.000+00:00">Aug 19, 2020</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/ecryptfs">#ecryptfs</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/linux">#linux</a></li>
-        
-    
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Unable to login after uninstalling eCryptFS</h1>
+    <time class="postlist-date" datetime="2020-08-19T16:00:00.000+00:00">Aug 19, 2020</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/ecryptfs">#ecryptfs</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/linux">#linux</a></li>
+          
+      
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#the-setup">1. The setup</a>
+            		</li>
 
+                    <li><a href="#uninstall-ecryptfs">2. Uninstall eCryptFS</a>
+            		</li>
 
+                    <li><a href="#the-lock-out">3. The lock-out</a>
+            		</li>
 
-<img src="/blog/2020-08-19-ecryptfs/unable-to-login.jpg" width="720" height="405" alt="undefined">
+                    <li><a href="#alternative-to-ecryptfs">4. Alternative to eCryptFS</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <img src="/blog/2020-08-19-ecryptfs/unable-to-login.jpg" width="720" height="405" alt="undefined">
 <h1 id="the-setup" tabindex="-1">1. The setup <a class="header-anchor" href="#the-setup" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <p>I've used eCryptFS for the several past years to secure the data in my home directory.</p>
 <p>However it comes with a big limitation: Filenames cannot be longer than 144 chars (plus minus).
@@ -95,6 +120,8 @@ It's full disk encryption vs. just your home folder.
 The setup seems to be easier and more user-friendly.
 And also, it doesn't have a limitation on the filename length.</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

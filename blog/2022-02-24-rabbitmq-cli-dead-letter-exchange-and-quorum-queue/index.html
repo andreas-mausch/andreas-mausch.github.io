@@ -41,31 +41,65 @@
     </header>
     <div class="content">
       
-<h1>RabbitMQ CLI, Dead Letter Exchange and Quorum Queue</h1>
-<div>
-  <time class="postlist-date" datetime="2022-02-24T22:00:00.000+00:00">Feb 24, 2022</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/cli">#cli</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/devops">#devops</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/rabbitmq">#rabbitmq</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>RabbitMQ CLI, Dead Letter Exchange and Quorum Queue</h1>
+    <time class="postlist-date" datetime="2022-02-24T22:00:00.000+00:00">Feb 24, 2022</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/cli">#cli</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/devops">#devops</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/rabbitmq">#rabbitmq</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#simple-topic-exchange-with-classic-queue">1. Simple topic exchange with classic queue</a>
+            		</li>
 
+                    <li><a href="#add-a-dead-letter-queue">2. Add a dead letter queue</a>
+            		</li>
 
+                    <li><a href="#use-a-quorum-queue-for-automatic-retries">3. Use a quorum queue for automatic retries</a>
+            		</li>
 
-<p>Today I've taken a closer look at this code snippet in one of our services:</p>
+                    <li><a href="#simplified-consumer">4. Simplified consumer</a>
+            		</li>
+
+                    <li><a href="#possible-values-for-ackmode">5. Possible values for ackmode</a>
+            		</li>
+
+                    <li><a href="#documentation%3F">6. Documentation?</a>
+            		</li>
+
+                    <li><a href="#delay%3F">7. Delay?</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <p>Today I've taken a closer look at this code snippet in one of our services:</p>
 <div class="code-block">
     <button type="button" class="copy-to-clipboard">
       <i class="icon icon-copy"></i>
@@ -236,6 +270,8 @@ Another option I haven't tried is using a dead-letter-queue
 but to me that seems like abusing the dead-letter concept a bit and you end up with a lot of queues and exchanges. Simplicity? Gone.</p>
 <p>It's a shame this feature is not supported out-of-the-box, because I think it's a pretty common use case.</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

@@ -41,35 +41,66 @@
     </header>
     <div class="content">
       
-<h1>Desktop apps with Tauri</h1>
-<div>
-  <time class="postlist-date" datetime="2020-02-20T13:00:00.000+00:00">Feb 20, 2020</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/desktop">#desktop</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/gui">#gui</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/software-development">#software-development</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/tauri">#tauri</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Desktop apps with Tauri</h1>
+    <time class="postlist-date" datetime="2020-02-20T13:00:00.000+00:00">Feb 20, 2020</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/desktop">#desktop</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/gui">#gui</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/software-development">#software-development</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/tauri">#tauri</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#build">1. Build</a>
+            
+                <ol>
+                    
+                    <li><a href="#linux">1.1. Linux</a>
+            		</li>
 
+                    <li><a href="#windows">1.2. Windows</a>
+            		</li>
+                </ol>
+            		</li>
 
+                    <li><a href="#result">2. Result</a>
+            		</li>
 
-<p>I'm always looking for better ways to create desktop applications.
+                    <li><a href="#dockerfile">3. Dockerfile</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <p>I'm always looking for better ways to create desktop applications.
 See <a href="/blog/2017-12-10-kotlin-native/">here</a>.</p>
 <p>Now, the easiest way to compose UIs is HTML and CSS, because it is used everywhere.
 And it would be great if it could be used to create desktop apps, right?</p>
@@ -305,6 +336,8 @@ This should be discouraged.</p>
 </blockquote>
 <p>Their reasoning is pretty...naive at least. They've audited the script <em>once</em>? And now they believe it never changes / cannot be changed afterwards?! ... :(</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

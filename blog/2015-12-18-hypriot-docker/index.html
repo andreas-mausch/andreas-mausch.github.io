@@ -41,31 +41,53 @@
     </header>
     <div class="content">
       
-<h1>Hypriot Docker and remote access</h1>
-<div>
-  <time class="postlist-date" datetime="2015-12-18T19:00:00.000+00:00">Dec 18, 2015</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/docker">#docker</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/hypriot">#hypriot</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/raspberrypi">#raspberrypi</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Hypriot Docker and remote access</h1>
+    <time class="postlist-date" datetime="2015-12-18T19:00:00.000+00:00">Dec 18, 2015</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/docker">#docker</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/hypriot">#hypriot</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/raspberrypi">#raspberrypi</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#make-docker-listen-on-network-interface">1. Make docker listen on network interface</a>
+            
+                <ol>
+                    
+                    <li><a href="#remote-docker-run">1.1. Remote docker run</a>
+            		</li>
+                </ol>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
 
-
-
-<p>Hypriot offers an Raspberry Pi image to run docker.<br>
+  <article class="post">
+    <p>Hypriot offers an Raspberry Pi image to run docker.<br>
 <a href="http://blog.hypriot.com/" class="external-link" target="_blank">http://blog.hypriot.com/</a></p>
 <p>However, by default docker doesn't listen on a network port which would allow to conveniently run docker commands from another host.</p>
 <h1 id="make-docker-listen-on-network-interface" tabindex="-1">1. Make docker listen on network interface <a class="header-anchor" href="#make-docker-listen-on-network-interface" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
@@ -89,6 +111,8 @@
     <pre class="language-bash"><code class="language-bash"><span class="highlight-line"><span class="token assign-left variable">DOCKER_HOST</span><span class="token operator">=</span><span class="token number">192.168</span>.178.37:2375 <span class="token function">docker</span> run <span class="token parameter variable">-it</span> <span class="token parameter variable">--rm</span> ubuntu:14.04 /bin/echo <span class="token string">"Hello world"</span></span></code></pre>
 
     </div>
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

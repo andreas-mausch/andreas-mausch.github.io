@@ -41,39 +41,43 @@
     </header>
     <div class="content">
       
-<h1>ESP-01S programming in Rust</h1>
-<div>
-  <time class="postlist-date" datetime="2024-10-20T14:00:00.000+00:00">Oct 20, 2024</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/arduino">#arduino</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/embedded">#embedded</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/esp8266">#esp8266</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/gcc">#gcc</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/rust">#rust</a></li>
-        
-    
-  </ul>
-</div>
-
-
-  <aside>
-    <nav class="toc">
+<div class="post-layout">
+  <header class="post-header">
+    <h1>ESP-01S programming in Rust</h1>
+    <time class="postlist-date" datetime="2024-10-20T14:00:00.000+00:00">Oct 20, 2024</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/arduino">#arduino</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/embedded">#embedded</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/esp8266">#esp8266</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/gcc">#gcc</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/rust">#rust</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
                 <ol>
                     
                     <li><a href="#tools-and-requirements">1. Tools and requirements</a>
@@ -113,10 +117,12 @@
             		</li>
                 </ol>
             </nav>
-  </aside>
+      </details>
+    </aside>
+  
 
-
-<img src="/blog/2024-10-20-esp01s/esp-01s.jpg" width="1280" height="720" alt="undefined">
+  <article class="post">
+    <img src="/blog/2024-10-20-esp01s/esp-01s.jpg" width="1280" height="720" alt="undefined">
 <p>Today I've spent some hours trying to figure out if I could
 write programs for the ESP-01S SoC with the ESP8266 microcontroller
 using my favorite programming language Rust.</p>
@@ -347,6 +353,8 @@ I prefer to run the compilation without docker on my machine.</p>
 <span class="highlight-line">channel = "esp"</span></code></pre>
 
     </div>
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

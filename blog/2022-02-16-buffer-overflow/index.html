@@ -41,47 +41,87 @@
     </header>
     <div class="content">
       
-<h1>Buffer Overflow</h1>
-<div>
-  <time class="postlist-date" datetime="2022-02-16T16:00:00.000+00:00">Feb 16, 2022</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/buffer">#buffer</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/c">#c</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/edb">#edb</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/esp">#esp</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/overflow">#overflow</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/security">#security</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/stack">#stack</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Buffer Overflow</h1>
+    <time class="postlist-date" datetime="2022-02-16T16:00:00.000+00:00">Feb 16, 2022</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/buffer">#buffer</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/c">#c</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/edb">#edb</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/esp">#esp</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/overflow">#overflow</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/security">#security</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/stack">#stack</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#the-program">1. The program</a>
+            		</li>
 
+                    <li><a href="#compilation">2. Compilation</a>
+            		</li>
 
+                    <li><a href="#running-and-crashing-the-program">3. Running and crashing the program</a>
+            		</li>
 
-<p>I remember I've tried hard when I was younger to create a super easy example of a buffer overflow.
+                    <li><a href="#evan's-debugger">4. Evan's Debugger</a>
+            		</li>
+
+                    <li><a href="#finding-the-right-address">5. Finding the right address</a>
+            		</li>
+
+                    <li><a href="#the-payload">6. The payload</a>
+            		</li>
+
+                    <li><a href="#executing-own-code">7. Executing own code</a>
+            		</li>
+
+                    <li><a href="#creating-the-code-payload">8. Creating the code payload</a>
+            		</li>
+
+                    <li><a href="#security">9. Security</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <p>I remember I've tried hard when I was younger to create a super easy example of a buffer overflow.
 I read about it and understood the mechanism, but never accomplished writing a real program which demonstrates the effect.</p>
 <p>That thought crossed my mind today and I realized I should be able to do it today with a little more experience.</p>
 <p>In addition, I found this wonderful article about it:<br>
@@ -347,6 +387,8 @@ In our example, we explicitly marked the stack as executable via <code class="la
 <span class="highlight-line"><span class="token output">Partial RELRO   No canary found   NX disabled   No PIE          No RPATH   No RUNPATH   50) Symbols	  No	0		1		./buffer-overflow</span></span></code></pre>
 
     </div>
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

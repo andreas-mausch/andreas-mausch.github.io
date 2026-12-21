@@ -41,39 +41,39 @@
     </header>
     <div class="content">
       
-<h1>Protractor: Geolocation in Google Chrome</h1>
-<div>
-  <time class="postlist-date" datetime="2015-12-14T05:00:00.000+00:00">Dec 14, 2015</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/geolocation">#geolocation</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/ionic">#ionic</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/protractor">#protractor</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/selenium">#selenium</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/testing">#testing</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Protractor: Geolocation in Google Chrome</h1>
+    <time class="postlist-date" datetime="2015-12-14T05:00:00.000+00:00">Dec 14, 2015</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/geolocation">#geolocation</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/ionic">#ionic</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/protractor">#protractor</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/selenium">#selenium</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/testing">#testing</a></li>
+          
+      
+    </ul>
+  </header>
 
-
-
-<p>I am currently developing a hybrid app using Ionic.
+  <article class="post">
+    <p>I am currently developing a hybrid app using Ionic.
 <a href="http://ionicframework.com" class="external-link" target="_blank">http://ionicframework.com</a><br>
 For end-to-end tests, they recommend Protractor. <a href="http://www.protractortest.org" class="external-link" target="_blank">http://www.protractortest.org</a><br>
 Furthermore, I use a <a href="https://github.com/SeleniumHQ/docker-selenium" class="external-link" target="_blank">Selenium docker container</a>.</p>
@@ -101,6 +101,8 @@ Happy testing!</p>
 <p>Ok, the reason why the mocked version of stackoverflow.com (see above) didn't work for me was the timing. My app immediately tries to get the location, right after page load. The execution of browser.executeScript() just takes too long to have any effect, the geolocation has already been processed. After inserting a manual setTimeout(..., 1000) it worked. BUT: I do not want to have any artificial delay just to get my tests right. Ummm...have to think about that...</p>
 <p>At some point there will be a locate-me-now-button, so I will probably make my tests click that button after executeScript(fakeGps). It is not exactly what happens at user's end, but I think it will be good enough for the test. :|</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

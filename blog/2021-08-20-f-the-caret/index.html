@@ -41,31 +41,74 @@
     </header>
     <div class="content">
       
-<h1>F the caret</h1>
-<div>
-  <time class="postlist-date" datetime="2021-08-20T19:00:00.000+00:00">Aug 20, 2021</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/dependencies">#dependencies</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/npm">#npm</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/reproducible%20build">#reproducible build</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>F the caret</h1>
+    <time class="postlist-date" datetime="2021-08-20T19:00:00.000+00:00">Aug 20, 2021</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/dependencies">#dependencies</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/npm">#npm</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/reproducible%20build">#reproducible build</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#npm-and-the-caret-(%5E)">1. npm and the caret (^)</a>
+            		</li>
 
+                    <li><a href="#example-of-the-consequences-having-a-non-reproducible-build">2. Example of the consequences having a non-reproducible build</a>
+            		</li>
 
+                    <li><a href="#npm-shrinkwrap-as-a-solution%3F">3. npm shrinkwrap as a solution?</a>
+            		</li>
 
-<p>Why I prefer fixed versions for dependencies and a reproducible build.</p>
+                    <li><a href="#how-other-build-tools-handle-this">4. How other build tools handle this</a>
+            
+                <ol>
+                    
+                    <li><a href="#maven">4.1. Maven</a>
+            		</li>
+
+                    <li><a href="#gradle">4.2. Gradle</a>
+            		</li>
+                </ol>
+            		</li>
+
+                    <li><a href="#now-what%3F">5. Now what?</a>
+            		</li>
+
+                    <li><a href="#update%3A-magento-2.4.1--%3E-2.4.2">6. Update: Magento 2.4.1 -> 2.4.2</a>
+            		</li>
+
+                    <li><a href="#update%3A-vue2-daterange-picker-0.6.3--%3E-0.6.8">7. Update: vue2-daterange-picker 0.6.3 -> 0.6.8</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <p>Why I prefer fixed versions for dependencies and a reproducible build.</p>
 <h1 id="npm-and-the-caret-(%5E)" tabindex="-1">1. npm and the caret (^) <a class="header-anchor" href="#npm-and-the-caret-(%5E)" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <p>Most likely you have seen or maybe use yourself the caret in front of
 your dependency version, for example <code class="language-plain">^1.4.2</code>.</p>
@@ -1286,6 +1329,8 @@ while your whole team might be <strong>blocked</strong> in the CI. :(</p>
 <p>Another example: The daterange picker in an application was unintentionally updated.
 I haven't checked the exact details, but some css changes broke the layout in the browser.</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

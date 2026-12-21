@@ -41,27 +41,67 @@
     </header>
     <div class="content">
       
-<h1>LUKS container encryption</h1>
-<div>
-  <time class="postlist-date" datetime="2025-01-17T18:00:00.000+00:00">Jan 17, 2025</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/encryption">#encryption</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/security">#security</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>LUKS container encryption</h1>
+    <time class="postlist-date" datetime="2025-01-17T18:00:00.000+00:00">Jan 17, 2025</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/encryption">#encryption</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/security">#security</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#first-approach%3A-using-a-key-file">1. First approach: Using a key file</a>
+            
+                <ol>
+                    
+                    <li><a href="#create-the-key-file">1.1. Create the key file</a>
+            		</li>
 
+                    <li><a href="#create-the-encrypted-file-container">1.2. Create the encrypted file container</a>
+            		</li>
 
+                    <li><a href="#common-usage">1.3. Common usage</a>
+            		</li>
+                </ol>
+            		</li>
 
-<p>While looking for a good way to encrypt my private data,
+                    <li><a href="#second-(and-preferred)-approach%3A-using-a-detached-header">2. Second (and preferred) approach: Using a detached header</a>
+            		</li>
+
+                    <li><a href="#provide-a-volume-master-key%3F">3. Provide a volume master key?</a>
+            		</li>
+
+                    <li><a href="#mount-via-fstab%3F">4. Mount via fstab?</a>
+            		</li>
+
+                    <li><a href="#links">5. Links</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <p>While looking for a good way to encrypt my private data,
 I've tested several options:</p>
 <ul>
 <li>GnuPG: Still my favorite for single files,
@@ -211,6 +251,8 @@ But then we would need to call a command in cryptsetup, rather than passing a fi
 <li><a href="https://cryptsetup-team.pages.debian.net/cryptsetup/README.gnupg-sc.html" class="external-link" target="_blank">https://cryptsetup-team.pages.debian.net/cryptsetup/README.gnupg-sc.html</a></li>
 </ul>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

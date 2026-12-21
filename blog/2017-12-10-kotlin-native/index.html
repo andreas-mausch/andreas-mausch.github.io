@@ -41,31 +41,71 @@
     </header>
     <div class="content">
       
-<h1>Kotlin Native</h1>
-<div>
-  <time class="postlist-date" datetime="2017-12-10T18:00:00.000+00:00">Dec 10, 2017</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/desktop">#desktop</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/kotlin">#kotlin</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/native">#native</a></li>
-        
-    
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Kotlin Native</h1>
+    <time class="postlist-date" datetime="2017-12-10T18:00:00.000+00:00">Dec 10, 2017</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/desktop">#desktop</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/kotlin">#kotlin</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/native">#native</a></li>
+          
+      
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#double-click-%26-run">1. Double-click & run</a>
+            
+                <ol>
+                    
+                    <li><a href="#c%2B%2B%3A-downsides">1.1. C++: Downsides</a>
+            		</li>
 
+                    <li><a href="#alternatives%3F">1.2. Alternatives?</a>
+            		</li>
+                </ol>
+            		</li>
 
+                    <li><a href="#kotlin-native">2. Kotlin Native</a>
+            
+                <ol>
+                    
+                    <li><a href="#how-about-the...runtime%3F">2.1. How about the...runtime?</a>
+            		</li>
 
-<h1 id="double-click-%26-run" tabindex="-1">1. Double-click &amp; run <a class="header-anchor" href="#double-click-%26-run" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
+                    <li><a href="#hello-world-project">2.2. Hello World project</a>
+            		</li>
+                </ol>
+            		</li>
+
+                    <li><a href="#conclusion">3. Conclusion</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <h1 id="double-click-%26-run" tabindex="-1">1. Double-click &amp; run <a class="header-anchor" href="#double-click-%26-run" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <p>I like to develop small native desktop apps like <a href="https://andreas-mausch.de/whatsapp-viewer/" class="external-link" target="_blank">WhatsApp Viewer</a> or <a href="https://github.com/andreas-mausch/csgo-demohighlights" class="external-link" target="_blank">CS:GO Demoviewer</a>.</p>
 <p>However, whenever I want to create an application like this, I struggle to decide on the technology to use.
 Most of the time I (still) end up using C++, because I know it is able to produce a binary which runs on
@@ -147,6 +187,8 @@ I want to dig deep into how it works and debug resulting assembly in OllyDbg to 
 <p>I have a very good feeling about Kotlin Native in that regard.<br>
 It looks soo promising and I'm excited to try it on a real project.</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

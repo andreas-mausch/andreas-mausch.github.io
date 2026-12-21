@@ -41,35 +41,39 @@
     </header>
     <div class="content">
       
-<h1>NAS</h1>
-<div>
-  <time class="postlist-date" datetime="2024-06-15T12:30:00.000+00:00">Jun 15, 2024</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/mini%20pc">#mini pc</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/server">#server</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/sftp">#sftp</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/sshfs">#sshfs</a></li>
-        
-    
-  </ul>
-</div>
-
-
-  <aside>
-    <nav class="toc">
+<div class="post-layout">
+  <header class="post-header">
+    <h1>NAS</h1>
+    <time class="postlist-date" datetime="2024-06-15T12:30:00.000+00:00">Jun 15, 2024</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/mini%20pc">#mini pc</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/server">#server</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/sftp">#sftp</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/sshfs">#sshfs</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
                 <ol>
                     
                     <li><a href="#my-requirements">1. My requirements</a>
@@ -142,10 +146,12 @@
             		</li>
                 </ol>
             </nav>
-  </aside>
+      </details>
+    </aside>
+  
 
-
-<p>I don't like cloud providers very much for hosting my data, for privacy reasons.</p>
+  <article class="post">
+    <p>I don't like cloud providers very much for hosting my data, for privacy reasons.</p>
 <p>I do have <a href="https://koofr.eu/" class="external-link" target="_blank">koofr</a> and use it's WebDAV interface
 in combination with <a href="https://rclone.org/" class="external-link" target="_blank">rclone</a> to encrypt everything.
 That works well. I still hesitate to upload some private data there.</p>
@@ -385,6 +391,8 @@ because otherwise unattended restarts can be a problem (they'd require a passwor
 to access my files without plugging any cable and also be safe that a disk failure
 would still cost money, but wouldn't lose me any data.</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

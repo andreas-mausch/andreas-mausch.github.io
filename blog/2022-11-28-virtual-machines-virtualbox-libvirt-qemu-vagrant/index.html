@@ -41,63 +41,67 @@
     </header>
     <div class="content">
       
-<h1>Virtual machines: VirtualBox vs. libvirt, QEMU on M1, vagrant</h1>
-<div>
-  <time class="postlist-date" datetime="2022-11-28T19:00:00.000+00:00">Nov 28, 2022</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/apple%20silicon">#apple silicon</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/arm">#arm</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/cross-compilation">#cross-compilation</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/libvirt">#libvirt</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/m1">#m1</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/qcow2">#qcow2</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/qemu">#qemu</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/vagrant">#vagrant</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/virtual%20machines">#virtual machines</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/virtualbox">#virtualbox</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/vms">#vms</a></li>
-        
-    
-  </ul>
-</div>
-
-
-  <aside>
-    <nav class="toc">
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Virtual machines: VirtualBox vs. libvirt, QEMU on M1, vagrant</h1>
+    <time class="postlist-date" datetime="2022-11-28T19:00:00.000+00:00">Nov 28, 2022</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/apple%20silicon">#apple silicon</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/arm">#arm</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/cross-compilation">#cross-compilation</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/libvirt">#libvirt</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/m1">#m1</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/qcow2">#qcow2</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/qemu">#qemu</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/vagrant">#vagrant</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/virtual%20machines">#virtual machines</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/virtualbox">#virtualbox</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/vms">#vms</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
                 <ol>
                     
                     <li><a href="#what-i-use-virtualization-for">1. What I use virtualization for</a>
@@ -188,10 +192,12 @@
             		</li>
                 </ol>
             </nav>
-  </aside>
+      </details>
+    </aside>
+  
 
-
-<p>I've used various virtualization technologies in the past and have now switched to
+  <article class="post">
+    <p>I've used various virtualization technologies in the past and have now switched to
 <a href="https://libvirt.org/" class="external-link" target="_blank">libvirt</a> as my main tool and would like to explain why.</p>
 <h1 id="what-i-use-virtualization-for" tabindex="-1">1. What I use virtualization for <a class="header-anchor" href="#what-i-use-virtualization-for" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <p>I use virtual machines..</p>
@@ -804,6 +810,8 @@ and I will experiment more with it in the next months.</p>
 <li>👎 Not much activity in an offical repo <a href="https://gitlab.com/libvirt/libvirt-ruby" class="external-link" target="_blank">libvirt-ruby</a></li>
 </ul>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

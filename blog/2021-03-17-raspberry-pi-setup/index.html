@@ -41,39 +41,43 @@
     </header>
     <div class="content">
       
-<h1>Raspberry Pi Headless Setup</h1>
-<div>
-  <time class="postlist-date" datetime="2021-03-17T18:00:00.000+00:00">Mar 17, 2021</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/headless">#headless</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/raspberrypi">#raspberrypi</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/single%20board%20computer">#single board computer</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/ssh">#ssh</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/wifi">#wifi</a></li>
-        
-    
-  </ul>
-</div>
-
-
-  <aside>
-    <nav class="toc">
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Raspberry Pi Headless Setup</h1>
+    <time class="postlist-date" datetime="2021-03-17T18:00:00.000+00:00">Mar 17, 2021</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/headless">#headless</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/raspberrypi">#raspberrypi</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/single%20board%20computer">#single board computer</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/ssh">#ssh</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/wifi">#wifi</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
                 <ol>
                     
                     <li><a href="#headless-setup">1. Headless setup</a>
@@ -134,10 +138,12 @@
             		</li>
                 </ol>
             </nav>
-  </aside>
+      </details>
+    </aside>
+  
 
-
-<h1 id="headless-setup" tabindex="-1">1. Headless setup <a class="header-anchor" href="#headless-setup" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
+  <article class="post">
+    <h1 id="headless-setup" tabindex="-1">1. Headless setup <a class="header-anchor" href="#headless-setup" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <p><strong>This guide is outdated and Raspbian 12 Bookworm setups won't work.</strong>
 I will write a new guide soon.</p>
 <p>The <em>Backup</em> and <em>QEMU</em> sections below should still work (I hope).</p>
@@ -277,6 +283,8 @@ instead of the <code class="language-plain">-hda</code> option.</p>
     <pre class="language-bash"><code class="language-bash"><span class="highlight-line">qemu-img <span class="token function">dd</span> <span class="token parameter variable">-f</span> qcow2 <span class="token parameter variable">-O</span> raw <span class="token assign-left variable">bs</span><span class="token operator">=</span>4M <span class="token assign-left variable">if</span><span class="token operator">=</span>raspberrypi.qcow2 <span class="token assign-left variable">of</span><span class="token operator">=</span>back-to.raw.img</span></code></pre>
 
     </div>
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

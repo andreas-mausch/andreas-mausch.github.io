@@ -41,31 +41,56 @@
     </header>
     <div class="content">
       
-<h1>Record Screencasts on Linux</h1>
-<div>
-  <time class="postlist-date" datetime="2016-11-12T17:00:00.000+00:00">Nov 12, 2016</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/ffmpeg">#ffmpeg</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/recording">#recording</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/screencast">#screencast</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Record Screencasts on Linux</h1>
+    <time class="postlist-date" datetime="2016-11-12T17:00:00.000+00:00">Nov 12, 2016</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/ffmpeg">#ffmpeg</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/recording">#recording</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/screencast">#screencast</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#useful-ffmpeg-commands-for-recording-your-screen">1. Useful FFMPEG commands for recording your screen</a>
+            		</li>
 
+                    <li><a href="#description">2. Description</a>
+            		</li>
 
+                    <li><a href="#fixing-the-colors">3. Fixing the colors</a>
+            		</li>
 
-<h1 id="useful-ffmpeg-commands-for-recording-your-screen" tabindex="-1">1. Useful FFMPEG commands for recording your screen <a class="header-anchor" href="#useful-ffmpeg-commands-for-recording-your-screen" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
+                    <li><a href="#fixing-the-audio">4. Fixing the audio</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <h1 id="useful-ffmpeg-commands-for-recording-your-screen" tabindex="-1">1. Useful FFMPEG commands for recording your screen <a class="header-anchor" href="#useful-ffmpeg-commands-for-recording-your-screen" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <div class="code-block">
     <button type="button" class="copy-to-clipboard">
       <i class="icon icon-copy"></i>
@@ -125,6 +150,8 @@
     <pre class="language-bash"><code class="language-bash"><span class="highlight-line">pactl set-source-volume <span class="token string">"alsa_output.pci-0000_00_1f.3.analog-stereo.monitor"</span> <span class="token number">100</span>%</span></code></pre>
 
     </div>
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

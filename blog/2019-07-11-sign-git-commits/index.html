@@ -41,43 +41,65 @@
     </header>
     <div class="content">
       
-<h1>Sign Git commits</h1>
-<div>
-  <time class="postlist-date" datetime="2019-07-12T14:00:00.000+00:00">Jul 12, 2019</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/certificates">#certificates</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/git">#git</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/gpg">#gpg</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/openpgp">#openpgp</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/security">#security</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/signing">#signing</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Sign Git commits</h1>
+    <time class="postlist-date" datetime="2019-07-12T14:00:00.000+00:00">Jul 12, 2019</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/certificates">#certificates</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/git">#git</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/gpg">#gpg</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/openpgp">#openpgp</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/security">#security</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/signing">#signing</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#find-signingkey">1. Find signingkey</a>
+            		</li>
 
+                    <li><a href="#configure-git-user.signingkey">2. Configure git user.signingkey</a>
+            		</li>
 
+                    <li><a href="#sign-commits">3. Sign commits</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
 
-<h1 id="find-signingkey" tabindex="-1">1. Find signingkey <a class="header-anchor" href="#find-signingkey" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
+  <article class="post">
+    <h1 id="find-signingkey" tabindex="-1">1. Find signingkey <a class="header-anchor" href="#find-signingkey" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <p>Assuming you already have a GPG key:</p>
 <div class="code-block">
     <button type="button" class="copy-to-clipboard">
@@ -116,6 +138,8 @@
     <pre class="language-bash"><code class="language-bash"><span class="highlight-line"><span class="token function">git</span> config commit.gpgsign <span class="token boolean">true</span></span></code></pre>
 
     </div>
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

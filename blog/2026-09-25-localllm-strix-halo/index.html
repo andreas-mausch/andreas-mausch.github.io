@@ -41,35 +41,81 @@
     </header>
     <div class="content">
       
-<h1>LocalLLM: Running Qwen3.8-Flash-Next on Strix Halo (Asus ProArt PX13)</h1>
-<div>
-  <time class="postlist-date" datetime="2026-09-25T20:00:00.000+00:00">Sep 25, 2026</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/ai">#ai</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/gufo">#gufo</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/llama.cpp">#llama.cpp</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/Strix%20Halo">#Strix Halo</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>LocalLLM: Running Qwen3.8-Flash-Next on Strix Halo (Asus ProArt PX13)</h1>
+    <time class="postlist-date" datetime="2026-09-25T20:00:00.000+00:00">Sep 25, 2026</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/ai">#ai</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/gufo">#gufo</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/llama.cpp">#llama.cpp</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/Strix%20Halo">#Strix Halo</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#tl%3Bdr">1. tl;dr</a>
+            		</li>
 
+                    <li><a href="#why-strix-halo">2. Why Strix Halo</a>
+            		</li>
 
+                    <li><a href="#the-model%3A-qwen3.8-flash-next-125b-a6b">3. The model: Qwen3.8-Flash-Next-125B-A6B</a>
+            		</li>
 
-<h1 id="tl%3Bdr" tabindex="-1">1. tl;dr <a class="header-anchor" href="#tl%3Bdr" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
+                    <li><a href="#serving-with-gufo-in-docker">4. Serving with gufo in Docker</a>
+            		</li>
+
+                    <li><a href="#experience-in-opencode">5. Experience in opencode</a>
+            		</li>
+
+                    <li><a href="#not-perfect-yet%3A-amdgpu-crashes">6. Not perfect yet: amdgpu crashes</a>
+            		</li>
+
+                    <li><a href="#power-profiles-matter">7. Power profiles matter</a>
+            		</li>
+
+                    <li><a href="#not-only-for-ai%3A-a-do-it-yourself-steam-machine">8. Not only for AI: a do-it-yourself Steam Machine</a>
+            		</li>
+
+                    <li><a href="#outlook%3A-audio%2C-image%2C-and-video">9. Outlook: audio, image, and video</a>
+            		</li>
+
+                    <li><a href="#comparison-to-the-cloud">10. Comparison to the cloud</a>
+            		</li>
+
+                    <li><a href="#final-command">11. Final command</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <h1 id="tl%3Bdr" tabindex="-1">1. tl;dr <a class="header-anchor" href="#tl%3Bdr" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <p>See the final command at the end.</p>
 <table>
 <thead>
@@ -351,6 +397,8 @@ Now it is just a preference.</p>
 <span class="highlight-line">  <span class="token parameter variable">--port</span> <span class="token number">8080</span></span></code></pre>
 
     </div>
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

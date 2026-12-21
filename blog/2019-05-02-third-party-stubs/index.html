@@ -41,51 +41,79 @@
     </header>
     <div class="content">
       
-<h1>Stubbing third party services</h1>
-<div>
-  <time class="postlist-date" datetime="2019-05-02T15:00:00.000+00:00">May 2, 2019</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/kscript">#kscript</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/ktor">#ktor</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/mock-server">#mock-server</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/mocking">#mocking</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/smoke">#smoke</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/software-development">#software-development</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/stubbing">#stubbing</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/testing">#testing</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>Stubbing third party services</h1>
+    <time class="postlist-date" datetime="2019-05-02T15:00:00.000+00:00">May 2, 2019</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/kscript">#kscript</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/ktor">#ktor</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/mock-server">#mock-server</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/mocking">#mocking</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/smoke">#smoke</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/software-development">#software-development</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/stubbing">#stubbing</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/testing">#testing</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#the-external-service">1. The external service</a>
+            		</li>
 
+                    <li><a href="#the-problem">2. The problem</a>
+            		</li>
 
+                    <li><a href="#a-better-approach">3. A better approach</a>
+            		</li>
 
-<p>When you connect third party web services to your application,
+                    <li><a href="#example-stub-using-kscript-and-ktor">4. Example stub using kscript and ktor</a>
+            		</li>
+
+                    <li><a href="#alternatives-using-mock-servers">5. Alternatives using mock servers</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <p>When you connect third party web services to your application,
 you'd like to have a convenient way to work with them during development.</p>
 <h1 id="the-external-service" tabindex="-1">1. The external service <a class="header-anchor" href="#the-external-service" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <p>Let's assume our application calls a REST API to validate user addresses.</p>
@@ -234,6 +262,8 @@ In many cases, it is easier and faster to use static data.</p>
 <p>My favorite mock server is: <a href="https://github.com/sinedied/smoke" class="external-link" target="_blank">https://github.com/sinedied/smoke</a></p>
 <p>For Java, I've used this in the past: <a href="https://www.mock-server.com" class="external-link" target="_blank">https://www.mock-server.com</a></p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

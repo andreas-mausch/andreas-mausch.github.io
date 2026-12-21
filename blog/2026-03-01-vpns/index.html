@@ -41,31 +41,65 @@
     </header>
     <div class="content">
       
-<h1>VPNs on OpenWrt: WireGuard vs. IKEv2/IPSec vs. OpenVPN TAP mode</h1>
-<div>
-  <time class="postlist-date" datetime="2026-03-01T13:00:00.000+00:00">Mar 1, 2026</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/network">#network</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/openwrt">#openwrt</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/vpn">#vpn</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>VPNs on OpenWrt: WireGuard vs. IKEv2/IPSec vs. OpenVPN TAP mode</h1>
+    <time class="postlist-date" datetime="2026-03-01T13:00:00.000+00:00">Mar 1, 2026</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/network">#network</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/openwrt">#openwrt</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/vpn">#vpn</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#goals">1. Goals</a>
+            		</li>
 
+                    <li><a href="#why-three-different-vpn-protocols%3F">2. Why three different VPN protocols?</a>
+            		</li>
 
+                    <li><a href="#when-do-you-need-a-layer-2-network%3F">3. When do you need a Layer 2 network?</a>
+            		</li>
 
-<h1 id="goals" tabindex="-1">1. Goals <a class="header-anchor" href="#goals" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
+                    <li><a href="#feature-matrix">4. Feature matrix</a>
+            		</li>
+
+                    <li><a href="#issues-of-openvpn-in-tap-mode">5. Issues of OpenVPN in TAP mode</a>
+            		</li>
+
+                    <li><a href="#blocked-connections">6. Blocked connections</a>
+            		</li>
+
+                    <li><a href="#verdict">7. Verdict</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <h1 id="goals" tabindex="-1">1. Goals <a class="header-anchor" href="#goals" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <p>My goal is to be able to connect to my
 home network from anywhere in the world
 and access everything on it the same way as I
@@ -186,6 +220,8 @@ like a local WiFi connection would.</p>
 <strong>OpenVPN in TAP mode</strong> when I want to use my WiFi's DHCP, DNS, NTP or
 when I want to send broadcasts on Layer 2, for example for avahi.</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

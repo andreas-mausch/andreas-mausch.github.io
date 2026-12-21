@@ -41,39 +41,64 @@
     </header>
     <div class="content">
       
-<h1>RabbitMQ: Automatic retries with increasing delay</h1>
-<div>
-  <time class="postlist-date" datetime="2024-08-29T17:30:00.000+00:00">Aug 29, 2024</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/delay">#delay</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/devops">#devops</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/message-queue">#message-queue</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/rabbitmq">#rabbitmq</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/retries">#retries</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>RabbitMQ: Automatic retries with increasing delay</h1>
+    <time class="postlist-date" datetime="2024-08-29T17:30:00.000+00:00">Aug 29, 2024</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/delay">#delay</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/devops">#devops</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/message-queue">#message-queue</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/rabbitmq">#rabbitmq</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/retries">#retries</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#breakdown">1. Breakdown</a>
+            		</li>
 
+                    <li><a href="#why-do-we-need-a-delay-exchange%3F">2. Why do we need a delay exchange?</a>
+            		</li>
 
+                    <li><a href="#error-handling">3. Error handling</a>
+            		</li>
 
-<p>I have finally implemented a solution to automatic retries for
+                    <li><a href="#rabbitmq-delay-plugin">4. RabbitMQ Delay Plugin</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <p>I have finally implemented a solution to automatic retries for
 a RabbitMQ message queue.
 I have pointed out the problem of retrying failed messages with a delay in a
 <a href="/blog/2022-02-24-rabbitmq-cli-dead-letter-exchange-and-quorum-queue/">previous post</a>.</p>
@@ -131,6 +156,8 @@ the <a href="https://github.com/rabbitmq/rabbitmq-delayed-message-exchange/" cla
 <p>I use <code class="language-plain">heidiks/rabbitmq-delayed-message-exchange:3.13.3-management</code> for now, but we'll
 see how well this is maintained over time.</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

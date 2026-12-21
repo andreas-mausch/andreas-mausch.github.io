@@ -41,31 +41,68 @@
     </header>
     <div class="content">
       
-<h1>makemkv: Backup Blu-ray discs</h1>
-<div>
-  <time class="postlist-date" datetime="2022-03-14T18:00:00.000+00:00">Mar 14, 2022</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/blu-ray">#blu-ray</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/firmware%20flashing">#firmware flashing</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/video">#video</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>makemkv: Backup Blu-ray discs</h1>
+    <time class="postlist-date" datetime="2022-03-14T18:00:00.000+00:00">Mar 14, 2022</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/blu-ray">#blu-ray</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/firmware%20flashing">#firmware flashing</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/video">#video</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#installation">1. Installation</a>
+            		</li>
 
+                    <li><a href="#disable-auto-update%2C-settings.conf">2. Disable Auto-Update, settings.conf</a>
+            		</li>
 
+                    <li><a href="#my-drive">3. My drive</a>
+            		</li>
 
-<p>I still like to use Blu-ray discs to watch movies.</p>
+                    <li><a href="#rip-the-disc">4. Rip the disc</a>
+            		</li>
+
+                    <li><a href="#corrupt-or-invalid-at-offset">5. Corrupt or invalid at offset</a>
+            		</li>
+
+                    <li><a href="#flashing-a-new-firmware">6. Flashing a new firmware</a>
+            		</li>
+
+                    <li><a href="#docker%2C-virtualbox">7. Docker, VirtualBox</a>
+            		</li>
+
+                    <li><a href="#windows...and-success!">8. Windows...and success!</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <p>I still like to use Blu-ray discs to watch movies.</p>
 <p>Sometimes I want to watch them over the network though, and therefore I need to rip them from disc to put them on a hard-drive.</p>
 <p>I stumbled across <a href="https://www.makemkv.com/" class="external-link" target="_blank">makemkv</a> and a Docker image <a href="https://github.com/jlesage/docker-makemkv" class="external-link" target="_blank">on github</a>.</p>
 <p>Since I prefer CLI usage over GUI, I also looked up <a href="https://github.com/lasley/docker-makemkvcon" class="external-link" target="_blank">this Docker image</a>,
@@ -170,6 +207,8 @@ without virtualization.</p>
 <p>I'm not sure what the problem was. :( I could only guess.
 But I'm happy it works now.</p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 

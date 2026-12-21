@@ -41,39 +41,94 @@
     </header>
     <div class="content">
       
-<h1>RabbitMQ: Message persistence and Metrics</h1>
-<div>
-  <time class="postlist-date" datetime="2021-05-17T17:00:00.000+00:00">May 17, 2021</time>
-  <ul class="tags">
-    
-        
-          <li><a href="/blog/tags/cli">#cli</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/devops">#devops</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/message-queue">#message-queue</a></li>
-        
-    
-        
-          <li><a href="/blog/tags/metrics">#metrics</a></li>
-        
-    
-        
-    
-        
-          <li><a href="/blog/tags/rabbitmq">#rabbitmq</a></li>
-        
-    
-  </ul>
-</div>
+<div class="post-layout">
+  <header class="post-header">
+    <h1>RabbitMQ: Message persistence and Metrics</h1>
+    <time class="postlist-date" datetime="2021-05-17T17:00:00.000+00:00">May 17, 2021</time>
+    <ul class="tags">
+      
+          
+            <li><a href="/blog/tags/cli">#cli</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/devops">#devops</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/message-queue">#message-queue</a></li>
+          
+      
+          
+            <li><a href="/blog/tags/metrics">#metrics</a></li>
+          
+      
+          
+      
+          
+            <li><a href="/blog/tags/rabbitmq">#rabbitmq</a></li>
+          
+      
+    </ul>
+  </header>
+    <aside class="post-toc">
+      <details id="toc-sheet" open>
+        <div class="post-toc-backdrop" aria-hidden="true"></div>
+        <summary class="post-toc-bar">
+          <span class="post-toc-current">On this page</span>
+        </summary>
+        <nav class="toc">
+                <ol>
+                    
+                    <li><a href="#persistence">1. Persistence</a>
+            
+                <ol>
+                    
+                    <li><a href="#queue-and-exchange-durability">1.1. Queue and Exchange durability</a>
+            
+                <ol>
+                    
+                    <li><a href="#java-client">1.1.1. Java Client</a>
+            		</li>
 
+                    <li><a href="#micronaut">1.1.2. Micronaut</a>
+            		</li>
 
+                    <li><a href="#cli">1.1.3. CLI</a>
+            		</li>
+                </ol>
+            		</li>
 
-<h1 id="persistence" tabindex="-1">1. Persistence <a class="header-anchor" href="#persistence" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
+                    <li><a href="#message-durability">1.2. Message durability</a>
+            
+                <ol>
+                    
+                    <li><a href="#java-client-1">1.2.1. Java Client</a>
+            		</li>
+
+                    <li><a href="#micronaut-1">1.2.2. Micronaut</a>
+            		</li>
+
+                    <li><a href="#cli-1">1.2.3. CLI</a>
+            		</li>
+                </ol>
+            		</li>
+
+                    <li><a href="#set-a-fixed-hostname-for-rabbitmq-container">1.3. Set a fixed hostname for RabbitMQ container</a>
+            		</li>
+                </ol>
+            		</li>
+
+                    <li><a href="#metrics">2. Metrics</a>
+            		</li>
+                </ol>
+            </nav>
+      </details>
+    </aside>
+  
+
+  <article class="post">
+    <h1 id="persistence" tabindex="-1">1. Persistence <a class="header-anchor" href="#persistence" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <p>We've noticed our RabbitMQ lost messages when the container had to be restarted.</p>
 <p>Three things to consider to not lose stuff on a restart:</p>
 <ul>
@@ -203,6 +258,8 @@ There, you can set another annotation <code class="language-plain">@RabbitProper
     </div><p>Note that the <a href="https://github.com/rabbitmq/rabbitmq-server/blob/cb4e293cc7b8524cced8c7f84ba11023c61c84b5/deps/rabbitmq_prometheus/docker/docker-compose-overview.yml" class="external-link" target="_blank">official examples</a>
 use a different docker image: <em>pivotalrabbitmq/rabbitmq-prometheus</em></p>
 
+  </article>
+</div>
 
 <script async src="/scripts/index.js"></script>
 
