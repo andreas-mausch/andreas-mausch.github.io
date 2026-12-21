@@ -17,7 +17,7 @@ import { relativeFileFilter, carousel, relativeFile, imageShortcode, imageUrl, c
 import iconFont from "./eleventy/icon-font.js"
 import linkPost from "./eleventy/link-post.js"
 import markdownIt from "./eleventy/markdown.js"
-import postThumbnail from "./eleventy/post-thumbnail.js"
+import postCard from "./eleventy/post-card.js"
 import qrCode from "./eleventy/qr-code.js"
 import typescriptPlugin from "./eleventy/typescript-esbuild.js"
 import asciinema from "./eleventy/asciinema.js"
@@ -95,7 +95,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addLiquidShortcode("video", videoShortcode)
   eleventyConfig.addLiquidTag("link-post", linkPost)
 
-  eleventyConfig.addNunjucksAsyncShortcode("postThumbnail", postThumbnail)
+  eleventyConfig.addNunjucksAsyncShortcode("postCard", postCard)
 
   eleventyConfig.setQuietMode(true)
 

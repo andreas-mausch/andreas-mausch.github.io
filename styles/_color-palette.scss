@@ -16,3 +16,6 @@ $link-color-dark: color.scale($link-color-light, $lightness: 50%);
 
 $border-color-light: color.scale($background-color-light, $lightness: -30%);
 $border-color-dark: color.scale($background-color-dark, $lightness: 30%);
+
+$card-bg-dark: color.change(#fff, $alpha: 0.045);
+$card-bg-light: color.change(#000, $alpha: 0.035);

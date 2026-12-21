@@ -48,25 +48,10 @@ layout: page
     <h2>Latest writing</h2>
     <a class="home-all-link" href="/blog/">All posts</a>
   </div>
-  <ol class="home-latest-list">
+  <ol class="post-card-list">
     {%- for post in collections.posts | reverse -%}
       {%- if loop.index <= 4 -%}
-        <li class="home-latest-item">
-          <div class="home-latest-thumbnail">{% postThumbnail post %}</div>
-          <div class="home-latest-content">
-            <time class="home-latest-date" datetime="{{ post.date | isoDateTime }}">{{ post.date | date }}</time>
-            <a class="home-latest-title" href="{{ post.url | url }}">{{ post.data.title }}</a>
-            {% if post.data.tags and post.data.tags.length %}
-              <ul class="home-latest-tags">
-                {% for tag in post.data.tags %}
-                  {% if tag != "post" %}
-                    <li><a href="/blog/tags/{{ tag | slug }}/">{{ tag }}</a></li>
-                  {% endif %}
-                {% endfor %}
-              </ul>
-            {% endif %}
-          </div>
-        </li>
+        {% postCard post %}
       {%- endif -%}
     {%- endfor -%}
   </ol>
