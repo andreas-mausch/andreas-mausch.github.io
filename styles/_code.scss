@@ -2,6 +2,7 @@
 @use "color-palette";
 
 .code-block {
+  overflow-x: auto;
   position: relative;
 }
 
@@ -32,6 +33,7 @@ code[class*="language-"] {
 }
 
 pre[class*="language-"] {
+  overflow-x: auto;
   padding: 0.5em;
 }
 
