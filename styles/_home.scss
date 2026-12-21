@@ -225,15 +225,15 @@ $card-bg-light: color.change(#000, $alpha: 0.035);
 }
 
 .home-latest-item {
-  align-items: baseline;
+  align-items: center;
   background-color: $card-bg-dark;
   border: 1px solid transparent;
   border-radius: 14px;
-  display: grid;
-  gap: 6px 20px;
-  grid-template-columns: auto 1fr;
+  display: flex;
+  gap: 20px;
   margin: 0;
   padding: 18px 24px;
+  position: relative;
   transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
 
   &:hover {
@@ -241,6 +241,29 @@ $card-bg-light: color.change(#000, $alpha: 0.035);
     border-color: color.change(color-palette.$highlight-color, $alpha: 0.35);
     transform: translateX(4px);
   }
+}
+
+.home-latest-thumbnail {
+  flex-shrink: 0;
+  width: 140px;
+
+  &:empty {
+    display: none;
+  }
+
+  img {
+    aspect-ratio: 16/10;
+    border-radius: 8px;
+    object-fit: contain;
+    width: 100%;
+  }
+}
+
+.home-latest-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
 
 .home-latest-date {
@@ -255,6 +278,13 @@ $card-bg-light: color.change(#000, $alpha: 0.035);
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.2px;
+
+  // Stretched link: make the whole card clickable
+  &::after {
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
 }
 
 .home-latest-tags {
@@ -262,10 +292,10 @@ $card-bg-light: color.change(#000, $alpha: 0.035);
   flex-wrap: wrap;
   font-size: 12px;
   gap: 8px;
-  grid-column: 2;
   list-style: none;
   margin: 0;
   padding: 0;
+  position: relative;
 
   li {
     line-height: 1.4;
@@ -370,12 +400,13 @@ $card-bg-light: color.change(#000, $alpha: 0.035);
   }
 
   .home-latest-item {
-    grid-template-columns: 1fr;
+    align-items: flex-start;
+    flex-direction: column;
     padding: 16px 18px;
   }
 
-  .home-latest-tags {
-    grid-column: 1;
+  .home-latest-thumbnail {
+    width: 100%;
   }
 }
 
