@@ -2,8 +2,9 @@
 layout: post-list
 title: Blog
 pagination:
-  data: collections
+  data: collections.tagList
   size: 1
   alias: tag
-permalink: /blog/tags/{{ tag }}/
+  filter: ["tagList"]
+permalink: /blog/tags/{{ tag | urlSafeTag | slugify }}/
 ---

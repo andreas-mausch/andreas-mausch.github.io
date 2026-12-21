@@ -54,10 +54,23 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("posts", collections =>
     collections.getFilteredByTag("post")
       .filter(post => showDrafts || !post.data.draft))
+  eleventyConfig.addCollection("tagList", collections => {
+    const tags = new Set()
+    for (const post of collections.getFilteredByTag("post")) {
+      if (!showDrafts && post.data.draft)
+        continue
+      for (const tag of post.data.tags ?? [])
+        if (tag !== "post")
+          tags.add(tag)
+    }
+    return [...tags].sort()
+  })
 
   eleventyConfig.addDataExtension("yaml", contents => yaml.load(contents))
 
   eleventyConfig.addFilter("relativeFile", relativeFileFilter)
+  // Disambiguate tags that would slugify to the same URL, e.g. "c" vs "c++".
+  eleventyConfig.addFilter("urlSafeTag", tag => tag.replace(/\+\+/g, " plus plus"))
   eleventyConfig.addFilter("date", date)
   eleventyConfig.addFilter("isoDate", isoDate)
   eleventyConfig.addFilter("isoDateTime", isoDateTime)

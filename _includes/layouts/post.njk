@@ -9,7 +9,7 @@ layout: page
     <ul class="tags">
       {% for tag in tags | sort %}
           {% if tag not in ["post"] %}
-            <li><a href="/blog/tags/{{ tag | urlencode }}">#{{ tag }}</a></li>
+            <li><a href="/blog/tags/{{ tag | urlSafeTag | slugify }}">#{{ tag }}</a></li>
           {% endif %}
       {% endfor %}
     </ul>
