@@ -3,9 +3,18 @@
 
 table {
   border-collapse: collapse;
-  display: block;
-  overflow-x: auto;
   width: 100%;
+}
+
+.table-scroll {
+  overflow-x: auto;
+
+  // The wrapper is the box in the flow and carries the vertical rhythm. The
+  // scroll container does not collapse the table's own margin through it, so
+  // zeroing it here keeps one gap below the table instead of two.
+  table {
+    margin-bottom: 0;
+  }
 }
 
 table td,

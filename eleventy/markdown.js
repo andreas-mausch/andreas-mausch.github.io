@@ -14,6 +14,7 @@ import copyToClipboard from "./markdown-it-prism-copy-to-clipboard.js"
 import hexView from "./markdown-it-hexview.js"
 import mermaid from "./markdown-it-mermaid.js"
 import plantumlCache from "./markdown-it-plantuml-cache.js"
+import tableScroll from "./markdown-it-table-scroll.js"
 
 const markdown = markdownIt({
   html: true
@@ -46,6 +47,7 @@ markdown.use(hierarchy)
   .use(plantUml, { plantumlPath: "plantuml.jar" })
   .use(plantumlCache)
   .use(hexView)
+  .use(tableScroll)
   .use(mermaid)
   .use(copyToClipboard)
 
