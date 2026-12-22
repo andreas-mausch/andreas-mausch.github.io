@@ -1,7 +1,7 @@
 ---
 title: "Two MCP Servers for Offline Documentation and Maps"
 date: 2026-12-22T22:00:00+01:00
-tags: ['ai', 'mcp', 'rust', 'offline', 'documentation']
+tags: ['ai', 'mcp', 'rust', 'offline', 'documentation', 'zeal', 'dash', 'maps', 'osmand', 'openstreetmap', 'zim', 'kiwix', 'wikipedia']
 thumbnail: thumbnail.jpg
 ---
 
