@@ -1,6 +1,7 @@
 ---
 layout: post-list
-title: Blog
+eleventyComputed:
+  title: "Posts about {{ tag }}"
 pagination:
   data: collections.tagList
   size: 1

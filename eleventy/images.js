@@ -1,6 +1,6 @@
 import image from "@11ty/eleventy-img"
 import { imageSize } from "image-size"
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import * as path from "path"
 
 const thumbnailWidth = 300
@@ -59,6 +59,18 @@ async function thumbnail(src, alt, page = this.page) {
 function imageUrl(src, page = this.page) {
   const image = findImage(src, page)
   return image.url
+}
+
+// Absolute-path OpenGraph image of a page: its post thumbnail if one exists,
+// empty string otherwise (social platforms cannot rasterize SVG, so those fall back too).
+function metaImage(thumbnailData, page = this.page) {
+  if (page.inputPath?.endsWith("/index.md")) {
+    const filename = thumbnailData || "thumbnail.jpg"
+    if (!filename.endsWith(".svg") && existsSync(relativeFile(filename, page))) {
+      return path.join(page.url, filename)
+    }
+  }
+  return ""
 }
 
 async function clickableThumbnail(src, alt, page = this.page) {
@@ -136,6 +148,7 @@ export {
   clickableThumbnail,
   imageShortcode,
   imageUrl,
+  metaImage,
   carousel,
   comparison,
   videoShortcode

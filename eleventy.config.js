@@ -13,7 +13,8 @@ import { globSync } from "glob"
 
 import { date, isoDate, isoDateTime } from "./eleventy/dates.js"
 import { glob } from "./eleventy/files.js"
-import { relativeFileFilter, carousel, relativeFile, imageShortcode, imageUrl, comparison, thumbnail, clickableThumbnail, videoShortcode } from "./eleventy/images.js"
+import { relativeFileFilter, carousel, relativeFile, imageShortcode, imageUrl, metaImage, comparison, thumbnail, clickableThumbnail, videoShortcode } from "./eleventy/images.js"
+import excerpt from "./eleventy/excerpt.js"
 import iconFont from "./eleventy/icon-font.js"
 import linkPost from "./eleventy/link-post.js"
 import markdownIt from "./eleventy/markdown.js"
@@ -69,6 +70,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addDataExtension("yaml", contents => yaml.load(contents))
 
   eleventyConfig.addFilter("relativeFile", relativeFileFilter)
+  eleventyConfig.addFilter("excerpt", excerpt)
+  eleventyConfig.addFilter("metaImage", metaImage)
   // Disambiguate tags that would slugify to the same URL, e.g. "c" vs "c++".
   eleventyConfig.addFilter("urlSafeTag", tag => tag.replace(/\+\+/g, " plus plus"))
   eleventyConfig.addFilter("date", date)

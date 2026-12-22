@@ -9,6 +9,17 @@ title: andreas-mausch.de
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="{{ eleventy.generator }}">
     <title>{{ title }}</title>
+    {%- set siteUrl = "https://andreas-mausch.de/" -%}
+    {%- set metaImage = thumbnail | metaImage -%}
+    {%- set metaDescription = description or (content | excerpt) -%}
+    <meta name="description" content="{{ metaDescription }}">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:type" content="{{ "article" if tags and "post" in tags else "website" }}">
+    <meta property="og:url" content="{{ page.url | absoluteUrl(siteUrl) }}">
+    <meta property="og:site_name" content="andreas-mausch.de">
+    <meta property="og:description" content="{{ metaDescription }}">
+    <meta property="og:image" content="{{ (metaImage or "/images/me-2021.jpg") | absoluteUrl(siteUrl) }}">
+    <meta name="twitter:card" content="{{ "summary_large_image" if metaImage else "summary" }}">
     <link rel="stylesheet" href="/styles/style.css"/>
     <link rel="stylesheet" href="/styles/icons/iconism.css"/>
     {% if extraStyles and "katex" in extraStyles %}
