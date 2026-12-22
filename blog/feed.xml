@@ -4,11 +4,25 @@
   <subtitle>Dev and personal blog</subtitle>
   <link href="https://andreas-mausch.de/blog/feed.xml" rel="self"/>
   <link href="https://andreas-mausch.de/blog/"/>
-  <updated>2026-09-25T20:00:00Z</updated>
+  <updated>2026-12-22T21:00:00Z</updated>
   <id>https://andreas-mausch.de/blog/</id>
   <author>
     <name>Andreas Mausch</name>
   </author>
+  <entry>
+    <title>Two MCP Servers for Offline Documentation and Maps</title>
+    <link href="https://andreas-mausch.de/blog/2026-12-22-two-offline-mcp-servers/"/>
+    <updated>2026-12-22T21:00:00Z</updated>
+    <id>https://andreas-mausch.de/blog/2026-12-22-two-offline-mcp-servers/</id>
+    <content xml:lang="en" type="html">&lt;p&gt;I built two small &lt;a href=&quot;https://modelcontextprotocol.io/&quot; class=&quot;external-link&quot; target=&quot;_blank&quot;&gt;MCP&lt;/a&gt; (Model Context
+Protocol) servers that let an AI assistant work without the internet:
+&lt;a href=&quot;https://github.com/andreas-mausch/docset-mcp&quot; class=&quot;external-link&quot; target=&quot;_blank&quot;&gt;docset-mcp&lt;/a&gt; for API
+documentation and
+&lt;a href=&quot;https://github.com/andreas-mausch/offline-maps-mcp&quot; class=&quot;external-link&quot; target=&quot;_blank&quot;&gt;offline-maps-mcp&lt;/a&gt; for
+maps. Both are written in Rust, ship as a single binary, never fetch anything
+from the network and only read data that is already on your machine.&lt;/p&gt;
+&lt;h2 id=&quot;docset-mcp%3A-local-api-documentation&quot; tabindex=&quot;-1&quot;&gt;1. docset-mcp: local API documentation &lt;a class=&quot;header-anchor&quot; href=&quot;https://andreas-mausch.de/blog/2026-12-22-two-offline-mcp-servers/#docset-mcp%3A-local-api-documentation&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; version=&quot;1.1&quot; width=&quot;16&quot; height=&quot;16&quot; aria-hidden=&quot;true&quot;&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/h2&gt;</content>
+  </entry>
   <entry>
     <title>LocalLLM: Running Qwen3.8-Flash-Next on Strix Halo (Asus ProArt PX13)</title>
     <link href="https://andreas-mausch.de/blog/2026-09-25-localllm-strix-halo/"/>
