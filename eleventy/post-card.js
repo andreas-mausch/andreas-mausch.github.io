@@ -8,7 +8,7 @@ const escapeHtml = value => String(value)
   .replaceAll(">", "&gt;")
   .replaceAll("\"", "&quot;")
 
-// Renders one post card, shared by the homepage “Latest writing” list and the blog
+// Renders one post card, shared by the homepage "Latest writing" list and the blog
 // listing. Built in JavaScript because Nunjucks {% include %} is synchronous and would
 // silently drop the async thumbnail rendering.
 export default async post => {
