@@ -35,12 +35,17 @@
             <div class="nav-button"></div>
           </label>
           <ol class="site-nav-items">
-            <a class="page-link" href="/"><li class="page-link-home">Home</li></a><a class="page-link" href="/whatsapp-viewer/"><li>WhatsApp Viewer</li></a><a class="page-link" href="/blog/"><li>Blog</li></a></ol>
+            <a class="page-link" href="/"><li class="page-link-home">Home</li></a><a class="page-link" href="/blog/"><li>Blog</li></a></ol>
         </nav>
       </div>
     </header>
     <div class="content">
       <h1 id="whatsapp-viewer" tabindex="-1">1. WhatsApp Viewer <a class="header-anchor" href="#whatsapp-viewer" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
+<blockquote>
+<p><strong>This project is no longer maintained.</strong> The final release still works for the backup
+formats listed below, but I won't fix new bugs or review pull requests. The source stays
+available under its license - forking is explicitly welcome.</p>
+</blockquote>
 <p>Small tool to display chats from the Android msgstore.db.<br>
 Supported versions are crypt5, crypt7, crypt8 and crypt12.</p>
 <p><a href="https://github.com/andreas-mausch/whatsapp-viewer" class="external-link" target="_blank">github.com</a><br>
@@ -72,7 +77,7 @@ Supported versions are crypt5, crypt7, crypt8 and crypt12.</p>
 </ol>
 <p>You cannot see bigger images because only thumbnails are stored in the database.<br>
 You see cryptic phone numbers because account names or details are not stored in the database. However, you can import your wa.db file to resolve your contact names.</p>
-<p>Do you have a good idea or new feature you would like to see in a future release? Please check whether it is already on the <a href="https://github.com/andreas-mausch/whatsapp-viewer/blob/master/TODO.md" class="external-link" target="_blank">TODO list</a>. If not, create a <a href="https://github.com/andreas-mausch/whatsapp-viewer/issues" class="external-link" target="_blank">Github Issue</a> or write me an e-mail. Please keep in mind I develop WhatsApp Viewer in my spare time, I won't promise any features or release dates.</p>
+<p>Do you have a good idea or new feature you would like to see? The TODO list and issue tracker reflect the project's state before it was retired - I won't work through them anymore, so the fastest path is forking the repository and picking it up yourself.</p>
 <h1 id="frequently-asked-questions" tabindex="-1">6. Frequently Asked Questions <a class="header-anchor" href="#frequently-asked-questions" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
 <ul>
 <li>
@@ -117,7 +122,7 @@ You need sqlite installed on your computer and run these two lines from command 
 <p><strong>I get error XYZ, the conversation is not displayed, the app crashes without any error message, ...</strong><br>
 Please consider this app as beta, I can't test all variations of WhatsApp backups out there.</p>
 <p>However, if you don't mind and would like to improve the experience for all users you can send me the file you have problems with and I try my best to help you or fix errors. I understand a backup file contains a lot of personal information most users don't want to share, however debugging is much easier when you can reproduce the problem, so it would help me a lot. I am not interested in your personal data and will delete all the files you send me from my disks after the bugfix.</p>
-<p>If you think you found a bug or have suggestions for future versions please report it here: <a href="https://github.com/andreas-mausch/whatsapp-viewer/issues" class="external-link" target="_blank">Github Issue</a></p>
+<p>Since the project is no longer maintained, debugging help can't be provided either - if you're comfortable with C++, a fork with a fix is the most direct route and always appreciated.</p>
 </li>
 </ul>
 <h1 id="credits" tabindex="-1">7. Credits <a class="header-anchor" href="#credits" aria-hidden="true"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path fill-rule="evenodd" d="M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z"></path></svg></a></h1>
