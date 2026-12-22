@@ -110,11 +110,23 @@
   .post-card {
     align-items: flex-start;
     flex-direction: column;
+    gap: 0; // thumbnail and title hug tightly; the shapes separate them visually
     padding: 16px 18px;
   }
 
+  .post-card-title {
+    font-size: 15px;
+  }
+
   .post-card-thumbnail {
-    width: 100%;
+    align-self: center;
+    width: 160px;
+  }
+
+  // Save vertical space: the post titles carry the scanning on small screens.
+  .post-card-date,
+  .post-card-tags {
+    display: none;
   }
 }
 
