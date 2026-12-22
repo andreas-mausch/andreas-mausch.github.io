@@ -1,10 +1,13 @@
 ---
 layout: page
-navigationWeight: 1
 title: WhatsApp Viewer
 ---
 
 # WhatsApp Viewer
+
+> **This project is no longer maintained.** The final release still works for the backup
+> formats listed below, but I won't fix new bugs or review pull requests. The source stays
+> available under its license - forking is explicitly welcome.
 
 Small tool to display chats from the Android msgstore.db.  
 Supported versions are crypt5, crypt7, crypt8 and crypt12.
@@ -45,7 +48,7 @@ Download here: [github.com](https://github.com/andreas-mausch/whatsapp-viewer/re
 You cannot see bigger images because only thumbnails are stored in the database.  
 You see cryptic phone numbers because account names or details are not stored in the database. However, you can import your wa.db file to resolve your contact names.
 
-Do you have a good idea or new feature you would like to see in a future release? Please check whether it is already on the [TODO list](https://github.com/andreas-mausch/whatsapp-viewer/blob/master/TODO.md). If not, create a [Github Issue](https://github.com/andreas-mausch/whatsapp-viewer/issues) or write me an e-mail. Please keep in mind I develop WhatsApp Viewer in my spare time, I won't promise any features or release dates.
+Do you have a good idea or new feature you would like to see? The TODO list and issue tracker reflect the project's state before it was retired - I won't work through them anymore, so the fastest path is forking the repository and picking it up yourself.
 
 # Frequently Asked Questions
 
@@ -81,7 +84,7 @@ Do you have a good idea or new feature you would like to see in a future release
 
     However, if you don't mind and would like to improve the experience for all users you can send me the file you have problems with and I try my best to help you or fix errors. I understand a backup file contains a lot of personal information most users don't want to share, however debugging is much easier when you can reproduce the problem, so it would help me a lot. I am not interested in your personal data and will delete all the files you send me from my disks after the bugfix.
 
-    If you think you found a bug or have suggestions for future versions please report it here: [Github Issue](https://github.com/andreas-mausch/whatsapp-viewer/issues)
+    Since the project is no longer maintained, debugging help can't be provided either - if you're comfortable with C++, a fork with a fix is the most direct route and always appreciated.
 
 # Credits
 
