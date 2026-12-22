@@ -61,16 +61,22 @@ function imageUrl(src, page = this.page) {
   return image.url
 }
 
-// Absolute-path OpenGraph image of a page: its post thumbnail if one exists,
-// empty string otherwise (social platforms cannot rasterize SVG, so those fall back too).
+// OpenGraph image of a page: the post thumbnail if one exists, otherwise a
+// fallback portrait (social platforms cannot rasterize SVG, so those fall back
+// too). Includes real pixel dimensions so platforms can pre-layout share cards,
+// and an alt text for the fallback (templates use the page title for post images).
 function metaImage(thumbnailData, page = this.page) {
   if (page.inputPath?.endsWith("/index.md")) {
     const filename = thumbnailData || "thumbnail.jpg"
-    if (!filename.endsWith(".svg") && existsSync(relativeFile(filename, page))) {
-      return path.join(page.url, filename)
+    const file = relativeFile(filename, page)
+    if (!filename.endsWith(".svg") && existsSync(file)) {
+      const { width, height } = imageSize(readFileSync(file))
+      return { url: path.join(page.url, filename), width, height }
     }
   }
-  return ""
+
+  const { width, height } = imageSize(readFileSync("images/me-2021.jpg"))
+  return { url: "/images/me-2021.jpg", width, height, alt: "Andreas Mausch" }
 }
 
 async function clickableThumbnail(src, alt, page = this.page) {
