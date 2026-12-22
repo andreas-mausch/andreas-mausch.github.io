@@ -2,6 +2,7 @@
 title: "Two MCP Servers for Offline Documentation and Maps"
 date: 2026-12-22T22:00:00+01:00
 tags: ['ai', 'mcp', 'rust', 'offline', 'documentation']
+thumbnail: thumbnail.jpg
 ---
 
 I built two small [MCP](https://modelcontextprotocol.io) (Model Context
