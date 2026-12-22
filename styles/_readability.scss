@@ -222,7 +222,7 @@ $breakpoint: 1140px;
 @media only screen and (min-width: $breakpoint) {
   .post-layout {
     align-items: start;
-    column-gap: 48px;
+    column-gap: 90px;
     grid-template-columns: minmax(0, 680px) 264px;
     justify-content: center;
   }
