@@ -59,6 +59,32 @@ extracts do not, and I found no usable spec for CoMaps' `.mwm` files.
 
 Source: <https://github.com/andreas-mausch/offline-maps-mcp>
 
+## zim-mcp: offline Wikipedia (not mine, but good)
+
+The two above are mine. The third offline MCP I keep switched on is
+[gordonbrander/zim-mcp](https://github.com/gordonbrander/zim-mcp), which I did
+not write but reach for constantly. It serves [Kiwix](https://kiwix.org/) `.zim`
+archives (Wikipedia, Wiktionary, Stack Overflow and the rest of the Kiwix
+catalog) to an agent over MCP. The tools are full-text search, reading an article
+as clean markdown, and listing the archives you have installed.
+
+It has the same shape as the other two: a single pure-Rust binary that reads
+files already on disk. It reads ZIM through a from-scratch Rust port of `libzim`
+and searches the Xapian index that ships inside each archive, so there is no
+build or preprocessing step. The one honest difference is that it also has
+library tools to browse and download from the Kiwix catalog, so, unlike the
+servers above, it does touch the network. That is only to fetch an archive,
+though, never to answer a query. Adding, updating or removing an archive always
+asks for approval over MCP, and downloads are checked against the `sha256` Kiwix
+publishes.
+
+To compare, I read the same German Wikipedia article once offline and once on
+the live site. The `nopic` archive I chose ships with no images by design, and an
+internal link only resolves when its target is one of the articles I actually
+downloaded, but the article text itself was the same, footnotes included.
+
+Source: <https://github.com/gordonbrander/zim-mcp>
+
 ## Why offline
 
 For documentation it is about correctness: version-pinned docs beat a model's
@@ -67,7 +93,7 @@ web round trip. For maps it is about availability and privacy: map queries
 that stay on your machine work on a train, and no third party learns where
 you are sending your assistant's location questions.
 
-The projects share a skeleton - [rmcp](https://crates.io/crates/rmcp) for the
+My two projects share a skeleton - [rmcp](https://crates.io/crates/rmcp) for the
 protocol, stdio and HTTP transports, integration tests that run against real
 docsets and real map files. If you want to see what a minimal but
 non-toy MCP server looks like in Rust, they are decent examples.
