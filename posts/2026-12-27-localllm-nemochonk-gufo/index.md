@@ -124,10 +124,11 @@ Nano is currently the more convincing choice. It is now my favorite local model.
 
 # Vision in practice
 
-I was looking for a specific photo and gave the model access to my photo library. My
-description was quite imprecise, so it created contact sheets, each containing about 24
-images, to speed up the search. It went through hundreds of photos and then offered me
-candidates matching my description. One of them was exactly the photo I had been looking for.
+I was looking for a specific photo and gave the model access to my photo library. To
+review many photos efficiently, the model created contact sheets with about 24 images
+each. It went through hundreds of photos and then offered me candidates matching my
+description. One of them was exactly the photo I had been looking for - despite my
+description being quite imprecise.
 
 # Restrictions
 
