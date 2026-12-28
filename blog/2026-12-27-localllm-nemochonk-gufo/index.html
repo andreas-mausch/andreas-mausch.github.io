@@ -187,7 +187,9 @@ line. Most are not practical resident-model choices for one 128 GB machine.</p>
 <tr>
 <th>Model / release</th>
 <th>Date</th>
-<th>Parameters</th>
+<th>Params</th>
+<th>active</th>
+<th>extra</th>
 <th>Fit on 128 GB</th>
 <th>Terminal Bench 4.1</th>
 </tr>
@@ -196,70 +198,90 @@ line. Most are not practical resident-model choices for one 128 GB machine.</p>
 <tr>
 <td><a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B" class="external-link" target="_blank">Qwen3.6-35B-A3B</a></td>
 <td>16 Apr</td>
-<td>35B total, 3B active</td>
+<td>35B</td>
+<td>3B</td>
+<td>-</td>
 <td>🟢</td>
 <td>-</td>
 </tr>
 <tr>
 <td><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731" class="external-link" target="_blank">DeepSeek V4-Flash-0731</a></td>
 <td>31 Jul</td>
-<td>284B total, 13B active</td>
+<td>284B</td>
+<td>13B</td>
+<td>-</td>
 <td>🟠</td>
 <td>-</td>
 </tr>
 <tr>
 <td><a href="https://api-docs.deepseek.com/news/news260821" class="external-link" target="_blank">DeepSeek V4-Flash-Vision-Exp</a></td>
 <td>21 Aug</td>
-<td>284B backbone, 13B active</td>
+<td>284B</td>
+<td>13B</td>
+<td>-</td>
 <td>🟠</td>
 <td>-</td>
 </tr>
 <tr>
 <td><a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next" class="external-link" target="_blank">Qwen3.8-Flash-Next</a></td>
 <td>26 Aug</td>
-<td>125B + 51B n-gram + 4B MTP; 6B active</td>
+<td>125B</td>
+<td>6B</td>
+<td>+ 51B n-gram + 4B MTP</td>
 <td>🟡</td>
 <td>24.2</td>
 </tr>
 <tr>
 <td><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" class="external-link" target="_blank">DeepSeek V4.1-Flash</a></td>
 <td>10 Sep</td>
-<td>552B backbone + 196B Engram</td>
+<td>552B</td>
+<td>8B prefill / 16B decode</td>
+<td>+ 196B Engram</td>
 <td>🔴</td>
 <td>-</td>
 </tr>
 <tr>
 <td><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017" class="external-link" target="_blank">DeepSeek V4.1-Flash-1017</a></td>
 <td>17 Oct</td>
-<td>552B backbone + 196B Engram</td>
+<td>552B</td>
+<td>8B prefill / 16B decode</td>
+<td>+ 196B Engram</td>
 <td>🔴</td>
 <td>38.5</td>
 </tr>
 <tr>
 <td><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" class="external-link" target="_blank">Inkling 2 Mini</a></td>
 <td>20 Nov</td>
-<td>26.4B total, 3.4B active</td>
+<td>26.4B</td>
+<td>3.4B</td>
+<td>-</td>
 <td>🟢</td>
 <td>13.0</td>
 </tr>
 <tr>
 <td><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" class="external-link" target="_blank">Qwen4 35B-A3B</a></td>
 <td>4 Dec</td>
-<td>35B + 20B n-gram + 2B MTP; 3B active</td>
+<td>35B</td>
+<td>3B</td>
+<td>+ 20B n-gram + 2B MTP</td>
 <td>🟢</td>
 <td>21.2</td>
 </tr>
 <tr>
 <td><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" class="external-link" target="_blank">DeepSeek V4.1-Flash-1214</a></td>
 <td>14 Dec</td>
-<td>552B backbone + 196B Engram</td>
+<td>552B</td>
+<td>8B prefill / 16B decode</td>
+<td>+ 196B Engram</td>
 <td>🔴</td>
 <td>57.0</td>
 </tr>
 <tr>
 <td><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" class="external-link" target="_blank">Mistral 5 Nano</a></td>
 <td>17 Dec</td>
-<td>95.2B total, 6.7B active</td>
+<td>95.2B</td>
+<td>6.7B</td>
+<td>-</td>
 <td>🟢</td>
 <td>32.8</td>
 </tr>
@@ -304,7 +326,7 @@ the decode speed is not the highest number in a benchmark.</p>
 <tr>
 <td>Speculative decoding</td>
 <td>MTP</td>
-<td>MTP</td>
+<td>DFlash2</td>
 </tr>
 <tr>
 <td>Architecture</td>
@@ -330,7 +352,9 @@ the decode speed is not the highest number in a benchmark.</p>
 </table>
 </div><p>Specs come from the <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" class="external-link" target="_blank">Mistral model card</a>
 and the <a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next" class="external-link" target="_blank">Qwen model card</a>; quantization
-is from my local GGUF setup.</p>
+is from my local GGUF setup. The Qwen3.8 Flash Next comparison uses DFlash2, the
+default in gufo 0.45.0; the earlier September setup used MTP. These are alternative
+decoding modes, not methods used together.</p>
 <p>Before switching to Mistral 5 NemoChonk Nano, I tried Qwen3.8-Flash-Next with
 <a href="https://github.com/jaedync/crucible-strix-halo" class="external-link" target="_blank">Crucible</a>. The EXL3 weights made
 it somewhat faster at the same quality, and I was very satisfied with that setup
