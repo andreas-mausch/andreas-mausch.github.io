@@ -54,18 +54,18 @@ For a Strix Halo machine with 128 GB, this table combines several Qwen releases
 with DeepSeek's V4 releases. The DeepSeek rows are included to show the development
 line. Most are not practical resident-model choices for one 128 GB machine.
 
-| Model / release | Date | Parameters | Fit on 128 GB | Terminal Bench 4.1 |
-|-----------------|------|------------|---------------|--------------------|
-| [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) | 16 Apr | 35B total, 3B active | 🟢 | - |
-| [DeepSeek V4-Flash-0731](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731) | 31 Jul | 284B total, 13B active | 🟠 | - |
-| [DeepSeek V4-Flash-Vision-Exp](https://api-docs.deepseek.com/news/news260821) | 21 Aug | 284B backbone, 13B active | 🟠 | - |
-| [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | 26 Aug | 125B + 51B n-gram + 4B MTP; 6B active | 🟡 | 24.2 |
-| [DeepSeek V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) | 10 Sep | 552B backbone + 196B Engram | 🔴 | - |
-| [DeepSeek V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | 17 Oct | 552B backbone + 196B Engram | 🔴 | 38.5 |
-| [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | 20 Nov | 26.4B total, 3.4B active | 🟢 | 13.0 |
-| [Qwen4 35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 4 Dec | 35B + 20B n-gram + 2B MTP; 3B active | 🟢 | 21.2 |
-| [DeepSeek V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | 14 Dec | 552B backbone + 196B Engram | 🔴 | 57.0 |
-| [Mistral 5 Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) | 17 Dec | 95.2B total, 6.7B active | 🟢 | 32.8 |
+| Model / release | Date | Params | active | extra | Fit on 128 GB | Terminal Bench 4.1 |
+|-----------------|------|--------|--------|-------|---------------|--------------------|
+| [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) | 16 Apr | 35B | 3B | - | 🟢 | - |
+| [DeepSeek V4-Flash-0731](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731) | 31 Jul | 284B | 13B | - | 🟠 | - |
+| [DeepSeek V4-Flash-Vision-Exp](https://api-docs.deepseek.com/news/news260821) | 21 Aug | 284B | 13B | - | 🟠 | - |
+| [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | 26 Aug | 125B | 6B | + 51B n-gram + 4B MTP | 🟡 | 24.2 |
+| [DeepSeek V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) | 10 Sep | 552B | 8B prefill / 16B decode | + 196B Engram | 🔴 | - |
+| [DeepSeek V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) | 17 Oct | 552B | 8B prefill / 16B decode | + 196B Engram | 🔴 | 38.5 |
+| [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) | 20 Nov | 26.4B | 3.4B | - | 🟢 | 13.0 |
+| [Qwen4 35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 4 Dec | 35B | 3B | + 20B n-gram + 2B MTP | 🟢 | 21.2 |
+| [DeepSeek V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) | 14 Dec | 552B | 8B prefill / 16B decode | + 196B Engram | 🔴 | 57.0 |
+| [Mistral 5 Nano](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) | 17 Dec | 95.2B | 6.7B | - | 🟢 | 32.8 |
 
 Most of the DeepSeek V4 variants are too large for a normal 128 GB resident-model
 setup. In my experience, 0731 and Vision-Exp are the exceptions: both run
@@ -93,7 +93,7 @@ the decode speed is not the highest number in a benchmark.
 |------|--------------------------|--------------------|
 | Total parameters | 95.2B | 125B main model, plus 51B n-gram embeddings |
 | Active parameters | 6.7B | 6B |
-| Speculative decoding | MTP | MTP |
+| Speculative decoding | MTP | DFlash2 |
 | Architecture | Mixture of experts | Mixture of experts with hybrid Gated DeltaNet/QSA attention |
 | Context window | 1M tokens | 262,144 natively; up to 1M with YaRN |
 | Input / output | Text and image in, text out | Text, image and video in, text out |
@@ -101,7 +101,9 @@ the decode speed is not the highest number in a benchmark.
 
 Specs come from the [Mistral model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)
 and the [Qwen model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next); quantization
-is from my local GGUF setup.
+is from my local GGUF setup. The Qwen3.8 Flash Next comparison uses DFlash2, the
+default in gufo 0.45.0; the earlier September setup used MTP. These are alternative
+decoding modes, not methods used together.
 
 Before switching to Mistral 5 NemoChonk Nano, I tried Qwen3.8-Flash-Next with
 [Crucible](https://github.com/jaedync/crucible-strix-halo). The EXL3 weights made
