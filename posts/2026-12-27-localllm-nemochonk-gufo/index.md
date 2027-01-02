@@ -77,6 +77,19 @@ large expert cache; it is not a drop-in replacement for NemoChonk Nano. Mistral 
 Flash is likewise not in the shortlist because it needs aggressive quantization
 and/or SSD streaming on 128 GB.
 
+Context windows have grown dramatically. In May 2023, Anthropic expanded
+Claude Instant, its faster and more economical model, from 9K to 100K tokens.
+At the time, 100K was a major upgrade over GPT-4's 8K and 32K API context
+windows. [Anthropic's original announcement](https://www.anthropic.com/news/100k-context-windows)
+describes how the model found an added line in *The Great Gatsby* after
+processing 72K tokens in 22 seconds. The [Reddit post](https://www.reddit.com/r/LocalLLaMA/comments/1yg37j3/25_years_ago_claude_instant_offered_100k_context/)
+shows the announcement:
+
+{% image "claude-100k-context.png", "Anthropic post about Claude Instant finding an added line in The Great Gatsby" %}
+
+Less than four years later, local models such as NemoChonk Nano already offer a
+1M-token context window: ten times as much, without a cloud API.
+
 # Why prefill matters for coding agents
 
 A coding agent does not just send one short prompt. Tool calls send the
